@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Awraaq Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f0e6,#1b1314);--card:light-dark(#fffdf9,#251b1c);--ink:light-dark(#2b1b1d,#f2e8e3);
+--mute:light-dark(#76655f,#b3a29c);--line:light-dark(#e6d9c6,#3b2c2d);--mar:light-dark(#7b1d2c,#e07a88);
+--bar:light-dark(#7b1d2c,#3a1a1f);--sand:light-dark(#efe3d0,#2f2324);--red:light-dark(#b3261e,#ff8a80);
+--green:light-dark(#1f7a4d,#6fd3a0);--amber:light-dark(#9a5800,#f2b25c);--onmar:light-dark(#fff,#1b1314)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.top{background:var(--bar);color:#fbf1e6;padding:14px max(4vw,16px) 0}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand b{font-size:26px;letter-spacing:-.5px}.brand span{opacity:.8;font-size:15px}
+.who{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.who button{min-height:36px;background:transparent;color:#fbf1e6;border-color:rgb(255 255 255/.35)}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs a{flex:none;color:#fbf1e6;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:500;opacity:.85}
+.tabs a.on{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1280px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.note{background:var(--sand);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{color:var(--mute);font-size:13px;display:block}.kpi b{font-size:clamp(22px,3vw,30px);white-space:nowrap}
+.kpi.warn b{color:var(--red)}
+.pipe{display:flex;gap:6px;margin:16px 0;overflow-x:auto;padding-bottom:4px}
+.pipe button{flex:1 0 108px;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;position:relative}
+.pipe button b{display:block;font-size:24px;line-height:1.1}.pipe button span{font-size:13px;color:var(--mute)}
+.pipe button.on{background:var(--mar);color:var(--onmar);border-color:var(--mar)}.pipe button.on span{color:var(--onmar)}
+.pipe button::after{content:"";position:absolute;inset:auto 12px 6px 12px;height:3px;border-radius:2px;background:var(--c,transparent)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1 1 220px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-height:44px;width:100%}
+.tools select{width:auto}
+textarea{min-height:auto;resize:vertical}
+:focus-visible{outline:2px solid var(--mar);outline-offset:2px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:9px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+button.pri{background:var(--mar);border-color:var(--mar);color:var(--onmar);font-weight:600}
+button.ghost{background:transparent}
+button.danger{background:var(--red);border-color:var(--red);color:#fff}
+button.link{border:0;background:none;color:var(--mar);padding:0;min-height:32px;text-decoration:underline}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sand);border-radius:99px;padding:4px 6px 4px 12px;font-size:14px}
+.chip button{min-height:28px;padding:0 8px;border:0;background:transparent}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:13px;color:var(--mute);font-weight:500;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--mute);font-size:13px}
+td.num,th.num{text-align:end;white-space:nowrap}
+tbody tr:hover{background:color-mix(in srgb,var(--sand) 50%,transparent)}
+td select{min-height:36px;padding:4px 8px;width:auto;max-width:150px;font-size:14px;border-left:4px solid var(--c,var(--line))}
+.badge{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--sand)}
+.b-Paid{color:var(--green)}.b-Unpaid{color:var(--red)}.b-Deposit{color:var(--amber)}
+.late{color:var(--red);font-weight:600}.soon{color:var(--amber);font-weight:600}
+.rush{color:var(--red);font-size:12px;font-weight:700}
+.empty{text-align:center;padding:40px 16px}.empty h3{margin:0 0 6px;font-size:22px}.empty p{color:var(--mute);margin:0 0 16px}
+.empty .row{justify-content:center}
+.ov{position:fixed;inset:0;background:rgb(20 8 10/.45);display:flex;justify-content:flex-end;z-index:20}
+.drawer{background:var(--bg);width:min(720px,100%);height:100%;display:flex;flex-direction:column;position:relative}
+.drawer header,.drawer footer{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.drawer footer{border-bottom:0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drawer h2{margin:0;font-size:22px;flex:1}
+.fbody{overflow-y:auto;padding:6px 18px 18px;flex:1}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-weight:700;color:var(--mar);padding:0;margin-bottom:6px;font-size:16px}
+.g2,.g3{display:grid;gap:10px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{display:block;font-size:14px;color:var(--mute)}label input,label select,label textarea{margin-top:3px}
+.full{grid-column:1/-1}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);padding-top:22px}.chk input{width:22px;min-height:22px;margin:0}
+.sum{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.sum div small{display:block;color:var(--mute);font-size:13px}.sum b{white-space:nowrap}
+.hist{margin-top:16px;font-size:13px;color:var(--mute)}.hist p{margin:2px 0}
+.err{color:var(--red);font-size:14px;flex:1}
+.delbox{position:absolute;inset:auto 0 0 0;background:var(--card);border-top:2px solid var(--red);padding:16px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.delbox p{margin:0;flex:1 1 220px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:22px}.card>p{color:var(--mute);margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>label{flex:1 1 160px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.msg{margin-top:10px;font-size:14px;min-height:20px}
+.steps{margin:10px 0 0;padding-inline-start:20px;color:var(--mute);font-size:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-size:14px}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bar)}
+.login form{background:var(--bg);border-radius:18px;padding:28px;width:min(400px,100%);display:grid;gap:12px}
+.login h1{margin:0;font-size:32px;letter-spacing:-.5px;color:var(--mar)}.login p{margin:0;color:var(--mute)}
+@media(max-width:600px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.chk{padding-top:0}.who span{display:none}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}
+.stack td.num{text-align:start}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.drawer{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(30px);opacity:.6}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="login" id="loginView">
+  <form id="loginForm" novalidate>
+    <h1>awraaq</h1>
+    <p>Orders. Sign in with the account Awraaq gave you.</p>
+    <label>Email<input id="lEmail" type="email" autocomplete="username"></label>
+    <label>Password<input id="lPass" type="password" autocomplete="current-password"></label>
+    <button class="pri" id="lBtn" type="submit">Sign in</button>
+    <button class="link" id="lReset" type="button">Forgot password?</button>
+    <p class="err" id="lErr" role="alert"></p>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="appView" hidden>
+<div class="top">
+  <div class="brand"><b>awraaq</b><span>Orders</span>
+    <div class="who"><span id="whoName"></span><button type="button" id="outBtn">Sign out</button></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#orders" data-v="orders">Orders</a>
+    <a href="#customers" data-v="customers">Customers</a>
+    <a href="#reports" data-v="reports" class="adm">Reports &amp; setup</a>
+    <a href="#staff" data-v="staff" class="adm">Staff</a>
+  </nav>
+</div>
+<main>
+  <div class="note" id="conn" hidden></div>
+
+  <section id="v-orders">
+    <div class="kpis" id="kpis"></div>
+    <div class="pipe" id="pipe" aria-label="Orders by stage"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search name, phone, order no., details" aria-label="Search orders">
+      <select id="fPay" aria-label="Payment status"></select>
+      <select id="fFul" aria-label="Pickup or delivery"></select>
+      <select id="fWhen" aria-label="Due">
+        <option value="">Any due date</option><option value="over">Overdue</option><option value="today">Due today</option><option value="week">Due in 7 days</option><option value="mine">Assigned to me</option><option value="closed">Completed &amp; cancelled</option>
+      </select>
+      <button class="pri" id="newBtn" type="button">+ New order</button>
+    </div>
+    <div id="chips"></div>
+    <div class="tbl" id="tblWrap"></div>
+  </section>
+
+  <section id="v-customers" hidden>
+    <div class="tools"><input type="search" id="cq" placeholder="Search customers" aria-label="Search customers"></div>
+    <div class="tbl" id="custWrap"></div>
+  </section>
+
+  <section id="v-reports" hidden>
+    <div class="card">
+      <h2>Send orders to a sheet</h2>
+      <p>Pick a period and download. The Excel file has an Orders tab with every field and a Summary tab with totals by status, order type, payment, source and staff.</p>
+      <div class="row">
+        <label>From<input type="date" id="eFrom"></label>
+        <label>To<input type="date" id="eTo"></label>
+        <label>Date to use<select id="eBasis"><option value="created">Order created</option><option value="due">Due date</option></select></label>
+        <label class="chk" style="flex:0 1 auto"><input type="checkbox" id="eCancel"> Include cancelled</label>
+      </div>
+      <p class="msg" id="ePrev"></p>
+      <div class="acts">
+        <button class="pri" id="eXlsx" type="button">Download Excel (.xlsx)</button>
+        <button id="eCsv" type="button">Download CSV</button>
+        <button id="eCopy" type="button">Copy for Google Sheets</button>
+      </div>
+      <p class="msg" id="eMsg" role="status"></p>
+      <ol class="steps">
+        <li>Google Sheets: in Google Drive choose New, File upload, pick the Excel file, then open it with Google Sheets.</li>
+        <li>Quicker: press Copy for Google Sheets, open a blank sheet, click cell A1 and paste.</li>
+        <li>Weekly report: use "Order created" from last Saturday to Friday. Keep each file in Drive as a backup.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Setup</h2>
+      <p>Order types appear in the order form. One per line.</p>
+      <div class="g2">
+        <label>Order types<textarea id="sTypes" rows="8"></textarea></label>
+        <div>
+          <label>Order number prefix<input id="sPrefix" maxlength="6"></label>
+          <label class="chk"><input type="checkbox" id="sVat"> Add 5% VAT to new orders by default</label>
+        </div>
+      </div>
+      <div class="acts"><button class="pri" id="sSave" type="button">Save setup</button></div>
+      <p class="msg" id="sMsg" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Sample orders</h2>
+      <p>Add a few made-up orders to try the system, then remove them before real use.</p>
+      <div class="acts"><button id="smAdd" type="button">Add sample orders</button><button id="smDel" type="button">Remove sample orders</button></div>
+      <p class="msg" id="smMsg" role="status"></p>
+    </div>
+  </section>
+
+  <section id="v-staff" hidden>
+    <div class="card">
+      <h2>Add a staff member</h2>
+      <p>Give them the email and temporary password. They can change it with "Forgot password?" on the sign-in page.</p>
+      <div class="row">
+        <label>Name<input id="nName"></label>
+        <label>Email<input id="nEmail" type="email" autocomplete="off"></label>
+        <label>Temporary password<input id="nPass" autocomplete="new-password" placeholder="At least 8 characters"></label>
+        <label>Role<select id="nRole"><option value="staff">Staff: add and update orders</option><option value="admin">Admin: also delete, export, setup, staff</option></select></label>
+      </div>
+      <div class="acts"><button class="pri" id="nAdd" type="button">Add staff member</button></div>
+      <p class="msg" id="nMsg" role="status"></p>
+    </div>
+    <div class="tbl" id="staffWrap"></div>
+  </section>
+</main>
+</div>
+
+<!-- ============ ORDER FORM ============ -->
+<div class="ov" id="ov" hidden>
+<form class="drawer" id="f" novalidate>
+  <header><h2 id="fTitle">New order</h2><button type="button" class="ghost" id="fClose">Close</button></header>
+  <div class="fbody">
+    <fieldset><legend>Customer</legend><div class="g2">
+      <label>Name *<input id="c_name" autocomplete="off"></label>
+      <label>Phone / WhatsApp *<input id="c_phone" inputmode="tel" autocomplete="off" list="phones"></label>
+      <label>Email<input id="c_email" type="email"></label>
+      <label>Company<input id="c_company"></label>
+      <label>Customer type<select id="c_kind"></select></label>
+      <label>Came from<select id="c_source"></select></label>
+    </div><datalist id="phones"></datalist></fieldset>
+    <fieldset><legend>Order</legend><div class="g2">
+      <label>Order type *<select id="o_type"></select></label>
+      <label>Quantity *<input id="o_qty" type="number" min="1" inputmode="numeric"></label>
+      <label class="full">Details: size, material, finish, colours<textarea id="o_details" rows="2"></textarea></label>
+      <label>Artwork<select id="o_art"></select></label>
+      <label>Artwork link<input id="o_artlink" placeholder="Drive or WeTransfer link"></label>
+      <label>Order status<select id="o_status"></select></label>
+      <label>Priority<select id="o_pri"></select></label>
+      <label>Due date *<input id="o_due" type="date"></label>
+      <label>Assigned to<select id="o_staff"></select></label>
+    </div></fieldset>
+    <fieldset><legend>Price &amp; payment</legend><div class="g3">
+      <label>Unit price (AED)<input id="p_unit" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>Design fee<input id="p_design" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>Delivery fee<input id="p_deliv" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>Discount<input id="p_disc" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>Amount paid<input id="p_paid" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label class="chk"><input id="p_vat" type="checkbox"> Add 5% VAT</label>
+      <label>Payment method<select id="p_method"></select></label>
+      <label>Payment status<select id="p_status"></select></label>
+      <label>Invoice no.<input id="p_inv"></label>
+    </div><div class="sum" id="sum"></div></fieldset>
+    <fieldset><legend>Delivery or pickup</legend><div class="g2">
+      <label>Method<select id="d_method"></select></label>
+      <label>Status<select id="d_status"></select></label>
+      <label>Emirate<select id="d_emirate"></select></label>
+      <label>Delivery or pickup date<input id="d_date" type="date"></label>
+      <label class="full">Address or location pin<input id="d_addr"></label>
+    </div></fieldset>
+    <fieldset><legend>Notes</legend><textarea id="o_notes" rows="3" aria-label="Notes"></textarea></fieldset>
+    <div class="hist" id="hist"></div>
+  </div>
+  <footer><button type="button" class="ghost" id="fDel">Delete</button><span class="err" id="fErr" role="alert"></span><button type="submit" class="pri" id="fSave">Save order</button></footer>
+  <div class="delbox" id="delBox" hidden><p id="delTxt"></p><button type="button" id="delNo">Keep it</button><button type="button" class="danger" id="delYes">Delete order</button></div>
+</form>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ===================== SETTINGS ===================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyBbbbFtYNPheyV377rbVWOSx7CZUvrvkyI",
+  authDomain: "awraaq-crm.firebaseapp.com",
+  projectId: "awraaq-crm",
+  storageBucket: "awraaq-crm.firebasestorage.app",
+  messagingSenderId: "870093984532",
+  appId: "1:870093984532:web:3c5f3d6ec5dee387a0e801"
+};
+/* The owner's sign-in email, in lowercase. Must match the email in firestore.rules. */
+const OWNER_EMAILS = ["awraaq.crm@gmail.com"];
+/* ==================================================== */
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.getElementById(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUSES=['New','Design','Proof sent','Approved','Printing','Finishing','Ready','Completed','Cancelled'];
+const SCOL={New:'#8a7f78',Design:'#285a8c','Proof sent':'#c27a00',Approved:'#2a8a8a',Printing:'#7b1d2c',Finishing:'#6b4aa0',Ready:'#1f7a4d',Completed:'#3d3330',Cancelled:'#b3261e'};
+const PAY=['Unpaid','Deposit paid','Paid','Refunded'];
+const METHODS=['Cash','Card','Bank transfer','Payment link','Cash on delivery'];
+const FUL=['Pickup','Delivery'];
+const DST={Pickup:['Not ready','Ready for pickup','Picked up'],Delivery:['Not ready','Scheduled','Out for delivery','Delivered','Failed attempt']};
+const SOURCES=['Instagram','WhatsApp','TikTok','Website','Walk-in','Referral','Repeat customer'];
+const KINDS=['Individual','Business','Event / wedding planner','School / nursery','Contractor'];
+const ART=['Customer file','Design by Awraaq','Reprint (file on record)'];
+const PRI=['Normal','Rush','Same day'];
+const EMIR=['Ajman','Sharjah','Dubai','Abu Dhabi','Umm Al Quwain','Ras Al Khaimah','Fujairah'];
+const OPEN=s=>s!=='Completed'&&s!=='Cancelled';
+let cfg={types:['Printed cups','Tags & stickers','Gift bags','Acrylic','Wrapping paper','Business cards','Flyers & brochures','Banners & roll-ups','Signage','Other'],vat:true,prefix:'AWR'};
+let orders=[],staff=[],me=null,unsubs=[],editing=null,pipeF='',phoneF='';
+const isAdmin=()=>me&&me.role==='admin';
+const staffNames=()=>['Unassigned',...staff.filter(s=>s.active).map(s=>s.name)];
+
+const r2=n=>Math.round((+n||0)*100)/100;
+const aed=n=>'AED '+r2(n).toLocaleString('en',{maximumFractionDigits:2});
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const diff=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
+const fmtD=d=>d?new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+const digits=p=>String(p||'').replace(/\D/g,'');
+const opts=(a,sel)=>a.map(v=>`<option${v===sel?' selected':''}>${esc(v)}</option>`).join('');
+function calc(o){const sub=(+o.qty||0)*(+o.unit||0)+(+o.designFee||0)+(+o.deliveryFee||0)-(+o.discount||0);const vatAmt=o.vat?sub*.05:0;const total=r2(sub+vatAmt);return{sub:r2(sub),vatAmt:r2(vatAmt),total,balance:r2(total-(+o.paid||0))}}
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+function failMsg(e){const c=e&&e.code||'';return c==='permission-denied'?'You do not have permission for this.':c==='unavailable'?'No connection. Check the internet and try again.':'Could not save: '+(e&&e.message||'try again')}
+
+/* ---------- login ---------- */
+const AUTHERR={'auth/invalid-credential':'Wrong email or password.','auth/invalid-email':'That email is not valid.','auth/user-disabled':'This account is switched off.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check the internet.'};
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('lErr').textContent='';$('lBtn').disabled=true;
+  try{await signInWithEmailAndPassword(auth,$('lEmail').value.trim(),$('lPass').value)}catch(err){$('lErr').textContent=AUTHERR[err.code]||'Could not sign in ('+err.code+').'}finally{$('lBtn').disabled=false}});
+$('lReset').addEventListener('click',async()=>{const em=$('lEmail').value.trim();if(!em){$('lErr').textContent='Type your email first, then press Forgot password.';return}
+  try{await sendPasswordResetEmail(auth,em);$('lErr').textContent='If this email has an account, a reset link is on its way. Check spam too.'}catch(err){$('lErr').textContent=AUTHERR[err.code]||'Could not send the email.'}});
+$('outBtn').addEventListener('click',()=>signOut(auth));
+
+onAuthStateChanged(auth,async u=>{
+  unsubs.forEach(f=>f());unsubs=[];orders=[];staff=[];me=null;$('ov').hidden=true;
+  if(!u){$('appView').hidden=true;$('loginView').hidden=false;return}
+  const email=(u.email||'').toLowerCase(),owner=OWNER_EMAILS.includes(email);
+  let s=null;try{const d=await getDoc(doc(db,'staff',u.uid));if(d.exists())s=d.data()}catch{}
+  if(!owner&&!(s&&s.active)){await signOut(auth);$('lErr').textContent='This account does not have access. Ask the Awraaq admin.';return}
+  me={uid:u.uid,email,name:s?.name||'Owner',role:owner?'admin':(s.role||'staff')};
+  $('whoName').textContent=me.name;
+  document.querySelectorAll('.adm').forEach(a=>a.hidden=!isAdmin());
+  $('loginView').hidden=true;$('appView').hidden=false;$('lPass').value='';
+  start();route();
+});
+
+function start(){
+  const note=$('conn');note.hidden=false;note.textContent='Loading orders…';
+  unsubs.push(onSnapshot(collection(db,'orders'),s=>{note.hidden=true;orders=s.docs.map(d=>({...d.data(),id:d.id}));render()},
+    e=>{note.hidden=false;note.textContent='Orders could not be loaded: '+failMsg(e)}));
+  unsubs.push(onSnapshot(doc(db,'config','main'),s=>{if(s.exists()){const d=s.data();cfg={types:d.types?.length?d.types:cfg.types,prefix:d.prefix||'AWR',vat:d.vat!==false};showCfg()}},()=>{}));
+  unsubs.push(onSnapshot(collection(db,'staff'),s=>{staff=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(b.name));renderStaff()},()=>{}));
+}
+
+/* ---------- data ---------- */
+const write=(id,data)=>setDoc(doc(db,'orders',id),data);
+const remove=id=>deleteDoc(doc(db,'orders',id));
+const newId=()=>doc(collection(db,'orders')).id;
+async function nextNo(){
+  const maxSeen=orders.reduce((m,o)=>Math.max(m,parseInt(String(o.no||'').split('-').pop(),10)||0),0);
+  const n=await runTransaction(db,async t=>{const ref=doc(db,'counters','orders');const s=await t.get(ref);const v=Math.max(s.exists()?s.data().n||0:0,maxSeen)+1;t.set(ref,{n:v});return v});
+  return cfg.prefix+'-'+String(n).padStart(4,'0');
+}
+const stamp=s=>({t:new Date().toISOString(),s,by:me.name});
+
+/* ---------- orders view ---------- */
+function filtered(){
+  const q=$('q').value.trim().toLowerCase(),pay=$('fPay').value,ful=$('fFul').value,w=$('fWhen').value;
+  return orders.filter(o=>{
+    if(pipeF&&o.status!==pipeF)return false;
+    if(phoneF&&digits(o.phone)!==phoneF)return false;
+    if(pay&&o.payStatus!==pay)return false;
+    if(ful&&o.fulfil!==ful)return false;
+    const open=OPEN(o.status),d=o.due?diff(o.due):99;
+    if(w==='over'&&!(open&&d<0))return false;
+    if(w==='today'&&!(open&&d===0))return false;
+    if(w==='week'&&!(open&&d>=0&&d<=7))return false;
+    if(w==='mine'&&!(open&&o.assigned===me.name))return false;
+    if(w==='closed'&&open)return false;
+    if(!w&&!pipeF&&!open&&!q&&!phoneF)return false;
+    if(q&&![o.no,o.name,o.phone,o.company,o.details,o.type,o.invoice].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>(OPEN(b.status)-OPEN(a.status))||String(a.due||'9').localeCompare(String(b.due||'9'))||(PRI.indexOf(b.priority)-PRI.indexOf(a.priority)));
+}
+function renderKpis(){
+  const t=today(),m=t.slice(0,7),open=orders.filter(o=>OPEN(o.status));
+  const over=open.filter(o=>o.due&&o.due<t).length,dueT=open.filter(o=>o.due===t).length;
+  const owed=orders.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+Math.max(0,calc(o).balance),0);
+  const month=orders.filter(o=>o.status!=='Cancelled'&&String(o.created||'').startsWith(m)).reduce((s,o)=>s+calc(o).total,0);
+  const k=[['Open orders',open.length],['Due today',dueT],['Overdue',over,over>0],['Still to collect',aed(owed)],['Sales this month',aed(month)]];
+  $('kpis').innerHTML=k.map(([l,v,w])=>`<div class="kpi${w?' warn':''}"><small>${l}</small><b>${esc(v)}</b></div>`).join('');
+  $('pipe').innerHTML=STATUSES.filter(s=>s!=='Cancelled').map(s=>`<button type="button" data-s="${esc(s)}" class="${pipeF===s?'on':''}" style="--c:${SCOL[s]}"><b>${orders.filter(o=>o.status===s).length}</b><span>${esc(s)}</span></button>`).join('');
+}
+function renderTable(){
+  const list=filtered(),chips=[];
+  if(pipeF)chips.push(['Stage: '+pipeF,'pipe']);
+  if(phoneF){const c=orders.find(o=>digits(o.phone)===phoneF);chips.push(['Customer: '+(c?c.name:phoneF),'phone'])}
+  $('chips').innerHTML=chips.length?`<p>${chips.map(([t,k])=>`<span class="chip">${esc(t)}<button type="button" data-clear="${k}" aria-label="Clear">✕</button></span>`).join(' ')}</p>`:'';
+  if(!orders.length){$('tblWrap').innerHTML=`<div class="empty"><h3>No orders yet</h3><p>Add the first order to get started.</p><div class="row"><button class="pri" type="button" data-act="new">+ New order</button></div></div>`;return}
+  if(!list.length){$('tblWrap').innerHTML=`<div class="empty"><h3>No matching orders</h3><p>Completed and cancelled orders are hidden unless you search or choose "Completed &amp; cancelled".</p></div>`;return}
+  $('tblWrap').innerHTML=`<table class="stack"><thead><tr><th>Order</th><th>Customer</th><th>Type &amp; qty</th><th>Due</th><th>Status</th><th>Payment</th><th>Pickup / delivery</th><th class="num">Total</th><th></th></tr></thead><tbody>${list.map(o=>{
+    const c=calc(o),d=o.due?diff(o.due):null,open=OPEN(o.status);
+    const dueTxt=d===null||!open?'':d<0?`<small class="late">${-d} day${d<-1?'s':''} late</small>`:d===0?'<small class="soon">Today</small>':d<=2?`<small class="soon">In ${d} day${d>1?'s':''}</small>`:`<small>In ${d} days</small>`;
+    const pc=o.payStatus==='Paid'?'b-Paid':o.payStatus==='Unpaid'?'b-Unpaid':o.payStatus==='Deposit paid'?'b-Deposit':'';
+    return `<tr data-id="${esc(o.id)}"><td><b>${esc(o.no)}</b>${o.priority&&o.priority!=='Normal'?`<small class="rush">${esc(String(o.priority).toUpperCase())}</small>`:''}<small>${esc(o.assigned&&o.assigned!=='Unassigned'?o.assigned:'')}</small></td>
+    <td>${esc(o.name)}<small>${esc(o.company||o.phone)}</small></td>
+    <td>${esc(o.type)}<small>${esc(o.qty)} pcs</small></td>
+    <td>${esc(fmtD(o.due))}${dueTxt}</td>
+    <td><select class="st" data-id="${esc(o.id)}" aria-label="Order status" style="--c:${SCOL[o.status]||'#888'}">${opts(STATUSES,o.status)}</select></td>
+    <td><span class="badge ${pc}">${esc(o.payStatus)}</span>${c.balance>0&&o.status!=='Cancelled'?`<small>Owes ${esc(aed(c.balance))}</small>`:''}</td>
+    <td>${esc(o.fulfil)}<small>${esc(o.delivStatus)}</small></td>
+    <td class="num">${esc(aed(c.total))}</td>
+    <td><button type="button" data-edit="${esc(o.id)}">Open</button></td></tr>`}).join('')}</tbody></table>`;
+}
+
+/* ---------- customers ---------- */
+function renderCustomers(){
+  const map=new Map();
+  for(const o of orders){const k=digits(o.phone)||o.name;const c=map.get(k)||{name:o.name,phone:o.phone,company:o.company,kind:o.custType,n:0,spent:0,owed:0,last:''};
+    c.n++;if(o.status!=='Cancelled'){const x=calc(o);c.spent+=x.total;c.owed+=Math.max(0,x.balance)}
+    if(String(o.created)>c.last){c.last=o.created;c.name=o.name;c.company=o.company||c.company}map.set(k,c)}
+  const q=$('cq').value.trim().toLowerCase();
+  const list=[...map.values()].filter(c=>!q||[c.name,c.phone,c.company].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.spent-a.spent);
+  if(!list.length){$('custWrap').innerHTML=`<div class="empty"><h3>No customers yet</h3><p>Customers appear here from their orders, matched by phone number.</p></div>`;return}
+  $('custWrap').innerHTML=`<table class="stack"><thead><tr><th>Customer</th><th>Phone</th><th>Type</th><th class="num">Orders</th><th class="num">Total spent</th><th class="num">Owes</th><th>Last order</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td>${esc(c.name)}<small>${esc(c.company)}</small></td><td>${esc(c.phone)}</td><td>${esc(c.kind)}</td><td class="num">${c.n}</td><td class="num">${esc(aed(c.spent))}</td><td class="num${c.owed>0?' late':''}">${c.owed>0?esc(aed(c.owed)):'–'}</td><td>${esc(fmtD(c.last))}</td><td><button type="button" data-cust="${esc(digits(c.phone))}">Orders</button></td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- form ---------- */
+const F=[['c_name','name'],['c_phone','phone'],['c_email','email'],['c_company','company'],['c_kind','custType'],['c_source','source'],['o_type','type'],['o_qty','qty','n'],['o_details','details'],['o_art','artwork'],['o_artlink','artLink'],['o_status','status'],['o_pri','priority'],['o_due','due'],['o_staff','assigned'],['p_unit','unit','n'],['p_design','designFee','n'],['p_deliv','deliveryFee','n'],['p_disc','discount','n'],['p_vat','vat','b'],['p_paid','paid','n'],['p_method','payMethod'],['p_status','payStatus'],['p_inv','invoice'],['d_method','fulfil'],['d_status','delivStatus'],['d_emirate','emirate'],['d_date','delivDate'],['d_addr','address'],['o_notes','notes']];
+const withVal=(a,v)=>!v||a.includes(v)?a:[...a,v];
+function fillSelects(o){
+  $('c_kind').innerHTML=opts(KINDS,o.custType);$('c_source').innerHTML=opts(SOURCES,o.source);
+  $('o_type').innerHTML=opts(withVal(cfg.types,o.type),o.type);
+  $('o_art').innerHTML=opts(ART,o.artwork);$('o_status').innerHTML=opts(STATUSES,o.status);$('o_pri').innerHTML=opts(PRI,o.priority);
+  $('o_staff').innerHTML=opts(withVal(staffNames(),o.assigned),o.assigned);
+  $('p_method').innerHTML=opts(METHODS,o.payMethod);$('p_status').innerHTML=opts(PAY,o.payStatus);
+  $('d_method').innerHTML=opts(FUL,o.fulfil);$('d_status').innerHTML=opts(DST[o.fulfil]||DST.Pickup,o.delivStatus);$('d_emirate').innerHTML=opts(EMIR,o.emirate);
+  $('phones').innerHTML=[...new Set(orders.map(x=>x.phone).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join('');
+}
+function readForm(){const o={};for(const[id,k,t]of F){const e=$(id);o[k]=t==='b'?e.checked:t==='n'?(e.value===''?0:+e.value):e.value.trim()}return o}
+function showSum(){const c=calc(readForm());$('sum').innerHTML=[['Subtotal',c.sub],['VAT',c.vatAmt],['Total',c.total],['Balance due',c.balance]].map(([l,v])=>`<div><small>${l}</small><b${l==='Balance due'&&v>0?' class="late"':''}>${esc(aed(v))}</b></div>`).join('')}
+function openForm(id){
+  editing=id||null;
+  const o=id?orders.find(x=>x.id===id):{custType:'Individual',source:'Instagram',type:cfg.types[0],qty:'',status:'New',priority:'Normal',due:addDays(3),assigned:'Unassigned',vat:cfg.vat,payMethod:'Cash',payStatus:'Unpaid',fulfil:'Pickup',delivStatus:'Not ready',emirate:'Ajman',artwork:'Customer file'};
+  if(!o)return;
+  fillSelects(o);
+  for(const[id2,k,t]of F){const e=$(id2);if(t==='b')e.checked=!!o[k];else if(e.tagName!=='SELECT')e.value=o[k]??''}
+  $('fTitle').textContent=id?`${o.no} · ${o.name}`:'New order';$('fDel').hidden=!(id&&isAdmin());$('fErr').textContent='';$('delBox').hidden=true;
+  $('hist').innerHTML=id&&o.history?.length?'<b>History</b>'+o.history.slice().reverse().map(h=>`<p>${esc(new Date(h.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${esc(h.s)}${h.by?' · '+esc(h.by):''}</p>`).join(''):'';
+  showSum();$('ov').hidden=false;setTimeout(()=>$('c_name').focus(),50);
+}
+const closeForm=()=>{$('ov').hidden=true;editing=null};
+async function saveForm(ev){
+  ev.preventDefault();
+  const o=readForm(),miss=[];
+  if(!o.name)miss.push('name');if(!o.phone)miss.push('phone');if(!(o.qty>0))miss.push('quantity');if(!o.due)miss.push('due date');
+  if(miss.length){$('fErr').textContent='Please add '+miss.join(', ')+'.';return}
+  const old=editing?orders.find(x=>x.id===editing):null,hist=[...(old?.history||[])];
+  if(!old)hist.push(stamp('Order created'));
+  else{if(old.status!==o.status)hist.push(stamp('Status → '+o.status));if(old.payStatus!==o.payStatus)hist.push(stamp('Payment → '+o.payStatus));if(old.delivStatus!==o.delivStatus)hist.push(stamp(o.fulfil+' → '+o.delivStatus))}
+  $('fSave').disabled=true;
+  try{
+    const data={...o,...calc(o),no:old?.no||await nextNo(),created:old?.created||today(),createdBy:old?.createdBy||me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist.slice(-40),completedOn:o.status==='Completed'?(old?.completedOn||today()):'',sample:!!old?.sample};
+    await write(editing||newId(),data);toast(old?'Order saved':'Order '+data.no+' added');closeForm()}
+  catch(e){$('fErr').textContent=failMsg(e)}
+  finally{$('fSave').disabled=false}
+}
+async function quickStatus(id,s,sel){
+  const o=orders.find(x=>x.id===id);if(!o||o.status===s)return;
+  try{await updateDoc(doc(db,'orders',id),{status:s,updatedAt:new Date().toISOString(),updatedBy:me.name,history:[...(o.history||[]),stamp('Status → '+s)].slice(-40),completedOn:s==='Completed'?(o.completedOn||today()):''});toast(o.no+' → '+s)}
+  catch(e){sel.value=o.status;toast(failMsg(e))}
+}
+
+/* ---------- export ---------- */
+const COLS=[['Order no','no'],['Created','created'],['Due date','due'],['Customer','name'],['Phone','phone'],['Email','email'],['Company','company'],['Customer type','custType'],['Source','source'],['Order type','type'],['Details','details'],['Quantity','qty'],['Unit price','unit'],['Design fee','designFee'],['Delivery fee','deliveryFee'],['Discount','discount'],['VAT','vatAmt'],['Total','total'],['Amount paid','paid'],['Balance','balance'],['Payment method','payMethod'],['Payment status','payStatus'],['Order status','status'],['Priority','priority'],['Assigned to','assigned'],['Artwork','artwork'],['Artwork link','artLink'],['Pickup / delivery','fulfil'],['Delivery status','delivStatus'],['Emirate','emirate'],['Delivery date','delivDate'],['Address','address'],['Invoice no','invoice'],['Created by','createdBy'],['Last updated by','updatedBy'],['Completed on','completedOn'],['Notes','notes']];
+function exportRows(){
+  const f=$('eFrom').value,t=$('eTo').value,b=$('eBasis').value,inc=$('eCancel').checked;
+  return orders.filter(o=>{const d=o[b]||'';return(!f||d>=f)&&(!t||d<=t)&&(inc||o.status!=='Cancelled')}).map(o=>({...o,...calc(o)})).sort((a,b2)=>String(a.no).localeCompare(String(b2.no)));
+}
+const cell=v=>typeof v==='number'?v:/^[=+\-@]/.test(String(v??''))?"'"+v:String(v??'');
+function previewExport(){const r=exportRows();$('ePrev').textContent=`${r.length} order${r.length===1?'':'s'} in this period · value ${aed(r.reduce((s,o)=>s+o.total,0))} · still to collect ${aed(r.reduce((s,o)=>s+Math.max(0,o.balance),0))}`}
+function summary(r){
+  const by=k=>{const m=new Map();for(const o of r){const v=o[k]||'(blank)';const x=m.get(v)||{n:0,val:0,qty:0,bal:0};x.n++;x.val+=o.total;x.qty+=+o.qty||0;x.bal+=Math.max(0,o.balance);m.set(v,x)}return[...m].sort((a,b)=>b[1].val-a[1].val)};
+  const tot=r.reduce((s,o)=>s+o.total,0),paid=r.reduce((s,o)=>s+(+o.paid||0),0),bal=r.reduce((s,o)=>s+Math.max(0,o.balance),0);
+  return[['Awraaq order report'],['Period',`${$('eFrom').value||'start'} to ${$('eTo').value||'today'}`,'by '+$('eBasis').selectedOptions[0].text.toLowerCase()],[],
+    ['Orders',r.length],['Total value (AED)',r2(tot)],['Collected (AED)',r2(paid)],['Still to collect (AED)',r2(bal)],[],
+    ['By order status','Orders','Value (AED)'],...by('status').map(([k,x])=>[k,x.n,r2(x.val)]),[],
+    ['By order type','Orders','Quantity','Value (AED)'],...by('type').map(([k,x])=>[k,x.n,x.qty,r2(x.val)]),[],
+    ['By payment status','Orders','Still to collect (AED)'],...by('payStatus').map(([k,x])=>[k,x.n,r2(x.bal)]),[],
+    ['By source','Orders','Value (AED)'],...by('source').map(([k,x])=>[k,x.n,r2(x.val)]),[],
+    ['By staff','Orders','Value (AED)'],...by('assigned').map(([k,x])=>[k,x.n,r2(x.val)])];
+}
+const fname=ext=>`awraaq-orders_${$('eFrom').value||'all'}_to_${$('eTo').value||today()}.${ext}`;
+function download(name,blob){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('eMsg').textContent='Downloaded '+name}
+function doXlsx(){
+  const r=exportRows();if(!r.length){$('eMsg').textContent='No orders in this period.';return}
+  if(!window.XLSX){$('eMsg').textContent='Excel export could not load. Use Download CSV instead.';return}
+  const wb=XLSX.utils.book_new();
+  const ws=XLSX.utils.aoa_to_sheet([COLS.map(c=>c[0]),...r.map(o=>COLS.map(([,k])=>cell(o[k])))]);
+  ws['!cols']=COLS.map(([h])=>({wch:Math.max(10,h.length+2)}));ws['!autofilter']={ref:ws['!ref']};
+  XLSX.utils.book_append_sheet(wb,ws,'Orders');
+  const s=XLSX.utils.aoa_to_sheet(summary(r));s['!cols']=[{wch:28},{wch:14},{wch:16},{wch:16}];
+  XLSX.utils.book_append_sheet(wb,s,'Summary');
+  download(fname('xlsx'),new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+function table(sep){const r=exportRows();const q=v=>{const s=String(cell(v));return sep===','?(/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s):s.replace(/[\t\n]/g,' ')};return[COLS.map(c=>c[0]).join(sep),...r.map(o=>COLS.map(([,k])=>q(o[k])).join(sep))].join('\n')}
+function doCsv(){if(!exportRows().length){$('eMsg').textContent='No orders in this period.';return}download(fname('csv'),new Blob(['\ufeff'+table(',')],{type:'text/csv'}))}
+async function doCopy(){
+  if(!exportRows().length){$('eMsg').textContent='No orders in this period.';return}
+  try{await navigator.clipboard.writeText(table('\t'));$('eMsg').textContent='Copied. Open a blank Google Sheet, click A1 and paste.'}
+  catch{$('eMsg').textContent='Copy was blocked by the browser. Use Download Excel instead.'}
+}
+
+/* ---------- setup & samples ---------- */
+function showCfg(){$('sTypes').value=cfg.types.join('\n');$('sPrefix').value=cfg.prefix;$('sVat').checked=!!cfg.vat}
+async function saveCfg(){
+  const types=[...new Set($('sTypes').value.split('\n').map(s=>s.trim()).filter(Boolean))];
+  const n={types:types.length?types:['Other'],prefix:($('sPrefix').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'')||'AWR'),vat:$('sVat').checked};
+  try{await setDoc(doc(db,'config','main'),n);$('sMsg').textContent='Setup saved.'}catch(e){$('sMsg').textContent=failMsg(e)}
+}
+async function addSamples(){
+  const S=[['Fatima Al Suwaidi','050 412 7781','Individual','Instagram','Printed cups',50,'12oz white, maroon print, wedding names',1.9,75,'Design',2,'Deposit paid',50,'Delivery','Scheduled','Ajman',''],
+  ['Ahmed Rahman','055 230 9904','Contractor','WhatsApp','Signage',6,'Site safety boards 60x90cm, 5mm forex',85,0,'Printing',1,'Unpaid',0,'Pickup','Not ready','Ajman','Al Noor Contracting'],
+  ['Bright Kids Nursery','06 744 2210','School / nursery','Referral','Gift bags',25,'Graduation bags, kraft, 2 colour',5.6,0,'Proof sent',5,'Paid',0,'Delivery','Not ready','Sharjah',''],
+  ['Maryam Khalid','056 778 1203','Individual','TikTok','Tags & stickers',100,'5cm round, gold foil, Eid',0.6,0,'Ready',-1,'Paid',0,'Pickup','Ready for pickup','Ajman',''],
+  ['Omar Haddad','052 990 4412','Business','Website','Business cards',500,'350gsm matte, 2 sided',0.24,0,'Approved',-2,'Deposit paid',60,'Pickup','Not ready','Dubai','Haddad Realty'],
+  ['Sara Nasser','050 118 6630','Event / wedding planner','Instagram','Acrylic',4,'Welcome sign 60x90, mirror gold',180,75,'New',8,'Unpaid',0,'Delivery','Not ready','Dubai','Sara Events']];
+  $('smMsg').textContent='Adding…';
+  try{for(const[name,phone,custType,source,type,qty,details,unit,designFee,status,dd,payStatus,paid,fulfil,delivStatus,emirate,company]of S){
+    const o={name,phone,email:'',company,custType,source,type,qty,details,artwork:designFee?'Design by Awraaq':'Customer file',artLink:'',status,priority:dd<2?'Rush':'Normal',due:addDays(dd),assigned:'Unassigned',unit,designFee,deliveryFee:fulfil==='Delivery'?25:0,discount:0,vat:true,paid,payMethod:'Card',payStatus,invoice:'',fulfil,delivStatus,emirate,delivDate:'',address:'',notes:'Sample order',sample:true};
+    if(payStatus==='Paid')o.paid=calc(o).total;
+    await write(newId(),{...o,...calc(o),no:await nextNo(),created:today(),createdBy:me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:[stamp('Order created')],completedOn:''})}
+    $('smMsg').textContent='Sample orders added. Open the Orders tab.'}catch(e){$('smMsg').textContent=failMsg(e)}
+}
+async function delSamples(){const s=orders.filter(o=>o.sample);if(!s.length){$('smMsg').textContent='No sample orders to remove.';return}
+  try{for(const o of s)await remove(o.id);$('smMsg').textContent=`Removed ${s.length} sample orders.`}catch(e){$('smMsg').textContent=failMsg(e)}}
+
+/* ---------- staff ---------- */
+const secondary=initializeApp(firebaseConfig,'staff-creator');const secAuth=getAuth(secondary);
+function renderStaff(){
+  if(!isAdmin())return;
+  const owners=OWNER_EMAILS.map(e=>`<tr><td>Owner<small>Set in the system settings</small></td><td>${esc(e)}</td><td>Owner</td><td>Active</td><td></td></tr>`).join('');
+  $('staffWrap').innerHTML=`<table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Access</th><th></th></tr></thead><tbody>${owners}${staff.map(s=>`<tr><td>${esc(s.name)}<small>Added ${esc(fmtD(s.created))}</small></td><td>${esc(s.email)}</td>
+    <td>${s.id===me.uid?esc(s.role):`<select data-role="${esc(s.id)}" aria-label="Role">${['staff','admin'].map(r=>`<option${r===s.role?' selected':''}>${r}</option>`).join('')}</select>`}</td>
+    <td>${s.active?'Active':'<span class="late">Removed</span>'}</td>
+    <td>${s.id===me.uid?'':`<button type="button" data-active="${esc(s.id)}">${s.active?'Remove access':'Give access back'}</button>`}</td></tr>`).join('')}</tbody></table>`;
+}
+async function addStaff(){
+  const name=$('nName').value.trim(),email=$('nEmail').value.trim().toLowerCase(),pw=$('nPass').value,role=$('nRole').value,m=$('nMsg');
+  if(!name||!email||pw.length<8){m.textContent='Add a name, an email and a password of at least 8 characters.';return}
+  $('nAdd').disabled=true;m.textContent='Adding…';
+  try{const cred=await createUserWithEmailAndPassword(secAuth,email,pw);
+    await setDoc(doc(db,'staff',cred.user.uid),{name,email,role,active:true,created:today()});
+    await signOut(secAuth);
+    m.textContent=`${name} can now sign in with ${email} and the temporary password.`;$('nName').value=$('nEmail').value=$('nPass').value=''}
+  catch(e){m.textContent=e.code==='auth/email-already-in-use'?'This email already has an account. If they were removed, use "Give access back" in the list.':e.code==='auth/invalid-email'?'That email is not valid.':e.code==='auth/weak-password'?'Choose a stronger password.':failMsg(e)}
+  finally{$('nAdd').disabled=false}
+}
+$('staffWrap').addEventListener('click',async e=>{const b=e.target.closest('[data-active]');if(!b)return;const s=staff.find(x=>x.id===b.dataset.active);if(!s)return;
+  try{await updateDoc(doc(db,'staff',s.id),{active:!s.active});toast(s.name+(s.active?' can no longer sign in':' can sign in again'))}catch(err){toast(failMsg(err))}});
+$('staffWrap').addEventListener('change',async e=>{const sel=e.target.closest('[data-role]');if(!sel)return;
+  try{await updateDoc(doc(db,'staff',sel.dataset.role),{role:sel.value});toast('Role changed')}catch(err){toast(failMsg(err))}});
+$('nAdd').addEventListener('click',addStaff);
+
+/* ---------- routing & events ---------- */
+function route(){if(!me)return;let v=(location.hash||'#orders').slice(1);
+  if(!['orders','customers','reports','staff'].includes(v)||((v==='reports'||v==='staff')&&!isAdmin()))v='orders';
+  for(const s of ['orders','customers','reports','staff'])$('v-'+s).hidden=s!==v;
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));render()}
+function render(){if(!me)return;renderKpis();renderTable();renderCustomers();if(isAdmin()){previewExport();renderStaff()}}
+
+$('fPay').innerHTML='<option value="">Any payment</option>'+opts(PAY);
+$('fFul').innerHTML='<option value="">Pickup &amp; delivery</option>'+opts(FUL);
+['q','fPay','fFul','fWhen'].forEach(id=>$(id).addEventListener('input',renderTable));
+$('cq').addEventListener('input',renderCustomers);
+['eFrom','eTo','eBasis','eCancel'].forEach(id=>$(id).addEventListener('input',previewExport));
+$('eFrom').value=today().slice(0,8)+'01';$('eTo').value=today();
+$('pipe').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;pipeF=pipeF===b.dataset.s?'':b.dataset.s;render()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;if(b.dataset.clear==='pipe')pipeF='';else phoneF='';render()});
+$('tblWrap').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openForm(b.dataset.edit);if(e.target.closest('[data-act]'))openForm()});
+$('tblWrap').addEventListener('dblclick',e=>{const r=e.target.closest('tr[data-id]');if(r&&!e.target.closest('select,button'))openForm(r.dataset.id)});
+$('tblWrap').addEventListener('change',e=>{const s=e.target.closest('select.st');if(s)quickStatus(s.dataset.id,s.value,s)});
+$('custWrap').addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if(!b)return;phoneF=b.dataset.cust;pipeF='';$('fWhen').value='';$('q').value='';location.hash='#orders'});
+$('newBtn').addEventListener('click',()=>openForm());
+$('fClose').addEventListener('click',closeForm);
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeForm()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeForm()});
+$('f').addEventListener('submit',saveForm);
+$('f').addEventListener('input',e=>{
+  if(e.target.id==='d_method')$('d_status').innerHTML=opts(DST[e.target.value],'Not ready');
+  if(['p_paid','p_unit','o_qty'].includes(e.target.id)){const c=calc(readForm()),p=+$('p_paid').value||0;if($('p_status').value!=='Refunded')$('p_status').value=p<=0?'Unpaid':p>=c.total&&c.total>0?'Paid':'Deposit paid'}
+  if(e.target.id==='c_phone'&&!editing){const m=orders.filter(o=>digits(o.phone)===digits(e.target.value)&&digits(e.target.value).length>6).pop();if(m&&!$('c_name').value){$('c_name').value=m.name;$('c_email').value=m.email||'';$('c_company').value=m.company||'';$('c_kind').value=m.custType;$('c_source').value='Repeat customer'}}
+  showSum()});
+$('fDel').addEventListener('click',()=>{const o=orders.find(x=>x.id===editing);$('delTxt').textContent=`Delete ${o?.no||'this order'} for ${o?.name||''}? This cannot be undone.`;$('delBox').hidden=false});
+$('delNo').addEventListener('click',()=>$('delBox').hidden=true);
+$('delYes').addEventListener('click',async()=>{try{const no=orders.find(x=>x.id===editing)?.no;await remove(editing);toast('Deleted '+(no||'order'));closeForm()}catch(e){$('fErr').textContent=failMsg(e);$('delBox').hidden=true}});
+$('eXlsx').addEventListener('click',doXlsx);$('eCsv').addEventListener('click',doCsv);$('eCopy').addEventListener('click',doCopy);
+$('sSave').addEventListener('click',saveCfg);$('smAdd').addEventListener('click',addSamples);$('smDel').addEventListener('click',delSamples);
+window.addEventListener('hashchange',route);
+showCfg();
+</script>
+</body>
+</html>
