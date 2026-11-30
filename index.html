@@ -415,6 +415,15 @@ legend+*{clear:both}
       <p class="msg" id="bMsg" role="status"></p>
     </div>
     <div class="card">
+      <h2>Import orders</h2>
+      <p>Add many orders at once, such as old sales, from an Excel or CSV file with the same columns as the Excel export. Order numbers are given automatically, oldest first. Orders already in the system are skipped.</p>
+      <div class="note" id="smBox" hidden><span id="smTxt"></span> <button type="button" class="sm danger-o" id="smDel" style="margin-inline-start:8px">Remove sample orders</button></div>
+      <label>Excel or CSV file<input type="file" id="impFile" accept=".xlsx,.xls,.csv"></label>
+      <div class="msg" id="impPrev"></div>
+      <div class="acts"><button class="pri" id="impGo" type="button" disabled>Import orders</button></div>
+      <p class="msg" id="impMsg" role="status"></p>
+    </div>
+    <div class="card">
       <h2>Lists</h2>
       <p>One item per line.</p>
       <div class="g2">
@@ -537,17 +546,17 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const STATUSES=['New','Design','Proof sent','Approved','Printing','Finishing','Ready','Completed','Cancelled'];
 const SCOL={New:'#8a7f78',Design:'#285a8c','Proof sent':'#c27a00',Approved:'#2a8a8a',Printing:'#7b1d2c',Finishing:'#6b4aa0',Ready:'#1f7a4d',Completed:'#3d3330',Cancelled:'#b3261e'};
 const PAY=['Unpaid','Deposit paid','Paid','Refunded'];
-const METHODS=['Cash','Card','Bank transfer','Payment link','Cash on delivery'];
+const METHODS=['Cash','Card','Bank transfer','Payment link','Tabby','Cash on delivery'];
 const FUL=['Pickup','Delivery'];
 const DST={Pickup:['Not ready','Ready for pickup','Picked up'],Delivery:['Not ready','Scheduled','Out for delivery','Delivered','Failed attempt']};
-const SOURCES=['Instagram','WhatsApp','TikTok','Website','Walk-in','Referral','Repeat customer'];
+const SOURCES=['Instagram','WhatsApp','TikTok','Website','Walk-in','Referral','Repeat customer','Not recorded'];
 const KINDS=['Individual','Business','Event / wedding planner','School / nursery','Contractor'];
 const ART=['Customer file','Design by Awraaq','Reprint (file on record)'];
 const PRI=['Normal','Rush','Same day'];
 const EMIR=['Ajman','Sharjah','Dubai','Abu Dhabi','Umm Al Quwain','Ras Al Khaimah','Fujairah'];
 const OPEN=s=>s!=='Completed'&&s!=='Cancelled';
 const DEF_BIZ={name:'Awraaq',nameAr:'',tag:'',addr:'',phone:'+971 55 8304114',email:'awraaq.ae2023@gmail.com',ig:'awraaq.ae',tt:'aawraaq_ae',web:'',trn:'',title:'Receipt',foot:'Thank you for choosing awraaq.',logo:''};
-let cfg={types:['Printed cups','Tags & stickers','Gift bags','Acrylic','Wrapping paper','Business cards','Flyers & brochures','Banners & roll-ups','Signage','Other'],
+let cfg={types:['Printed cups','Tags & stickers','Gift bags','Giveaways','Cotton letters','Wrapping paper','Acrylic','Event theme','Digital design','Business cards','Flyers & brochures','Banners & roll-ups','Signage','Mixed order','Other'],
   cats:['Paper & printing materials','Ink & toner','Machine repair & maintenance','New equipment','Packaging','Outsourced printing','Delivery & transport','Marketing & ads','Rent','Salaries & wages','Electricity & water','Internet & phone','Licences & government fees','Software & subscriptions','Other'],
   vat:true,prefix:'AWR',biz:{...DEF_BIZ}};
 let orders=[],expenses=[],staff=[],me=null,unsubs=[],editing=null,xEditing=null,pipeF='',phoneF='',pendingLogo=null;
@@ -698,7 +707,7 @@ function fillSelects(o){
   $('o_type').innerHTML=opts(withVal(cfg.types,o.type),o.type);
   $('o_art').innerHTML=opts(ART,o.artwork);$('o_status').innerHTML=opts(STATUSES,o.status);$('o_pri').innerHTML=opts(PRI,o.priority);
   $('o_staff').innerHTML=opts(withVal(staffNames(),o.assigned),o.assigned);
-  $('p_method').innerHTML=opts(METHODS,o.payMethod);$('p_status').innerHTML=opts(PAY,o.payStatus);
+  $('p_method').innerHTML=opts(withVal(METHODS,o.payMethod),o.payMethod);$('p_status').innerHTML=opts(PAY,o.payStatus);
   $('d_method').innerHTML=opts(FUL,o.fulfil);$('d_status').innerHTML=opts(DST[o.fulfil]||DST.Pickup,o.delivStatus);$('d_emirate').innerHTML=opts(EMIR,o.emirate);
   $('phones').innerHTML=[...new Set(orders.map(x=>x.phone).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join('');
 }
@@ -917,7 +926,7 @@ async function makeReceipt(o){
   for(const it of items){
     x.font=`400 21px ${SANS}`;const sub=it.sub?wrap(x,it.sub,cQ-P-120).slice(0,3):[];
     const h=Math.max(84,58+sub.length*30+22);
-    txt(it.d,P,y+50,{s:25,w:500});sub.forEach((l,j)=>txt(l,P,y+84+j*30,{s:21,col:MUTE}));
+    txt(it.d,P,y+50,{s:25,w:500});const ar=/[\u0600-\u06FF]/.test(it.sub||'');sub.forEach((l,j)=>{if(ar)x.direction='rtl';txt(l,ar?cQ-120:P,y+84+j*30,{s:21,col:MUTE,al:ar?'right':'left'});x.direction='ltr'});
     txt(it.q,cQ,y+50,{s:24,al:'right'});txt(it.u===''?'':money(it.u),cU,y+50,{s:24,al:'right'});
     txt((it.a<0?'− ':'')+money(Math.abs(it.a)),cA,y+50,{s:24,w:500,al:'right'});
     y+=h;hr(y,LINE);
@@ -971,6 +980,62 @@ $('rDl').addEventListener('click',()=>{if(rBlob){download(rName,rBlob);$('rMsg')
 $('rShare').addEventListener('click',async()=>{if(!rBlob)return;try{await navigator.share({files:[new File([rBlob],rName,{type:'image/png'})],title:rName})}catch(e){if(e.name!=='AbortError')$('rMsg').textContent='Sharing did not work. Use Download instead.'}});
 $('rPrint').addEventListener('click',()=>{if(!rUrl)return;$('printImg').src=rUrl;document.body.classList.add('printing');setTimeout(()=>window.print(),150)});
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+
+/* ---------- import ---------- */
+const L2K=Object.fromEntries([...SCOLS,['Created','created'],['Address','address'],['Delivery date','delivDate'],['Artwork','artwork'],['Artwork link','artLink']].map(([l,k])=>[l.toLowerCase(),k]));
+let impRows=[];
+const cellDate=v=>v instanceof Date?iso(v):typeof v==='number'?iso(new Date(Math.round((v-25569)*864e5))):String(v||'').trim().slice(0,10);
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const pick=(v,list,def)=>{const t=String(v||'').trim().toLowerCase();return list.find(x=>x.toLowerCase()===t)||def};
+const dupKey=o=>(digits(o.phone)||String(o.name||'').trim())+'|'+o.created+'|'+r2(calc(o).total);
+function renderSamples(){const n=orders.filter(o=>o.sample).length;$('smBox').hidden=!n||!isOwner();$('smTxt').textContent=`There ${n===1?'is 1 sample order':'are '+n+' sample orders'} left from testing.`}
+$('impFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];impRows=[];$('impGo').disabled=true;$('impMsg').textContent='';if(!f){$('impPrev').textContent='';return}
+  if(!window.XLSX){$('impPrev').textContent='The Excel reader could not load. Check the internet and reload.';return}
+  try{
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+    const ws=wb.Sheets['Orders']||wb.Sheets['Sales']||wb.Sheets[wb.SheetNames[0]];
+    const rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:true});
+    const have=new Set(orders.filter(o=>!o.sample).map(dupKey));const seen=new Set();let miss=0,dup=0;
+    for(const r of rows){
+      const o={};for(const[k,v]of Object.entries(r)){const key=L2K[String(k).trim().toLowerCase()];if(key)o[key]=v}
+      const name=String(o.name||'').trim(),phone=String(o.phone||'').trim();
+      if(!name&&!phone){continue}
+      const created=cellDate(o.created)||today();
+      const total=num(o.total),qty=num(o.qty)||1,unit=o.unit===''||o.unit==null?(total/qty):num(o.unit);
+      const x={name:name||'Customer',phone,email:String(o.email||''),company:String(o.company||''),custType:pick(o.custType,KINDS,'Individual'),source:pick(o.source,SOURCES,'Instagram'),
+        created,due:cellDate(o.due)||created,type:String(o.type||'Other').trim(),details:String(o.details||''),qty,unit:r2(unit),designFee:num(o.designFee),deliveryFee:num(o.deliveryFee),discount:num(o.discount),vat:num(o.vatAmt)>0,
+        paid:num(o.paid),payMethod:String(o.payMethod||'').trim(),payStatus:pick(o.payStatus,PAY,'Unpaid'),status:pick(o.status,STATUSES,'New'),priority:pick(o.priority,PRI,'Normal'),assigned:String(o.assigned||'Unassigned')||'Unassigned',
+        artwork:pick(o.artwork,ART,'Customer file'),artLink:String(o.artLink||''),fulfil:pick(o.fulfil,FUL,'Pickup'),emirate:pick(o.emirate,EMIR,''),delivDate:cellDate(o.delivDate),address:String(o.address||''),invoice:String(o.invoice||''),notes:String(o.notes||'')};
+      x.delivStatus=pick(o.delivStatus,DST[x.fulfil],'Not ready');x.completedOn=x.status==='Completed'?(cellDate(o.completedOn)||x.due):'';
+      if(!(x.qty>0)){miss++;continue}
+      const k=dupKey(x);if(have.has(k)||seen.has(k)){dup++;continue}seen.add(k);impRows.push(x);
+    }
+    impRows.sort((a,b)=>a.created.localeCompare(b.created));
+    const tot=impRows.reduce((a,o)=>a+calc(o).total,0);
+    const first=impRows[0]?.created,last=impRows.at(-1)?.created;
+    $('impPrev').innerHTML=impRows.length?`<b>${impRows.length} orders ready to import</b> · ${esc(fmtLong(first))}${first!==last?' to '+esc(fmtLong(last)):''} · total ${esc(aed(tot))}${dup?` · ${dup} already in the system, skipped`:''}${miss?` · ${miss} without a quantity, skipped`:''}`:`Nothing to import${dup?`: all ${dup} orders are already in the system`:''}.`;
+    $('impGo').disabled=!impRows.length;$('impGo').textContent=impRows.length?`Import ${impRows.length} orders`:'Import orders';
+  }catch(err){$('impPrev').textContent='That file could not be read: '+(err.message||err)}
+});
+$('impGo').addEventListener('click',async()=>{
+  if(!impRows.length)return;const b=$('impGo');b.disabled=true;let done=0;
+  try{
+    for(const x of impRows){const no=await nextNo();await write(newId(),{...x,...calc(x),no,createdBy:me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:[stamp('Imported (dated '+fmtD(x.created)+')')],sample:false});done++;$('impMsg').textContent=`Importing… ${done} of ${impRows.length}`}
+    const newTypes=[...new Set(impRows.map(o=>o.type))].filter(t=>t&&!cfg.types.includes(t));
+    if(newTypes.length){try{await setDoc(doc(db,'config','main'),{...cfg,types:[...cfg.types,...newTypes]})}catch{}}
+    $('impMsg').textContent=`Done. ${done} orders imported.`+(newTypes.length?` New order types added: ${newTypes.join(', ')}.`:'');toast(done+' orders imported');
+    impRows=[];$('impFile').value='';$('impPrev').textContent='';b.textContent='Import orders';
+  }catch(e){$('impMsg').textContent=`Stopped after ${done} orders: ${failMsg(e)}. Choose the same file again to import the rest; orders already saved are skipped.`;b.disabled=false}
+});
+$('smDel').addEventListener('click',async()=>{
+  const btn=$('smDel');if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Confirm: remove them';return}
+  btn.disabled=true;const list=orders.filter(o=>o.sample);
+  try{for(const o of list)await remove(o.id);
+    if(!orders.some(o=>!o.sample&&!list.includes(o)))await setDoc(doc(db,'counters','orders'),{n:0});
+    toast(`Removed ${list.length} sample orders`)}catch(e){toast(failMsg(e))}
+  finally{btn.disabled=false;btn.dataset.sure='';btn.textContent='Remove sample orders'}
+});
 
 /* ---------- setup ---------- */
 const BF=[['b_name','name'],['b_nameAr','nameAr'],['b_tag','tag'],['b_addr','addr'],['b_phone','phone'],['b_email','email'],['b_ig','ig'],['b_tt','tt'],['b_web','web'],['b_trn','trn'],['b_title','title'],['b_foot','foot']];
@@ -1038,7 +1103,7 @@ function route(){if(!me)return;let v=(location.hash||'#orders').slice(1);
   $('pageTitle').textContent=TITLES[v][0];$('pageSub').textContent=TITLES[v][1];document.title=TITLES[v][0]+' · Awraaq';$('newBtn').hidden=v!=='orders';closeNav();
   for(const s of VIEWS)$('v-'+s).hidden=s!==v;
   document.querySelectorAll('#tabs a,.bnav a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});render()}
-function render(){if(!me)return;renderKpis();renderTable();renderCustomers();$('navOpen').textContent=orders.filter(o=>OPEN(o.status)).length||'';if(isAdmin()){renderExpenses();renderReports()}if(isOwner())renderStaff()}
+function render(){if(!me)return;renderKpis();renderTable();renderCustomers();$('navOpen').textContent=orders.filter(o=>OPEN(o.status)).length||'';if(isAdmin()){renderExpenses();renderReports()}if(isOwner()){renderStaff();renderSamples()}}
 function closeNav(){$('side').classList.remove('open');$('scrim').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('moreBtn').setAttribute('aria-expanded','false')}
 function openNav(){$('side').classList.add('open');$('scrim').hidden=false;$('menuBtn').setAttribute('aria-expanded','true');$('moreBtn').setAttribute('aria-expanded','true')}
 $('moreBtn').addEventListener('click',()=>$('side').classList.contains('open')?closeNav():openNav());
