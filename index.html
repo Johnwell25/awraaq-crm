@@ -485,6 +485,10 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 .delbox input,.delbox textarea{flex:1 1 100%;margin:0}.drbox .err{flex:1 1 100%;margin:0}.drbox .err:empty{display:none}
 .aplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-bottom:22px}.aplist .empty{grid-column:1/-1}
 .oc-top small.late{font-size:11.5px}
+.donepop{position:fixed;inset:0;z-index:60;background:rgb(20 14 12/.45);display:grid;place-items:center;padding:16px}
+.donepop .done{position:relative;width:min(520px,100%);margin:0;box-shadow:var(--sh2);padding:40px 24px 28px}
+.xbtn{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:0;background:transparent;font-size:18px;color:var(--mute)}
+.xbtn:hover{background:var(--hov);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -629,13 +633,14 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
     </aside>
     <div class="tbar"><div><b id="tBarTot" data-dyn>AED 0.00</b><small id="tBarBal" data-dyn></small></div><button class="pri" id="tBarSave" type="button">Save order</button></div>
    </div>
-   <div class="card done" id="tDone" hidden>
+   <div class="donepop" id="tDone" hidden role="dialog" aria-modal="true" aria-labelledby="tDoneTxt"><div class="card done">
+    <button type="button" class="xbtn" id="tDoneX" aria-label="Close">✕</button>
     <div class="tick" aria-hidden="true">✓</div>
     <h2 id="tDoneTxt" data-dyn></h2>
     <p id="tDoneSub" data-dyn></p>
     <div class="acts center"><button type="button" class="pri" id="tDoneWa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Send WhatsApp confirmation</span></button><button type="button" id="tDoneRcpt">Receipt</button><button type="button" id="tDoneOpen">Open order</button></div>
     <button type="button" class="link" id="tAgain">Take another order</button>
-   </div>
+   </div></div>
   </section>
 
 
@@ -671,13 +676,14 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
     </aside>
     <div class="tbar wbar"><div><b id="wBarTot" data-dyn>AED 0.00</b><small id="wBarN" data-dyn></small></div><button class="pri" id="wBarSave" type="button" data-dyn>Charge</button></div>
    </div>
-   <div class="card done" id="wDone" hidden>
+   <div class="donepop" id="wDone" hidden role="dialog" aria-modal="true" aria-labelledby="wDoneTxt"><div class="card done">
+    <button type="button" class="xbtn" id="wDoneX" aria-label="Close">✕</button>
     <div class="tick" aria-hidden="true">✓</div>
     <h2 id="wDoneTxt" data-dyn></h2>
     <p id="wDoneSub" data-dyn></p>
     <p class="change" id="wDoneChange" hidden data-dyn></p>
     <div class="acts center"><button type="button" class="pri big2" id="wNew">New sale</button><button type="button" id="wDoneRcpt">Receipt</button><button type="button" id="wDoneWa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></button></div>
-   </div>
+   </div></div>
   </section>
 
   <!-- DELETE REQUESTS -->
@@ -2306,7 +2312,7 @@ async function tSave(){
   $('tSave').disabled=$('tBarSave').disabled=true;
   try{data.no=await nextNo();const id=newId();await write(id,data);
     if(tReq){try{await deleteDoc(doc(db,'requests',tReq))}catch{}}
-    lastSaved=id;$('tForm').hidden=true;$('tDone').hidden=false;$('tDoneTxt').textContent=t('{no} saved for {name}',{no:data.no,name:data.name});
+    lastSaved=id;tReset();$('tDone').hidden=false;$('tDoneTxt').textContent=t('{no} saved for {name}',{no:data.no,name:data.name});
     $('tDoneSub').textContent=`${itemsShort(data)} · ${aed(data.total)}${data.balance>0?' · '+t('Owes {x}',{x:aed(data.balance)}):''}`;
     window.scrollTo({top:0});toast(t('Order {no} added',{no:data.no}));T=tBlank();tReq=null}
   catch(e){$('tErr').textContent=failMsg(e)}
@@ -2340,10 +2346,12 @@ $('tPasteClear').addEventListener('click',()=>{$('tPaste').value='';$('tFound').
 $('tSave').addEventListener('click',tSave);$('tBarSave').addEventListener('click',tSave);
 $('tReset').addEventListener('click',()=>tReset());
 $('tFull').addEventListener('click',tToFull);
-$('tAgain').addEventListener('click',()=>{tReset();window.scrollTo({top:0});setTimeout(()=>$('t_phone').focus(),30)});
-$('tDoneWa').addEventListener('click',()=>{if(lastSaved)openWa(lastSaved,'received')});
-$('tDoneRcpt').addEventListener('click',()=>{const o=orders.find(x=>x.id===lastSaved);if(o)showReceipt(o)});
-$('tDoneOpen').addEventListener('click',()=>{if(lastSaved)openForm(lastSaved)});
+$('tAgain').addEventListener('click',()=>{tDoneClose();window.scrollTo({top:0});setTimeout(()=>$('t_phone').focus(),30)});
+const tDoneClose=()=>{$('tDone').hidden=true};
+$('tDoneX').addEventListener('click',tDoneClose);$('tDone').addEventListener('click',e=>{if(e.target===$('tDone'))tDoneClose()});
+$('tDoneWa').addEventListener('click',()=>{tDoneClose();if(lastSaved)openWa(lastSaved,'received')});
+$('tDoneRcpt').addEventListener('click',()=>{tDoneClose();const o=orders.find(x=>x.id===lastSaved);if(o)showReceipt(o)});
+$('tDoneOpen').addEventListener('click',()=>{tDoneClose();if(lastSaved)openForm(lastSaved)});
 
 /* ---------- customer requests (from the order link) ---------- */
 let requests=[];
@@ -2459,10 +2467,11 @@ async function wSave(){
   $('wSave').disabled=$('wBarSave').disabled=true;
   try{data.no=await nextNo();const id=newId();await write(id,data);wLast=id;
     const ch=W.pay==='full'&&W.method==='Cash'&&W.cash!==''?r2(+W.cash-c.total):null;
+    const wasPhone=W.phone;wReset();
     $('wDoneTxt').textContent=t('{no} · {x}',{no:data.no,x:aed(c.total)});
     $('wDoneSub').textContent=[c.paid>0?t('Paid {x} by {m}',{x:aed(c.paid),m:t(W.method)}):t('Not paid yet'),c.balance>0?t('Owes {x}',{x:aed(c.balance)}):'',t('Pickup {d} · on the Board as New',{d:fmtD(data.due)})].filter(Boolean).join(' · ');
     $('wDoneChange').textContent=ch!=null&&ch>0?t('Give change: {x}',{x:aed(ch)}):'';$('wDoneChange').hidden=!(ch>0);
-    $('wDoneWa').hidden=!W.phone;wLastKey='received';$('wPos').hidden=true;$('wDone').hidden=false;window.scrollTo({top:0});toast(t('Order {no} added',{no:data.no}));W=wBlank()}
+    $('wDoneWa').hidden=!wasPhone;wLastKey='received';$('wDone').hidden=false;window.scrollTo({top:0});toast(t('Order {no} added',{no:data.no}))}
   catch(e){$('wErr').textContent=failMsg(e)}
   finally{$('wSave').disabled=$('wBarSave').disabled=false}
 }
@@ -2486,9 +2495,11 @@ $('w_name').addEventListener('input',e=>{W.name=e.target.value});
 $('w_vat').addEventListener('change',e=>{W.vat=e.target.checked;wSum()});
 $('wClear').addEventListener('click',()=>{if(!W.lines.length||$('wClear').dataset.sure==='1'){$('wClear').dataset.sure='';$('wClear').textContent=t('Clear');wReset();return}$('wClear').dataset.sure='1';$('wClear').textContent=t('Tap again to clear');setTimeout(()=>{$('wClear').dataset.sure='';$('wClear').textContent=t('Clear')},3000)});
 $('wSave').addEventListener('click',wSave);$('wBarSave').addEventListener('click',wSave);
-$('wNew').addEventListener('click',()=>{wReset();window.scrollTo({top:0})});
-$('wDoneRcpt').addEventListener('click',()=>{const o=orders.find(x=>x.id===wLast);if(o)showReceipt(o)});
-$('wDoneWa').addEventListener('click',()=>{if(wLast)openWa(wLast,wLastKey)});
+$('wNew').addEventListener('click',()=>{wDoneClose();window.scrollTo({top:0})});
+const wDoneClose=()=>{$('wDone').hidden=true};
+$('wDoneX').addEventListener('click',wDoneClose);$('wDone').addEventListener('click',e=>{if(e.target===$('wDone'))wDoneClose()});
+$('wDoneRcpt').addEventListener('click',()=>{wDoneClose();const o=orders.find(x=>x.id===wLast);if(o)showReceipt(o)});
+$('wDoneWa').addEventListener('click',()=>{wDoneClose();if(wLast)openWa(wLast,wLastKey)});
 
 /* ---------- shifts (sign in = start, End shift = finish) ---------- */
 let myShift=null,shifts=[];
@@ -2624,7 +2635,7 @@ $('fRcpt').addEventListener('click',()=>{const o=orders.find(x=>x.id===editing);
 $('fWa').addEventListener('click',()=>{if(editing)openWa(editing)});
 $('fRepeat').addEventListener('click',()=>{if(editing)repeatOrder(editing)});
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeForm()});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['waov','payov','rov'])if(!$(id).hidden){$(id).hidden=true;return}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['waov','payov','rov','wDone','tDone'])if(!$(id).hidden){$(id).hidden=true;return}
   if($('side').classList.contains('open')){closeNav();return}if(!$('ov').hidden)closeForm()});
 $('f').addEventListener('submit',saveForm);
 $('f').addEventListener('input',e=>{
