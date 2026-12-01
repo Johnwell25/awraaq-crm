@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -476,6 +476,8 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 .seasons{display:flex;flex-wrap:wrap;gap:10px}.chk.sw{padding:10px 14px;border:1px solid var(--line2);border-radius:99px;background:var(--card2)}
 .login .logo{justify-self:center;margin:0 auto 6px}
 .login form>p:not(.err){text-align:center}
+.pos-ticket .lbl3.first{margin-top:0}.pos-ticket .ret{margin:8px 0 0}
+.pos-ticket .seg.quick{flex-wrap:nowrap}.pos-ticket .seg.quick button{flex:1 1 0;padding:0 6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -485,7 +487,7 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 <div class="login" id="loginView">
   <form id="loginForm" novalidate>
     <img class="logo" alt="awraaq">
-    <p>Sign in to the orders system with the account Awraaq Admin gave you.</p>
+    <p>Sign in to the orders system with the account Awraaq gave you.</p>
     <label>Email<input id="lEmail" type="email" autocomplete="username"></label>
     <label>Password<input id="lPass" type="password" autocomplete="current-password"></label>
     <button class="pri" id="lBtn" type="submit">Sign in</button>
@@ -501,8 +503,8 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
     <div class="side-head"><img class="logo" alt="awraaq"></div>
     <nav id="tabs" aria-label="Main">
       <div class="navlabel first">Take orders</div>
-      <a href="#take" data-v="take"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online order</span></a>
       <a href="#walkin" data-v="walkin"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in sale</span></a>
+      <a href="#take" data-v="take"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online order</span></a>
       <a href="#requests" data-v="requests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><em id="navReq"></em></a>
       <div class="navlabel">Track orders</div>
       <a href="#orders" data-v="orders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span><em id="navOpen"></em></a>
@@ -525,8 +527,8 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <nav class="bnav" aria-label="Main">
-    <a href="#take" data-v="take"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online</span></a>
     <a href="#walkin" data-v="walkin"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in</span></a>
+    <a href="#take" data-v="take"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online</span></a>
     <a href="#requests" data-v="requests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><i class="dot" id="bReq" hidden data-dyn></i></a>
     <a href="#orders" data-v="orders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
     <button type="button" id="moreBtn" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
@@ -637,20 +639,19 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
     </div>
     <aside class="pos-ticket card">
      <div class="tk-head"><h2>Current sale</h2><button type="button" class="ghost sm" id="wClear">Clear</button></div>
-     <button type="button" class="custbtn" id="wCustBtn">+ Add customer (optional)</button>
-     <div class="g2 wcust" id="wCust" hidden>
-      <label>Phone<input id="w_phone" type="tel" inputmode="tel" autocomplete="off" list="phones" placeholder="05X XXX XXXX"></label>
-      <label>Name<input id="w_name" dir="auto" autocomplete="off"></label>
+     <p class="lbl3 first">Customer</p>
+     <div class="g2 wcust" id="wCust">
+      <label>Phone / WhatsApp *<input id="w_phone" type="tel" inputmode="tel" autocomplete="off" list="phones" placeholder="05X XXX XXXX"></label>
+      <label>Name *<input id="w_name" dir="auto" autocomplete="off"></label>
      </div>
+     <p class="ret" id="wRet" hidden data-dyn></p>
+     <p class="lbl3">Items</p>
      <div id="wLines" class="wlines" data-dyn></div>
      <div class="tsum" id="wSum" data-dyn></div>
      <label class="chk small"><input type="checkbox" id="w_vat">Add 5% VAT</label>
-     <p class="lbl3">Is it ready now?</p>
-     <div class="seg two" id="wMode"><button type="button" data-v="now">Ready now</button><button type="button" data-v="make">Make to order</button></div>
-     <div id="wDueBox" hidden>
-      <div class="seg quick" id="wDueQuick" aria-label="Ready by"><button type="button" data-d="0">Today</button><button type="button" data-d="1">Tomorrow</button><button type="button" data-d="3">In 3 days</button><button type="button" data-d="7">In a week</button></div>
-      <label class="mt">Ready by<input id="w_due" type="date"></label>
-     </div>
+     <p class="lbl3">Pickup date *</p>
+     <div class="seg quick" id="wDueQuick" aria-label="Pickup date"><button type="button" data-d="0">Today</button><button type="button" data-d="1">Tomorrow</button><button type="button" data-d="3">In 3 days</button><button type="button" data-d="7">In a week</button></div>
+     <label class="mt">Or choose a date<input id="w_due" type="date"></label>
      <p class="lbl3">Payment</p>
      <div class="seg three" id="wPay"><button type="button" data-v="full">Paid in full</button><button type="button" data-v="dep">Deposit</button><button type="button" data-v="later">Pay later</button></div>
      <div class="seg three mt" id="wMethod"><button type="button" data-v="Cash">Cash</button><button type="button" data-v="Card">Card</button><button type="button" data-v="Bank transfer">Bank transfer</button></div>
@@ -1239,7 +1240,22 @@ const AR={
 "Products for once-a-year occasions (National Day, Ramadan, Eid, Teacher's Day, Graduation…) stay hidden until you switch them on. When on, they show under \"This season\" on the order pages and on the customer order link. Switch them off when the season ends.":"منتجات المناسبات السنوية (اليوم الوطني، رمضان، العيد، يوم المعلم، التخرج…) تبقى مخفية حتى تفعّلها. عند التفعيل تظهر تحت \"هذا الموسم\" في صفحات الطلب وفي رابط طلب العملاء. أوقفها عند انتهاء الموسم.",
 "Something else? Type it here, e.g. engraved wooden tray":"شيء آخر؟ اكتبه هنا، مثلاً صينية خشب محفورة",
 "Something else":"شيء آخر",
-"Add":"إضافة"
+"Add":"إضافة",
+"Flag Day giveaways":"توزيعات يوم العلم",
+"Ramadan box":"بوكس رمضان",
+"Gergaoon bags":"أكياس القرقيعان",
+"Eid giveaways":"توزيعات العيد",
+"Eidiya envelopes":"أظرف العيدية",
+"Back to school labels":"ملصقات العودة للمدارس",
+"Teacher's Day gifts":"هدايا يوم المعلم",
+"Graduation gifts":"هدايا التخرج",
+"Mother's Day gifts":"هدايا يوم الأم",
+"Pickup date *":"تاريخ الاستلام *",
+"Or choose a date":"أو اختر تاريخاً",
+"pickup date":"تاريخ الاستلام",
+"Pickup {d} · on the Board as New":"الاستلام {d} · في لوحة العمل كطلب جديد",
+"Pickup date":"تاريخ الاستلام",
+"Customers in the shop: items, pickup date and payment in one screen":"زبائن المحل: الأصناف وتاريخ الاستلام والدفع في شاشة واحدة"
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
@@ -1288,8 +1304,10 @@ let cfg={types:['Printed cups','Tags & stickers','Gift bags','Giveaways','Cotton
   cats:['Paper & printing materials','Ink & toner','Machine repair & maintenance','New equipment','Packaging','Outsourced printing','Delivery & transport','Marketing & ads','Rent','Salaries & wages','Electricity & water','Internet & phone','Licences & government fees','Software & subscriptions','Other'],
   occasions:['National Day 2026',"Teacher's Day 2026",'Ramadan 2027','Eid Al Fitr 2027','Graduation 2027','Eid Al Adha 2027','Wedding','Birthday','New baby'],
   vat:true,prefix:'AWR',biz:{...DEF_BIZ},wa:{...DEF_WA},fees:{},seasonOn:[]};
-const SEASON_RE=/(national\s*day|ramadan|eid|teacher|graduation|mother'?s\s*day|father'?s\s*day|valentine|christmas|new\s*year|back\s*to\s*school|diwali|halloween|اليوم الوطني|رمضان|عيد)/i;
+const SEASON_RE=/(national\s*day|flag\s*day|ramadan|gergaoon|qarqee|eid|teacher|graduation|mother'?s\s*day|father'?s\s*day|valentine|christmas|new\s*year|back\s*to\s*school|diwali|halloween|اليوم الوطني|يوم العلم|رمضان|قرقيعان|عيد)/i;
 const isSeasonal=ty=>SEASON_RE.test(ty);
+const SEASONAL_LIST=['National Day box','Flag Day giveaways','Ramadan box','Gergaoon bags','Eid giveaways','Eidiya envelopes','Back to school labels','Teacher\'s Day gifts','Graduation gifts','Mother\'s Day gifts'];
+const allTypes=()=>[...new Set([...cfg.types,...SEASONAL_LIST])];
 let orders=[],expenses=[],staff=[],me=null,unsubs=[],editing=null,xEditing=null,pipeF='',phoneF='',pendingLogo=null;
 let formItems=[],formPays=[];
 const isOwner=()=>!!(me&&me.owner);
@@ -1395,7 +1413,7 @@ function fillStaticSelects(){
 
 /* public settings the customer order page can read (no prices, no private data) */
 async function syncPublic(){if(!isOwner())return;
-  const pub={types:cfg.types.filter(x=>!isSeasonal(x)||cfg.seasonOn.includes(x)),season:cfg.types.filter(x=>isSeasonal(x)&&cfg.seasonOn.includes(x)),typesAr:Object.fromEntries(cfg.types.map(x=>[x,AR[x]||''])),phone:cfg.biz.phone||'',ig:cfg.biz.ig||'',tt:cfg.biz.tt||'',fees:cfg.fees||{}};
+  const pub={types:allTypes().filter(x=>!isSeasonal(x)||cfg.seasonOn.includes(x)),season:allTypes().filter(x=>isSeasonal(x)&&cfg.seasonOn.includes(x)),typesAr:Object.fromEntries(allTypes().map(x=>[x,AR[x]||''])),phone:cfg.biz.phone||'',ig:cfg.biz.ig||'',tt:cfg.biz.tt||'',fees:cfg.fees||{}};
   const k=JSON.stringify(pub);if(k===syncPublic.last)return;
   try{const d=await getDoc(doc(db,'config','public'));if(!d.exists()||JSON.stringify({types:d.data().types,season:d.data().season,typesAr:d.data().typesAr,phone:d.data().phone,ig:d.data().ig,tt:d.data().tt,fees:d.data().fees})!==k)await setDoc(doc(db,'config','public'),pub);syncPublic.last=k}catch{}}
 
@@ -1620,7 +1638,7 @@ function readForm(){
   return o;
 }
 function itemRow(it,i){return `<div class="item" data-i="${i}">
-  <select data-f="type" aria-label="${esc(t('Item type'))}">${opts(withVal(cfg.types,it.type),it.type)}</select>
+  <select data-f="type" aria-label="${esc(t('Item type'))}">${opts(withVal(allTypes(),it.type),it.type)}</select>
   <input data-f="desc" value="${esc(it.desc||'')}" placeholder="${esc(t('Description: size, colours, names'))}" aria-label="${esc(t('Description'))}" dir="auto">
   <input data-f="qty" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.qty??'')}" placeholder="${esc(t('Qty'))}" aria-label="${esc(t('Quantity'))}">
   <input data-f="unit" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(it.unit??'')}" placeholder="${esc(t('Unit price'))}" aria-label="${esc(t('Unit price'))}">
@@ -1975,7 +1993,7 @@ function showCfg(){
   for(const[id,k]of BF)if(document.activeElement!==$(id))$(id).value=cfg.biz[k]||'';
   showLogo(pendingLogo??cfg.biz.logo);
   if(!$('waEdit').contains(document.activeElement))$('waEdit').innerHTML=[...WA_KEYS,...WA_GEN].map(([k,l])=>`<label>${esc(t(l))}<textarea data-wa-k="${k}" rows="5" dir="auto">${esc(cfg.wa[k]||DEF_WA[k])}</textarea></label>`).join('');
-  const seas=cfg.types.filter(isSeasonal);$('seasonList').innerHTML=seas.length?seas.map(x=>`<label class="chk sw"><input type="checkbox" data-season="${esc(x)}"${cfg.seasonOn.includes(x)?' checked':''}>${esc(t(x))}</label>`).join(''):`<p class="nopay">${esc(t('No seasonal products in your list yet.'))}</p>`;
+  const seas=allTypes().filter(isSeasonal);$('seasonList').innerHTML=seas.length?seas.map(x=>`<label class="chk sw"><input type="checkbox" data-season="${esc(x)}"${cfg.seasonOn.includes(x)?' checked':''}>${esc(t(x))}</label>`).join(''):`<p class="nopay">${esc(t('No seasonal products in your list yet.'))}</p>`;
   if(!$('feeEdit').contains(document.activeElement))$('feeEdit').innerHTML=EMIR.map(e=>`<label>${esc(t(e))}<input data-fee="${esc(e)}" type="number" min="0" step="1" inputmode="decimal" value="${esc(cfg.fees[e]??'')}" placeholder="AED"></label>`).join('');
 }
 function showLogo(src){$('logoPrev').innerHTML=src?`<img alt="Logo preview"><button type="button" class="sm" id="logoRm">${esc(t('Remove logo'))}</button>`:`<small style="color:var(--mute)">${esc(t('No logo uploaded. The receipt uses the awraaq logo.'))}</small>`;if(src)$('logoPrev').querySelector('img').src=src}
@@ -2041,7 +2059,7 @@ function groupedTypes(){const types=cfg.types.filter(x=>x!=='Mixed order'&&x!=='
 function tileGroupsHTML(counts){
   return groupedTypes().map(([g,arr])=>`<div class="tgroup"><h4>${esc(t(g))}</h4><div class="tgrid">${arr.map(ty=>`<button type="button" class="tile${counts[ty]?' on':''}" data-ty="${esc(ty)}"><span>${esc(t(ty))}</span>${counts[ty]?`<em>${esc(counts[ty])}</em>`:''}</button>`).join('')}</div></div>`).join('')+
   (()=>{const tile=ty=>`<button type="button" class="tile${counts[ty]?' on':''}" data-ty="${esc(ty)}"><span>${esc(t(ty))}</span>${counts[ty]?`<em>${esc(counts[ty])}</em>`:''}</button>`;
-    const on=cfg.types.filter(x=>isSeasonal(x)&&cfg.seasonOn.includes(x)),off=cfg.types.filter(x=>isSeasonal(x)&&!cfg.seasonOn.includes(x));
+    const on=allTypes().filter(x=>isSeasonal(x)&&cfg.seasonOn.includes(x)),off=allTypes().filter(x=>isSeasonal(x)&&!cfg.seasonOn.includes(x));
     return (on.length?`<div class="tgroup"><h4>${esc(t('This season'))}</h4><div class="tgrid">${on.map(tile).join('')}</div></div>`:'')+
       (off.length?`<details class="tgroup seasonal"${off.some(x=>counts[x])?' open':''}><summary>${esc(t('Seasonal products ({n})',{n:off.length}))}</summary><div class="tgrid">${off.map(tile).join('')}</div></details>`:'')})()}
 let T=null;            // current quick order draft
@@ -2123,7 +2141,7 @@ const ITEM_WORDS=[
   [/(flyers?|brochures?|فلاير|بروشور|منشورات)/i,['Flyers & brochures','flyer','brochure']],
   [/(banners?|roll\s*-?ups?|بنر|بانر|رول\s*اب)/i,['Banners & roll-ups','banner']],
   [/(signs?|signage|لوحة|لوحات|يافطة)/i,['Signage','sign']]];
-function findType(names){for(const n of names){const x=cfg.types.find(ty=>ty.toLowerCase()===n.toLowerCase())||cfg.types.find(ty=>ty.toLowerCase().includes(n.toLowerCase()));if(x)return x}return null}
+function findType(names){const all=allTypes();for(const n of names){const x=all.find(ty=>ty.toLowerCase()===n.toLowerCase())||all.find(ty=>ty.toLowerCase().includes(n.toLowerCase()));if(x)return x}return null}
 function parseChat(raw){
   const LBL=[[/^\s*(?:name|الاسم|الإسم)(?:\s*\/\s*[^:：]+)?\s*[:：]\s*/i,'name: '],[/^\s*(?:whatsapp(?:\s*number)?|phone(?:\s*number)?|mobile|رقم\s*الواتساب|رقم\s*الواتس|رقم\s*الهاتف|الرقم)(?:\s*\/\s*[^:：]+)?\s*[:：]\s*/i,''],[/^\s*(?:order(?:\s*and\s*quantity)?|items?|الطلب(?:\s*والكمية)?)(?:\s*\/\s*[^:：]+)?\s*[:：]\s*/i,''],[/^\s*(?:delivery\s*or\s*pickup|pickup\s*or\s*delivery|توصيل\s*أو\s*استلام|توصيل\s*او\s*استلام)(?:\s*\/\s*[^:：]+)?\s*[:：]\s*/i,''],[/^\s*(?:address|location|العنوان|الموقع)(?:\s*\/\s*[^:：]+)?\s*[:：]\s*/i,'address: '],[/^\s*(?:date\s*needed|needed\s*by|date|التاريخ\s*المطلوب|التاريخ)(?:\s*\/\s*[^:：]+)?\s*[:：]\s*/i,'']];
   const txt=AR_DIG(raw).replace(/‏|‎/g,'').split(/\n/).map(l=>{for(const[re,rp]of LBL)if(re.test(l)){const v=l.replace(re,'').trim();return v?rp+v:''}return /(please reply|يرجى الرد|order online|اطلب أونلاين)/i.test(l)?'':l}).join('\n');
@@ -2246,7 +2264,7 @@ function renderRequests(){
 }
 function takeRequest(id){const r=requests.find(x=>x.id===id);if(!r)return;
   T={...tBlank(),name:r.name||'',phone:r.phone||'',source:'Website',fulfil:r.fulfil==='Delivery'?'Delivery':'Pickup',emirate:r.emirate||'Ajman',address:r.address||'',due:r.due||addDays(3),notes:r.notes||'',artLink:r.artLink||'',
-    items:(r.items||[]).map(i=>({type:cfg.types.includes(i.type)?i.type:'Other',desc:String(i.desc||(cfg.types.includes(i.type)?'':i.type||'')),qty:+i.qty||1,unit:''}))};
+    items:(r.items||[]).map(i=>({type:allTypes().includes(i.type)?i.type:'Other',desc:String(i.desc||(allTypes().includes(i.type)?'':i.type||'')),qty:+i.qty||1,unit:''}))};
   tReq=id;location.hash='#take';$('tDone').hidden=true;$('tForm').hidden=false;$('tErr').textContent='';$('tPaste').value='';$('tFound').textContent='';tApplyFee();tFill();tPhone(T.phone);
   $('tReqNote').hidden=false;$('tReqNote').textContent=t('From the order link, sent {x}. Add the prices and payment, then save. The request is removed once saved.',{x:ago(reqTime(r))});window.scrollTo({top:0})}
 $('rqList').addEventListener('click',async e=>{const tk=e.target.closest('[data-rqtake]');if(tk){takeRequest(tk.dataset.rqtake);return}
@@ -2263,7 +2281,7 @@ $('tForm2').addEventListener('click',()=>copyText(genMsg('form'),'Template copie
 
 /* ---------- walk-in sale (till) ---------- */
 let W=null,wLast=null,wLastKey='thanks';
-const wBlank=()=>({lines:[],name:'',phone:'',mode:'now',due:addDays(3),pay:'full',method:'Cash',dep:'',cash:'',vat:cfg.vat,custOpen:false});
+const wBlank=()=>({lines:[],name:'',phone:'',due:'',pay:'full',method:'Cash',dep:'',cash:'',vat:cfg.vat,email:'',company:'',custType:'Individual'});
 function wOrder(){
   const items=W.lines.filter(l=>(+l.qty||0)>0).map(l=>({type:l.type,desc:String(l.desc||'').trim(),qty:+l.qty||0,unit:r2(l.unit)}));
   const o={items,designFee:0,deliveryFee:0,discount:0,vat:!!W.vat,payments:[]};const c=calc(o);
@@ -2290,13 +2308,15 @@ function wSum(){
   $('wCashBtn').textContent=W.cash!==''?aed(W.cash):t('Enter amount');
   const ch=r2((+W.cash||0)-c.total);$('wChange').textContent=W.cash!==''?(ch>=0?t('Change: {x}',{x:aed(ch)}):t('Short by {x}',{x:aed(-ch)})):'';$('wChange').className=ch<0?'late':'';
   $('wDepBtn').textContent=W.dep!==''?aed(W.dep):t('Enter amount');
-  $('wDueBox').hidden=W.mode!=='make';
   const label=W.pay==='later'?t('Save order'):W.pay==='dep'?t('Take deposit {x}',{x:aed(Math.min(r2(W.dep)||0,c.total))}):t('Charge {x}',{x:aed(c.total)});
   $('wSave').textContent=label;$('wBarSave').textContent=label;$('wBarTot').textContent=aed(c.total);$('wBarN').textContent=t('{n} items',{n:W.lines.reduce((s,l)=>s+(+l.qty||0),0)});
 }
-function wSegs(){tSegIn('wMode',W.mode);tSegIn('wPay',W.pay);tSegIn('wMethod',W.method);$('wDueQuick').querySelectorAll('[data-d]').forEach(b=>{const on=addDays(+b.dataset.d)===W.due;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('w_due').value=W.due}
+function wSegs(){tSegIn('wPay',W.pay);tSegIn('wMethod',W.method);$('wDueQuick').querySelectorAll('[data-d]').forEach(b=>{const on=addDays(+b.dataset.d)===W.due;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('w_due').value=W.due}
 function tSegIn(id,val){$(id).querySelectorAll('button[data-v]').forEach(b=>{const on=b.dataset.v===val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function wAll(){wTiles();wLines();wSegs();wSum();$('wCust').hidden=!W.custOpen;$('wCustBtn').hidden=W.custOpen;$('w_phone').value=W.phone;$('w_name').value=W.name;$('w_vat').checked=!!W.vat}
+function wAll(){wTiles();wLines();wSegs();wSum();$('w_phone').value=W.phone;$('w_name').value=W.name;$('w_vat').checked=!!W.vat;wRet()}
+function wRet(){const d=digits(W.phone);const past=d.length>6?orders.filter(o=>digits(o.phone)===d):[];if(!past.length){$('wRet').hidden=true;return}
+  const last=past.sort((a,b)=>String(a.created).localeCompare(String(b.created))).at(-1);$('wRet').hidden=false;
+  $('wRet').textContent=`${t('Returning customer')} · ${past.length===1?t('1 order'):t('{n} orders',{n:past.length})} · ${t('last')} ${last.no} (${fmtD(last.created)})`}
 function wReset(){W=wBlank();$('wErr').textContent='';$('wDone').hidden=true;$('wPos').hidden=false;wAll()}
 function wAdd(ty,desc){const ex=ty!=='Other'&&W.lines.find(l=>l.type===ty&&!l.desc);if(ex)ex.qty=(+ex.qty||0)+1;else W.lines.push({type:ty,desc:desc||'',qty:1,unit:''});wTiles();wLines();wSum();
   const row=$('wLines').querySelector(ex?`.wl[data-i="${W.lines.indexOf(ex)}"]`:'.wl:last-child');if(row){row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),350);row.scrollIntoView({block:'nearest',behavior:'smooth'});}}
@@ -2318,25 +2338,26 @@ document.addEventListener('keydown',e=>{if($('kpov').hidden)return;if(/^[0-9]$/.
 /* save */
 async function wSave(){
   const o=wOrder();W.name=$('w_name').value.trim();W.phone=$('w_phone').value.trim();
-  if(!o.items.length){$('wErr').textContent=t('Add at least one product.');return}
+  const miss=[];if(!W.phone)miss.push(t('phone'));if(!W.name)miss.push(t('name'));if(!o.items.length)miss.push(t('at least one item'));if(!W.due)miss.push(t('pickup date'));
+  if(miss.length){$('wErr').textContent=t('Please add')+' '+miss.join(', ')+'.';if(!W.phone||!W.name)$(!W.phone?'w_phone':'w_name').focus();return}
   const noPrice=W.lines.find(l=>(+l.qty||0)>0&&(l.unit===''||l.unit==null));
   if(noPrice){$('wErr').textContent=t('Set a price for {x}.',{x:t(noPrice.type==='Other'?(noPrice.desc||'Other item'):noPrice.type)});return}
   if(W.pay==='dep'&&!(r2(W.dep)>0)){$('wErr').textContent=t('Enter the deposit amount.');return}
   if(W.pay==='full'&&W.method==='Cash'&&W.cash!==''&&+W.cash<calc(o).total){$('wErr').textContent=t('The cash received is less than the total.');return}
   $('wErr').textContent='';
-  const c=calc(o),it=o.items,now=W.mode==='now';
-  const hist=[stamp('Walk-in sale'+(now?' (ready now)':' (make to order)'))];o.payments.forEach(p=>hist.push(stamp(`Payment ${aed(p.amount)} (${p.method})`)));
-  const data={...o,name:W.name||'Walk-in customer',phone:W.phone,email:'',company:'',custType:'Individual',source:'Walk-in',created:today(),due:now?today():W.due,status:now?'Completed':'New',priority:'Normal',occasion:'',assigned:'Unassigned',artwork:'Customer file',artLink:'',
-    payStatus:autoPayStatus(c.total,c.paid,'Unpaid'),invoice:'',fulfil:'Pickup',delivStatus:now?'Picked up':'Not ready',emirate:'Ajman',delivDate:now?today():'',address:'',notes:'',
+  const c=calc(o),it=o.items;
+  const hist=[stamp('Walk-in order')];o.payments.forEach(p=>hist.push(stamp(`Payment ${aed(p.amount)} (${p.method})`)));
+  const data={...o,name:W.name,phone:W.phone,email:W.email||'',company:W.company||'',custType:W.custType||'Individual',source:'Walk-in',created:today(),due:W.due,status:'New',priority:'Normal',occasion:'',assigned:'Unassigned',artwork:'Customer file',artLink:'',
+    payStatus:autoPayStatus(c.total,c.paid,'Unpaid'),invoice:'',fulfil:'Pickup',delivStatus:'Not ready',emirate:'Ajman',delivDate:W.due,address:'',notes:'',
     type:it[0].type,qty:it.reduce((s,i)=>s+i.qty,0),details:it.map(i=>i.desc).filter(Boolean).join(' · '),unit:it.length===1?it[0].unit:0,
-    sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments[0].method:'',createdBy:me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist,completedOn:now?today():'',sample:false};
+    sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments[0].method:'',createdBy:me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist,completedOn:'',sample:false};
   $('wSave').disabled=$('wBarSave').disabled=true;
   try{data.no=await nextNo();const id=newId();await write(id,data);wLast=id;
     const ch=W.pay==='full'&&W.method==='Cash'&&W.cash!==''?r2(+W.cash-c.total):null;
     $('wDoneTxt').textContent=t('{no} · {x}',{no:data.no,x:aed(c.total)});
-    $('wDoneSub').textContent=[c.paid>0?t('Paid {x} by {m}',{x:aed(c.paid),m:t(W.method)}):t('Not paid yet'),c.balance>0?t('Owes {x}',{x:aed(c.balance)}):'',now?t('Handed over'):t('On the Board as New, due {d}',{d:fmtD(data.due)})].filter(Boolean).join(' · ');
+    $('wDoneSub').textContent=[c.paid>0?t('Paid {x} by {m}',{x:aed(c.paid),m:t(W.method)}):t('Not paid yet'),c.balance>0?t('Owes {x}',{x:aed(c.balance)}):'',t('Pickup {d} · on the Board as New',{d:fmtD(data.due)})].filter(Boolean).join(' · ');
     $('wDoneChange').textContent=ch!=null&&ch>0?t('Give change: {x}',{x:aed(ch)}):'';$('wDoneChange').hidden=!(ch>0);
-    $('wDoneWa').hidden=!W.phone;wLastKey=now?'thanks':'received';$('wPos').hidden=true;$('wDone').hidden=false;window.scrollTo({top:0});toast(t('Order {no} added',{no:data.no}));W=wBlank()}
+    $('wDoneWa').hidden=!W.phone;wLastKey='received';$('wPos').hidden=true;$('wDone').hidden=false;window.scrollTo({top:0});toast(t('Order {no} added',{no:data.no}));W=wBlank()}
   catch(e){$('wErr').textContent=failMsg(e)}
   finally{$('wSave').disabled=$('wBarSave').disabled=false}
 }
@@ -2349,15 +2370,13 @@ $('wLines').addEventListener('click',e=>{const row=e.target.closest('.wl');if(!r
   const k=e.target.closest('[data-wkp]');if(!k)return;const f=k.dataset.wkp;const nm=t(l.type==='Other'?(l.desc||'Other item'):l.type);
   keypad(f==='qty'?t('Quantity · {x}',{x:nm}):t('Price for one · {x}',{x:nm}),l[f],v=>{if(f==='qty'){l.qty=Math.max(0,parseInt(v)||0);if(!l.qty)W.lines.splice(i,1)}else l.unit=v===''?'':r2(v);wTiles();wLines();wSum()},{int:f==='qty',hint:f==='unit'?t('AED, before VAT'):''})});
 $('wLines').addEventListener('input',e=>{const row=e.target.closest('.wl');if(row&&e.target.dataset.wf==='desc')W.lines[+row.dataset.i].desc=e.target.value});
-$('wMode').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;W.mode=b.dataset.v;wSegs();wSum()});
 $('wPay').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;W.pay=b.dataset.v;wSegs();wSum();if(W.pay==='dep'&&W.dep==='')$('wDepBtn').click()});
 $('wMethod').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;W.method=b.dataset.v;wSegs();wSum()});
 $('wDueQuick').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;W.due=addDays(+b.dataset.d);wSegs()});
 $('w_due').addEventListener('input',e=>{W.due=e.target.value;wSegs()});
 $('wCashBtn').addEventListener('click',()=>keypad(t('Cash received'),W.cash,v=>{W.cash=v===''?'':r2(v);wSum()},{hint:t('Total: {x}',{x:aed(calc(wOrder()).total)})}));
 $('wDepBtn').addEventListener('click',()=>keypad(t('Deposit received'),W.dep,v=>{W.dep=v===''?'':r2(v);wSum()},{hint:t('Total: {x}',{x:aed(calc(wOrder()).total)})}));
-$('wCustBtn').addEventListener('click',()=>{W.custOpen=true;$('wCust').hidden=false;$('wCustBtn').hidden=true;$('w_phone').focus()});
-$('w_phone').addEventListener('input',e=>{W.phone=e.target.value;const d=digits(W.phone);if(d.length>6){const m=orders.filter(o=>digits(o.phone)===d).pop();if(m&&!$('w_name').value){$('w_name').value=m.name;W.name=m.name}}});
+$('w_phone').addEventListener('input',e=>{W.phone=e.target.value;const d=digits(W.phone);if(d.length>6){const m=orders.filter(o=>digits(o.phone)===d).pop();if(m){if(!$('w_name').value&&m.name!=='Walk-in customer'&&m.name!=='Customer'){$('w_name').value=m.name;W.name=m.name}W.email=m.email||'';W.company=m.company||'';W.custType=m.custType||'Individual'}}wRet()});
 $('w_name').addEventListener('input',e=>{W.name=e.target.value});
 $('w_vat').addEventListener('change',e=>{W.vat=e.target.checked;wSum()});
 $('wClear').addEventListener('click',()=>{if(!W.lines.length||$('wClear').dataset.sure==='1'){$('wClear').dataset.sure='';$('wClear').textContent=t('Clear');wReset();return}$('wClear').dataset.sure='1';$('wClear').textContent=t('Tap again to clear');setTimeout(()=>{$('wClear').dataset.sure='';$('wClear').textContent=t('Clear')},3000)});
@@ -2369,7 +2388,7 @@ $('wDoneWa').addEventListener('click',()=>{if(wLast)openWa(wLast,wLastKey)});
 
 /* ---------- routing & events ---------- */
 const VIEWS=['take','walkin','requests','orders','board','deliveries','customers','expenses','collect','reports','setup','staff'],ADMIN_VIEWS=['collect','reports'],OWNER_VIEWS=['setup','staff'];
-const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],walkin:['Walk-in sale','Tap, charge, done. For customers in the shop'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
+const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
 let view='orders';
 function route(){if(!me)return;let v=(location.hash||'#orders').slice(1);
   if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v='orders';view=v;
