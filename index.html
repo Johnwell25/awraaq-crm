@@ -1681,12 +1681,12 @@ function openPay(id){const o=orders.find(x=>x.id===id);if(!o)return;payFor=o;con
 $('payClose').addEventListener('click',()=>$('payov').hidden=true);
 $('payov').addEventListener('click',e=>{if(e.target===$('payov'))$('payov').hidden=true});
 $('paySave').addEventListener('click',async()=>{const o=payFor;const amt=r2($('pd_amt').value);if(!o)return;if(!(amt>0)){$('payErr').textContent=t('Type the amount received.');return}
-  const pays=[...paymentsOf(o).map(p=>({...p,legacy:undefined})),{date:$('pd_date').value||today(),amount:amt,method:$('pd_method').value,by:me.name,at:new Date().toISOString()}].map(clean);
+  const pays=[...(Array.isArray(o.payments)?o.payments:paymentsOf(o).map(clean)),clean({date:$('pd_date').value||today(),amount:amt,method:$('pd_method').value,by:me.name,at:new Date().toISOString()})];
   const total=calc(o).total,paid=r2(pays.reduce((s,p)=>s+p.amount,0));
   $('paySave').disabled=true;
   try{await patchOrder(o,{payments:pays,paid,payMethod:$('pd_method').value,payStatus:autoPayStatus(total,paid,o.payStatus),balance:r2(total-paid)},`Payment ${aed(amt)} (${$('pd_method').value})`);$('payov').hidden=true;toast(t('Payment saved'))}
   catch(e){$('payErr').textContent=failMsg(e)}finally{$('paySave').disabled=false}});
-const clean=p=>{const x={date:p.date||'',amount:r2(p.amount),method:p.method||'',by:p.by||''};return x};
+const clean=p=>{const x={date:p.date||'',amount:r2(p.amount),method:p.method||'',by:p.by||''};if(p.at)x.at=p.at;return x};
 
 /* ---------- WhatsApp ---------- */
 let waFor=null,waKey='';
@@ -1736,7 +1736,7 @@ function fillSelects(o){
 function readForm(){
   const o={};for(const[id,k,ty]of F){const e=$(id);o[k]=ty==='b'?e.checked:ty==='n'?(e.value===''?0:+e.value):e.value.trim()}
   o.items=formItems.filter(i=>(+i.qty||0)>0||i.desc||+i.unit).map(i=>({type:i.type||'Other',desc:String(i.desc||'').trim(),qty:+i.qty||0,unit:r2(i.unit)}));
-  o.payments=formPays.map(clean);
+  o.payments=formPays.map(p=>p.__stored?p.__stored:clean(p));
   const it=o.items.length?o.items:[{type:'Other',desc:'',qty:0,unit:0}];
   o.type=it[0].type;o.qty=it.reduce((s,i)=>s+(+i.qty||0),0);o.details=it.map(i=>i.desc).filter(Boolean).join(' · ');o.unit=it.length===1?it[0].unit:0;
   return o;
@@ -1769,7 +1769,7 @@ function openForm(id,prefill){
   if(!o)return;
   fillSelects(o);
   for(const[id2,k,ty]of F){const e=$(id2);if(ty==='b')e.checked=!!o[k];else if(e.tagName!=='SELECT')e.value=o[k]??''}
-  formItems=itemsOf(o).map(i=>({...i}));formPays=paymentsOf(o).map(p=>({...p}));
+  formItems=itemsOf(o).map(i=>({...i}));formPays=Array.isArray(o.payments)?o.payments.map(p=>({...p,__stored:p})):paymentsOf(o).map(p=>({...p}));
   renderItems();$('pa_date').value=today();renderPays();
   $('fTitle').textContent=id?`${o.no} · ${o.name}`:prefill?t('Repeat order'):t('New order');
   drState(id?o:null);$('drBox').hidden=true;$('fRcpt').hidden=!id;$('fWa').hidden=!id;$('fRepeat').hidden=!id;$('fErr').textContent='';$('delBox').hidden=true;
