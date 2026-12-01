@@ -478,6 +478,13 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 .login form>p:not(.err){text-align:center}
 .pos-ticket .lbl3.first{margin-top:0}.pos-ticket .ret{margin:8px 0 0}
 .pos-ticket .seg.quick{flex-wrap:nowrap}.pos-ticket .seg.quick button{flex:1 1 0;padding:0 6px}
+.shiftnote{display:block;color:var(--green)!important;font-size:12px}
+#shNow{display:flex;flex-wrap:wrap;gap:8px}#shNow .chip{padding:6px 12px}#shNow .chip.on{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+#v-shifts .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding:14px 16px;border-bottom:1px solid var(--line)}
+.drwrap .note{margin:0 0 8px;border-left-color:var(--red)}.drwrap #drOwner{margin:0 0 14px}
+.delbox input,.delbox textarea{flex:1 1 100%;margin:0}.drbox .err{flex:1 1 100%;margin:0}.drbox .err:empty{display:none}
+.aplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-bottom:22px}.aplist .empty{grid-column:1/-1}
+.oc-top small.late{font-size:11.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -515,14 +522,16 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
       <a href="#expenses" data-v="expenses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
       <div class="navlabel adm">Management</div>
       <a href="#collect" data-v="collect" class="adm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span><em id="navCol"></em></a>
+      <a href="#approvals" data-v="approvals" class="own"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Delete requests</span><em id="navAppr"></em></a>
+      <a href="#shifts" data-v="shifts" class="own"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Shifts</span><em id="navShift"></em></a>
       <a href="#reports" data-v="reports" class="adm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
       <a href="#setup" data-v="setup" class="own"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Setup</span></a>
       <a href="#staff" data-v="staff" class="own"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Staff</span></a>
     </nav>
     <div class="side-foot">
-      <div class="me"><span class="av" id="avatar"></span><div><b id="whoName" data-dyn></b><small id="whoRole" data-dyn></small></div></div>
+      <div class="me"><span class="av" id="avatar"></span><div><b id="whoName" data-dyn></b><small id="whoRole" data-dyn></small><small class="shiftnote" id="shiftNote" hidden data-dyn></small></div></div>
       <button type="button" class="ghost langBtn" data-lang><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="lbl2">عربي</span></button>
-      <button type="button" class="ghost" id="outBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span class="lbl2">Sign out</span></button>
+      <button type="button" class="ghost" id="outBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span class="lbl2" id="outLbl" data-dyn>Sign out</span></button>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
@@ -671,6 +680,30 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
    </div>
   </section>
 
+  <!-- DELETE REQUESTS -->
+  <section id="v-approvals" hidden>
+   <div id="apList" class="aplist" data-dyn></div>
+   <h2 class="sech">Deleted orders</h2>
+   <div class="panel"><div class="tbl" id="apLog" data-dyn></div></div>
+  </section>
+
+  <!-- SHIFTS -->
+  <section id="v-shifts" hidden>
+   <div class="card">
+    <h2>On shift now</h2>
+    <p>A shift starts when a staff member signs in and ends when they sign out. Each person must use their own login, so every order shows who took it.</p>
+    <div id="shNow" data-dyn></div>
+   </div>
+   <div class="panel">
+    <div class="tools">
+     <label>From<input type="date" id="shFrom"></label>
+     <label>To<input type="date" id="shTo"></label>
+     <select id="shWho" aria-label="Staff" data-dyn></select>
+    </div>
+    <div class="tbl" id="shWrap" data-dyn></div>
+   </div>
+  </section>
+
   <!-- REQUESTS -->
   <section id="v-requests" hidden>
    <div class="card linkcard">
@@ -693,6 +726,7 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
       <div class="filters"><select id="fPay" aria-label="Payment status" data-dyn></select>
       <select id="fFul" aria-label="Pickup or delivery" data-dyn></select>
       <select id="fOcc" aria-label="Occasion" data-dyn></select>
+      <select id="fBy" aria-label="Taken by" data-dyn></select>
       <select id="fWhen" aria-label="Due">
         <option value="">Any due date</option><option value="over">Overdue</option><option value="today">Due today</option><option value="week">Due in 7 days</option><option value="mine">Assigned to me</option><option value="closed">Completed &amp; cancelled</option>
       </select></div>
@@ -883,7 +917,7 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
         <label>Name<input id="nName"></label>
         <label>Email<input id="nEmail" type="email" autocomplete="off"></label>
         <label>Temporary password<input id="nPass" autocomplete="new-password" placeholder="At least 8 characters"></label>
-        <label>Role<select id="nRole"><option value="staff">Staff: orders, board, deliveries, receipts, add expenses</option><option value="admin">Admin: also reports, to collect and the expense list</option></select></label>
+        <label>Role<select id="nRole"><option value="staff">Staff member: takes and updates orders, receipts, WhatsApp, adds expenses</option><option value="admin">Admin: also sees all expenses and money to collect</option><option value="owner">Owner: sees everything (reports, profit, shifts, staff, setup)</option></select></label>
       </div>
       <div class="acts"><button class="pri" id="nAdd" type="button">Add staff member</button></div>
       <p class="msg" id="nMsg" role="status" data-dyn></p>
@@ -899,6 +933,7 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 <form class="drawer" id="f" novalidate>
   <header><h2 id="fTitle" data-dyn>New order</h2><button type="button" class="ghost" id="fClose">Close</button></header>
   <div class="fbody">
+    <div class="drwrap"><p class="note" id="drNote" hidden data-dyn></p><div class="acts tight" id="drOwner" hidden><button type="button" class="danger" id="drApprove">Approve and delete</button><button type="button" id="drReject">Reject request</button></div></div>
     <fieldset><legend>Customer</legend><div class="g2">
       <label>Name *<input id="c_name" autocomplete="off"></label>
       <label>Phone / WhatsApp *<input id="c_phone" inputmode="tel" autocomplete="off" list="phones"></label>
@@ -958,7 +993,8 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
     <span class="err" id="fErr" role="alert" data-dyn></span>
     <button type="submit" class="pri" id="fSave">Save order</button>
   </footer>
-  <div class="delbox" id="delBox" hidden><p id="delTxt" data-dyn></p><button type="button" id="delNo">Keep it</button><button type="button" class="danger" id="delYes">Delete order</button></div>
+  <div class="delbox" id="delBox" hidden><p id="delTxt" data-dyn></p><input id="delReason" dir="auto" maxlength="500" placeholder="Reason (optional)" aria-label="Reason"><button type="button" id="delNo">Keep it</button><button type="button" class="danger" id="delYes">Delete order</button></div>
+  <div class="delbox drbox" id="drBox" hidden><p id="drTxt" data-dyn></p><textarea id="drReason" rows="2" dir="auto" maxlength="500" placeholder="Why should this order be deleted? e.g. customer cancelled, entered twice" aria-label="Reason"></textarea><p class="err" id="drErr" data-dyn></p><button type="button" id="drCancel">Cancel</button><button type="button" class="danger" id="drSend">Send to owners</button></div>
 </form>
 </div>
 
@@ -1018,7 +1054,7 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, getDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===================== SETTINGS ===================== */
 const firebaseConfig = {
@@ -1255,7 +1291,71 @@ const AR={
 "pickup date":"تاريخ الاستلام",
 "Pickup {d} · on the Board as New":"الاستلام {d} · في لوحة العمل كطلب جديد",
 "Pickup date":"تاريخ الاستلام",
-"Customers in the shop: items, pickup date and payment in one screen":"زبائن المحل: الأصناف وتاريخ الاستلام والدفع في شاشة واحدة"
+"Customers in the shop: items, pickup date and payment in one screen":"زبائن المحل: الأصناف وتاريخ الاستلام والدفع في شاشة واحدة",
+"{h}h {m}m":"{h}س {m}د",
+"On shift since {x}":"في الدوام منذ {x}",
+"End shift & sign out":"إنهاء الدوام وتسجيل الخروج",
+"Tap again to end shift ({n} orders)":"اضغط مرة أخرى لإنهاء الدوام ({n} طلبات)",
+"All staff":"كل الموظفين",
+"since {x}":"منذ {x}",
+"Nobody is on shift right now":"لا أحد في الدوام الآن",
+"No shifts in this period":"لا توجد دوامات في هذه الفترة",
+"A shift starts when a staff member signs in, and ends when they press End shift.":"يبدأ الدوام عند تسجيل دخول الموظف، وينتهي عند الضغط على إنهاء الدوام.",
+"Signed in":"وقت الدخول",
+"Signed out":"وقت الخروج",
+"Hours":"الساعات",
+"Orders taken":"الطلبات المستلمة",
+"Order value":"قيمة الطلبات",
+"Payments taken":"المبالغ المستلمة",
+"Did not sign out":"لم يسجل خروج",
+"On shift now":"في الدوام الآن",
+"iPad":"آيباد",
+"Computer":"كمبيوتر",
+"Shifts":"الدوامات",
+"Who was working, when they signed in and out, and the orders they took":"من كان في الدوام، ووقت الدخول والخروج، والطلبات التي استلمها",
+"Taken by anyone":"أي موظف",
+"by {x}":"بواسطة {x}",
+"On shift now ":"في الدوام الآن",
+"Taken by":"استلمه",
+"A shift starts when a staff member signs in and ends when they press":"يبدأ الدوام عند تسجيل دخول الموظف وينتهي عند الضغط على",
+"End shift & sign out ":"إنهاء الدوام وتسجيل الخروج",
+". Each person must use their own login, so every order shows who took it.":". يجب أن يستخدم كل شخص حسابه الخاص، حتى يظهر في كل طلب من استلمه.",
+"A shift starts when a staff member signs in and ends when they press \"End shift & sign out\". Each person must use their own login, so every order shows who took it.":"يبدأ الدوام عند تسجيل دخول الموظف، وينتهي عند الضغط على \"إنهاء الدوام وتسجيل الخروج\". يجب أن يستخدم كل شخص حسابه الخاص، حتى يظهر في كل طلب من استلمه.",
+"A shift starts when a staff member signs in and ends when they sign out. Each person must use their own login, so every order shows who took it.":"يبدأ الدوام عند تسجيل دخول الموظف، وينتهي عند تسجيل الخروج. يجب أن يستخدم كل شخص حسابه الخاص، حتى يظهر في كل طلب من استلمه.",
+"A shift starts when a staff member signs in, and ends when they sign out.":"يبدأ الدوام عند تسجيل دخول الموظف، وينتهي عند تسجيل الخروج.",
+"Added by":"أضافه",
+"edited by {x}":"عدّله {x}",
+"Staff member: takes and updates orders, receipts, WhatsApp, adds expenses":"موظف: يستلم الطلبات ويحدّثها، الإيصالات، واتساب، ويضيف المصروفات",
+"Admin: also sees all expenses and money to collect":"مسؤول: يرى أيضاً كل المصروفات والمبالغ المستحقة",
+"Owner: sees everything (reports, profit, shifts, staff, setup)":"مالك: يرى كل شيء (التقارير، الأرباح، الدوامات، الموظفين، الإعدادات)",
+"Delete requested by {by} on {d}: \"{r}\"":"طلب الحذف من {by} بتاريخ {d}: \"{r}\"",
+"Waiting for an owner to approve.":"بانتظار موافقة المالك.",
+"Request delete":"طلب حذف",
+"Paid {x}":"مدفوع {x}",
+"Reason":"السبب",
+"Requested by {x}":"طلبه {x}",
+"Order taken by {x}":"استلم الطلب {x}",
+"Approve and delete":"موافقة وحذف",
+"Reject":"رفض",
+"No delete requests":"لا توجد طلبات حذف",
+"When a staff member asks to delete an order, it appears here for an owner to approve.":"عندما يطلب موظف حذف طلب، يظهر هنا لموافقة المالك.",
+"Requested by":"طلبه",
+"Approved by":"وافق عليه",
+"No deleted orders yet.":"لا توجد طلبات محذوفة بعد.",
+"Tap again to delete {no}":"اضغط مرة أخرى لحذف {no}",
+"Request rejected. {no} stays.":"تم رفض الطلب. {no} باقٍ.",
+"Write why this order should be deleted.":"اكتب سبب حذف هذا الطلب.",
+"Request sent to the owners":"تم إرسال الطلب للمالكين",
+"Delete requests":"طلبات الحذف",
+"Orders staff asked to delete, waiting for an owner":"طلبات طلب الموظفون حذفها، بانتظار المالك",
+"Ask an owner to delete {no} for {name}.":"اطلب من المالك حذف {no} باسم {name}.",
+"Deleted directly by an owner":"حذفه المالك مباشرة",
+"Delete requested":"طلب حذف",
+"Reject request":"رفض الطلب",
+"Deleted orders":"الطلبات المحذوفة",
+"Reason (optional)":"السبب (اختياري)",
+"Why should this order be deleted? e.g. customer cancelled, entered twice":"لماذا يجب حذف هذا الطلب؟ مثلاً العميل ألغى، أُدخل مرتين",
+"Send to owners":"إرسال للمالكين"
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
@@ -1367,23 +1467,23 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('lErr').
   try{await signInWithEmailAndPassword(auth,$('lEmail').value.trim(),$('lPass').value)}catch(err){$('lErr').textContent=AUTHERR[err.code]?t(AUTHERR[err.code]):t('Could not sign in')+' ('+err.code+').'}finally{$('lBtn').disabled=false}});
 $('lReset').addEventListener('click',async()=>{const em=$('lEmail').value.trim();if(!em){$('lErr').textContent=t('Type your email first, then press Forgot password.');return}
   try{await sendPasswordResetEmail(auth,em);$('lErr').textContent=t('If this email has an account, a reset link is on its way. Check spam too.')}catch(err){$('lErr').textContent=AUTHERR[err.code]?t(AUTHERR[err.code]):t('Could not send the email.')}});
-$('outBtn').addEventListener('click',()=>signOut(auth));
+$('outBtn').addEventListener('click',()=>endShiftAndSignOut());
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar')));
 
 onAuthStateChanged(auth,async u=>{
-  unsubs.forEach(f=>f());unsubs=[];orders=[];expenses=[];staff=[];requests=[];T=null;tReq=null;W=null;me=null;['ov','rov','waov','payov'].forEach(id=>$(id).hidden=true);
+  unsubs.forEach(f=>f());unsubs=[];orders=[];shifts=[];deletedLog=[];myShift=null;expenses=[];staff=[];requests=[];T=null;tReq=null;W=null;me=null;['ov','rov','waov','payov'].forEach(id=>$(id).hidden=true);
   if(!u){$('appView').hidden=true;$('loginView').hidden=false;return}
   const email=(u.email||'').toLowerCase(),owner=OWNER_EMAILS.includes(email);
   let s=null;try{const d=await getDoc(doc(db,'staff',u.uid));if(d.exists())s=d.data()}catch{}
   if(!owner&&!(s&&s.active)){await signOut(auth);$('lErr').textContent=t('This account does not have access. Ask the Awraaq admin.');return}
-  me={uid:u.uid,email,owner,name:s?.name||'Owner',role:owner?'owner':(s.role||'staff')};
+  const roleOwner=!!(s&&s.active&&s.role==='owner');me={uid:u.uid,email,owner:owner||roleOwner,superOwner:owner,name:s?.name||'Owner',role:owner||roleOwner?'owner':(s.role||'staff')};
   $('whoName').textContent=me.name;
   $('avatar').textContent=(me.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   document.querySelectorAll('.adm,.adm2').forEach(a=>a.hidden=!isAdmin());
   document.querySelectorAll('.own').forEach(a=>a.hidden=!isOwner());
   $('xStaffNote').hidden=isAdmin();
   $('loginView').hidden=true;$('appView').hidden=false;$('lPass').value='';
-  fillStaticSelects();start();resetExpenseForm();route();
+  fillStaticSelects();start();resetExpenseForm();route();startShift();
 });
 
 function start(){
@@ -1393,6 +1493,8 @@ function start(){
   unsubs.push(onSnapshot(doc(db,'config','main'),s=>{if(s.exists()){const d=s.data();cfg={types:d.types?.length?d.types:cfg.types,cats:d.cats?.length?d.cats:cfg.cats,occasions:d.occasions?.length?d.occasions:cfg.occasions,prefix:d.prefix||'AWR',vat:d.vat!==false,biz:{...DEF_BIZ,...(d.biz||{})},wa:{...DEF_WA,...(d.wa||{})},fees:d.fees||{},seasonOn:Array.isArray(d.seasonOn)?d.seasonOn:[]}}showCfg();fillStaticSelects();if(T&&view==='take')tTiles();if(W&&view==='walkin')wTiles();render();syncPublic()},()=>{}));
   unsubs.push(onSnapshot(collection(db,'requests'),s=>{requests=s.docs.map(d=>({...d.data(),id:d.id}));renderRequests()},()=>{}));
   unsubs.push(onSnapshot(collection(db,'staff'),s=>{staff=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(b.name));renderStaff()},()=>{}));
+  if(isOwner())unsubs.push(onSnapshot(collection(db,'deletedOrders'),s=>{deletedLog=s.docs.map(d=>({...d.data(),id:d.id}));renderApprovals()},()=>{}));
+  if(isOwner())unsubs.push(onSnapshot(collection(db,'shifts'),s=>{shifts=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.start);renderShifts()},()=>{}));
   if(isAdmin())unsubs.push(onSnapshot(collection(db,'expenses'),s=>{expenses=s.docs.map(d=>({...d.data(),id:d.id}));renderExpenses();renderReports()},
     e=>{$('xSum').textContent=t('Expenses could not be loaded:')+' '+failMsg(e)}));
 }
@@ -1439,13 +1541,14 @@ async function quickStatus(id,s,sel){
 
 /* ---------- orders view ---------- */
 function filtered(){
-  const q=$('q').value.trim().toLowerCase(),pay=$('fPay').value,ful=$('fFul').value,w=$('fWhen').value,occ=$('fOcc').value;
+  const q=$('q').value.trim().toLowerCase(),pay=$('fPay').value,ful=$('fFul').value,w=$('fWhen').value,occ=$('fOcc').value,by=$('fBy').value;
   return orders.filter(o=>{
     if(pipeF&&o.status!==pipeF)return false;
     if(phoneF&&(digits(o.phone)||o.name)!==phoneF)return false;
     if(pay&&o.payStatus!==pay)return false;
     if(ful&&o.fulfil!==ful)return false;
     if(occ&&o.occasion!==occ)return false;
+    if(by&&(o.createdBy||'')!==by)return false;
     const open=OPEN(o.status),d=o.due?diff(o.due):99;
     if(w==='over'&&!(open&&d<0))return false;
     if(w==='today'&&!(open&&d===0))return false;
@@ -1463,7 +1566,7 @@ function renderKpis(){
   const owed=orders.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+Math.max(0,calc(o).balance),0);
   const month=orders.filter(o=>o.status!=='Cancelled'&&String(o.created||'').startsWith(m)).reduce((s,o)=>s+calc(o).total,0);
   const k=[['Open orders',open.length],['Due today',dueT],['Overdue',over,over>0]];
-  if(isOwner())k.push(['Still to collect',aed0(owed)],['Sales this month',aed0(month)]);
+  if(isAdmin())k.push(['Still to collect',aed0(owed)],['Sales this month',aed0(month)]);
   $('kpis').innerHTML=k.map(([l,v,w])=>`<div class="kpi${w?' warn':''}"><small>${esc(t(l))}</small><b>${esc(v)}</b></div>`).join('');
   $('pipe').innerHTML=STATUSES.filter(s=>s!=='Cancelled').map(s=>`<button type="button" data-s="${esc(s)}" class="${pipeF===s?'on':''}" style="--c:${SCOL[s]}"><b>${orders.filter(o=>o.status===s).length}</b><span>${esc(t(s))}</span></button>`).join('');
 }
@@ -1472,14 +1575,15 @@ const pri=o=>o.priority&&o.priority!=='Normal'?`<span class="rush">${esc(t(o.pri
 function orderCard(o){
   const c=calc(o);
   return `<div class="ocard" data-id="${esc(o.id)}">
-    <div class="oc-top"><b>${esc(o.no)}</b>${pri(o)}${stSel(o)}</div>
+    <div class="oc-top"><b>${esc(o.no)}</b>${o.deleteReq&&o.deleteReq.reason?`<small class="late">${esc(t('Delete requested'))}</small>`:''}${pri(o)}${stSel(o)}</div>
     <div class="oc-name">${esc(o.name)}<small>${esc(o.company||o.phone)}</small></div>
-    <div class="oc-meta">${esc(itemsLabel(o))}${o.occasion?' · '+esc(t(o.occasion)):''}${o.assigned&&o.assigned!=='Unassigned'?' · '+esc(o.assigned):''}</div>
+    <div class="oc-meta">${esc(itemsLabel(o))}${o.occasion?' · '+esc(t(o.occasion)):''}${o.createdBy?' · '+esc(t('by {x}',{x:o.createdBy})):''}</div>
     <div class="oc-row"><span>${esc(t('Due'))} ${esc(fmtD(o.due))} ${dueTxt(o,'em')}</span><span class="badge ${payClass(o.payStatus)}">${esc(t(o.payStatus))}</span></div>
     <div class="oc-foot"><span>${esc(t(o.fulfil))} · ${esc(t(o.delivStatus))}</span><b>${esc(aed(c.total))}</b><button type="button" class="sm" data-rcpt="${esc(o.id)}">${esc(t('Receipt'))}</button></div>
   </div>`;
 }
 function renderTable(){
+  {const keep=$('fBy').value,names=[...new Set(orders.map(o=>o.createdBy).filter(Boolean))].sort();$('fBy').innerHTML=`<option value="">${esc(t('Taken by anyone'))}</option>`+names.map(n=>`<option${n===keep?' selected':''}>${esc(n)}</option>`).join('')}
   const list=filtered(),chips=[];
   if(pipeF)chips.push([t('Stage')+': '+t(pipeF),'pipe']);
   if(phoneF){const c=orders.find(o=>(digits(o.phone)||o.name)===phoneF);chips.push([t('Customer')+': '+(c?c.name:phoneF),'phone'])}
@@ -1489,7 +1593,7 @@ function renderTable(){
   const H=['Order','Customer','Items','Due','Status','Payment','Pickup / delivery'].map(h=>`<th>${esc(t(h))}</th>`).join('');
   $('tblWrap').innerHTML=`<div class="tview"><table class="stack"><thead><tr>${H}<th class="num">${esc(t('Total'))}</th><th></th></tr></thead><tbody>${list.map(o=>{
     const c=calc(o);
-    return `<tr data-id="${esc(o.id)}"><td><b>${esc(o.no)}</b>${o.priority&&o.priority!=='Normal'?`<small class="rush">${esc(t(o.priority).toUpperCase())}</small>`:''}<small>${esc(fmtD(o.created))}${o.assigned&&o.assigned!=='Unassigned'?' · '+esc(o.assigned):''}</small></td>
+    return `<tr data-id="${esc(o.id)}"><td><b>${esc(o.no)}</b>${o.deleteReq&&o.deleteReq.reason?`<small class="late">${esc(t('Delete requested'))}</small>`:''}${o.priority&&o.priority!=='Normal'?`<small class="rush">${esc(t(o.priority).toUpperCase())}</small>`:''}<small>${esc(fmtD(o.created))}${o.createdBy?' · '+esc(t('by {x}',{x:o.createdBy})):''}</small></td>
     <td>${esc(o.name)}<small>${esc(o.company||o.phone)}</small></td>
     <td>${esc(itemsLabel(o))}<small>${esc(o.occasion?t(o.occasion):(itemsOf(o).reduce((s,i)=>s+(+i.qty||0),0)+' '+t('pcs')))}</small></td>
     <td>${esc(fmtD(o.due))}${dueTxt(o)}</td>
@@ -1577,7 +1681,7 @@ function openPay(id){const o=orders.find(x=>x.id===id);if(!o)return;payFor=o;con
 $('payClose').addEventListener('click',()=>$('payov').hidden=true);
 $('payov').addEventListener('click',e=>{if(e.target===$('payov'))$('payov').hidden=true});
 $('paySave').addEventListener('click',async()=>{const o=payFor;const amt=r2($('pd_amt').value);if(!o)return;if(!(amt>0)){$('payErr').textContent=t('Type the amount received.');return}
-  const pays=[...paymentsOf(o).map(p=>({...p,legacy:undefined})),{date:$('pd_date').value||today(),amount:amt,method:$('pd_method').value,by:me.name}].map(clean);
+  const pays=[...paymentsOf(o).map(p=>({...p,legacy:undefined})),{date:$('pd_date').value||today(),amount:amt,method:$('pd_method').value,by:me.name,at:new Date().toISOString()}].map(clean);
   const total=calc(o).total,paid=r2(pays.reduce((s,p)=>s+p.amount,0));
   $('paySave').disabled=true;
   try{await patchOrder(o,{payments:pays,paid,payMethod:$('pd_method').value,payStatus:autoPayStatus(total,paid,o.payStatus),balance:r2(total-paid)},`Payment ${aed(amt)} (${$('pd_method').value})`);$('payov').hidden=true;toast(t('Payment saved'))}
@@ -1612,7 +1716,7 @@ function renderCustomers(){
   const q=$('cq').value.trim().toLowerCase();
   const list=[...map.values()].filter(c=>!q||[c.name,c.phone,c.company].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.n-a.n||b.spent-a.spent);
   if(!list.length){$('custWrap').innerHTML=`<div class="empty"><h3>${esc(t('No customers yet'))}</h3><p>${esc(t('Customers appear here from their orders, matched by phone number.'))}</p></div>`;return}
-  const money=isOwner();
+  const money=isAdmin();
   $('custWrap').innerHTML=`<table class="stack"><thead><tr><th>${esc(t('Customer'))}</th><th>${esc(t('Phone'))}</th><th class="num">${esc(t('Orders'))}</th>${money?`<th class="num">${esc(t('Total spent'))}</th><th class="num">${esc(t('Owes'))}</th>`:''}<th>${esc(t('Last order'))}</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td>${esc(c.name)}<small>${esc(c.company||t(c.kind||''))}</small></td><td>${esc(c.phone)}</td><td class="num">${c.n}</td>${money?`<td class="num">${esc(aed(c.spent))}</td><td class="num${c.owed>0?' late':''}">${c.owed>0?esc(aed(c.owed)):'–'}</td>`:''}<td>${esc(fmtD(c.last))}</td><td class="acts2"><button type="button" class="sm" data-repeat="${esc(c.lastId)}">${esc(t('Repeat order'))}</button><button type="button" class="sm" data-cust="${esc(c.k)}">${esc(t('Orders'))}</button></td></tr>`).join('')}</tbody></table>`;
 }
 $('custWrap').addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if(b){phoneF=b.dataset.cust;pipeF='';$('fWhen').value='';$('q').value='';location.hash='#orders'}
@@ -1655,7 +1759,7 @@ function renderPays(){
 }
 $('pays').addEventListener('click',e=>{const b=e.target.closest('[data-rmpay]');if(!b)return;formPays.splice(+b.dataset.rmpay,1);renderPays();updatePayStatus();showSum()});
 $('pa_add').addEventListener('click',()=>{const amt=r2($('pa_amt').value);if(!(amt>0)){$('fErr').textContent=t('Type the amount received.');return}$('fErr').textContent='';
-  formPays.push({date:$('pa_date').value||today(),amount:amt,method:$('pa_method').value,by:me.name});renderPays();updatePayStatus();showSum()});
+  formPays.push({date:$('pa_date').value||today(),amount:amt,method:$('pa_method').value,by:me.name,at:new Date().toISOString()});renderPays();updatePayStatus();showSum()});
 function updatePayStatus(){const o=readForm(),c=calc(o);$('p_status').value=autoPayStatus(c.total,c.paid,$('p_status').value)}
 function showSum(){const c=calc(readForm());$('sum').innerHTML=[['Items',c.items],['VAT',c.vatAmt],['Total',c.total],['Paid',c.paid],['Balance due',c.balance]].map(([l,v])=>`<div><small>${esc(t(l))}</small><b${l==='Balance due'&&v>0?' class="late"':''}>${esc(aed(v))}</b></div>`).join('')}
 const blankOrder=()=>({created:today(),custType:'Individual',source:'Instagram',status:'New',priority:'Normal',due:addDays(3),assigned:'Unassigned',vat:cfg.vat,payStatus:'Unpaid',fulfil:'Pickup',delivStatus:'Not ready',emirate:'Ajman',artwork:'Customer file',items:[{type:cfg.types[0],desc:'',qty:1,unit:''}],payments:[]});
@@ -1668,7 +1772,7 @@ function openForm(id,prefill){
   formItems=itemsOf(o).map(i=>({...i}));formPays=paymentsOf(o).map(p=>({...p}));
   renderItems();$('pa_date').value=today();renderPays();
   $('fTitle').textContent=id?`${o.no} · ${o.name}`:prefill?t('Repeat order'):t('New order');
-  $('fDel').hidden=!(id&&isOwner());$('fRcpt').hidden=!id;$('fWa').hidden=!id;$('fRepeat').hidden=!id;$('fErr').textContent='';$('delBox').hidden=true;
+  drState(id?o:null);$('drBox').hidden=true;$('fRcpt').hidden=!id;$('fWa').hidden=!id;$('fRepeat').hidden=!id;$('fErr').textContent='';$('delBox').hidden=true;
   $('hist').innerHTML=id&&o.history?.length?`<b>${esc(t('History'))}</b>`+o.history.slice().reverse().map(h=>`<p>${esc(new Date(h.t).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${esc(h.s)}${h.by?' · '+esc(h.by):''}</p>`).join(''):'';
   showSum();$('ov').hidden=false;$('ov').querySelector('.fbody').scrollTop=0;setTimeout(()=>$('c_name').focus({preventScroll:true}),50);
 }
@@ -1688,7 +1792,7 @@ async function saveForm(ev){
   const c=calc(o);
   $('fSave').disabled=true;
   try{
-    const data={...o,sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments.at(-1).method:'',no:old?.no||await nextNo(),createdBy:old?.createdBy||me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist.slice(-60),completedOn:o.status==='Completed'?(old?.completedOn||today()):'',sample:!!old?.sample};
+    const data={...o,sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments.at(-1).method:'',no:old?.no||await nextNo(),createdBy:old?.createdBy||me.name,createdAt:old?.createdAt||(old?'':new Date().toISOString()),updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist.slice(-60),completedOn:o.status==='Completed'?(old?.completedOn||today()):'',sample:!!old?.sample};
     await write(editing||newId(),data);toast(old?t('Order saved'):t('Order {no} added',{no:data.no}));closeForm()}
   catch(e){$('fErr').textContent=failMsg(e)}
   finally{$('fSave').disabled=false}
@@ -1705,7 +1809,8 @@ async function saveExpense(){
   const miss=[];if(!x.date)miss.push(t('date'));if(!(x.amount>0))miss.push(t('amount'));if(!x.description)miss.push(t('what it was for'));
   if(miss.length){$('xMsg').textContent=t('Please add')+' '+miss.join(', ')+'.';return}
   const old=xEditing?expenses.find(e=>e.id===xEditing):null;
-  const data={...x,enteredBy:old?.enteredBy||me.name,enteredAt:old?.enteredAt||new Date().toISOString(),updatedBy:me.name,updatedAt:new Date().toISOString()};
+  const data={...x,enteredBy:old?old.enteredBy||'':me.name,enteredAt:old?old.enteredAt||'':new Date().toISOString(),updatedBy:me.name,updatedAt:new Date().toISOString()};
+  if(old){if(old.enteredByUid)data.enteredByUid=old.enteredByUid}else data.enteredByUid=me.uid;
   $('xSave').disabled=true;
   try{await setDoc(doc(db,'expenses',xEditing||newId('expenses')),data);$('xMsg').textContent=(old?t('Expense updated:'):t('Expense saved:'))+' '+x.description+', '+aed(x.amount);resetExpenseForm()}
   catch(e){$('xMsg').textContent=failMsg(e)}finally{$('xSave').disabled=false}
@@ -1721,7 +1826,7 @@ function renderExpenses(){
   $('xSum').textContent=t('{n} expenses · total {t}',{n:list.length,t:aed(tot)});
   if(!expenses.length){$('expWrap').innerHTML=`<div class="empty"><h3>${esc(t('No expenses yet'))}</h3><p>${esc(t('Use the form above. Old expenses can be entered with their real date.'))}</p></div>`;return}
   if(!list.length){$('expWrap').innerHTML=`<div class="empty"><h3>${esc(t('No matching expenses'))}</h3><p>${esc(t('Change the dates or category.'))}</p></div>`;return}
-  $('expWrap').innerHTML=`<table class="stack"><thead><tr>${['Date','Category','What for','Paid to','Method','Paid by'].map(h=>`<th>${esc(t(h))}</th>`).join('')}<th class="num">${esc(t('Amount'))}</th><th></th></tr></thead><tbody>${list.map(e=>`<tr><td>${esc(fmtD(e.date))}<small>${esc(String(e.date||'').slice(0,4))}</small></td><td>${esc(t(e.category))}</td><td>${esc(e.description)}${e.receiptNo?`<small>${esc(t('Receipt'))} ${esc(e.receiptNo)}</small>`:''}${/^https:\/\//.test(e.receiptLink||'')?`<small><a href="${esc(e.receiptLink)}" target="_blank" rel="noopener">${esc(t('Receipt photo'))}</a></small>`:''}</td><td>${esc(e.paidTo)}</td><td>${esc(t(e.method))}</td><td>${esc(e.paidBy)}</td><td class="num">${esc(aed(e.amount))}</td><td class="acts2">${isOwner()?`<button type="button" class="sm" data-xedit="${esc(e.id)}">${esc(t('Edit'))}</button><button type="button" class="sm" data-xdel="${esc(e.id)}">${esc(t('Delete'))}</button>`:''}</td></tr>`).join('')}</tbody></table>`;
+  $('expWrap').innerHTML=`<table class="stack"><thead><tr>${['Date','Category','What for','Paid to','Method','Paid by','Added by'].map(h=>`<th>${esc(t(h))}</th>`).join('')}<th class="num">${esc(t('Amount'))}</th><th></th></tr></thead><tbody>${list.map(e=>`<tr><td>${esc(fmtD(e.date))}<small>${esc(String(e.date||'').slice(0,4))}</small></td><td>${esc(t(e.category))}</td><td>${esc(e.description)}${e.receiptNo?`<small>${esc(t('Receipt'))} ${esc(e.receiptNo)}</small>`:''}${/^https:\/\//.test(e.receiptLink||'')?`<small><a href="${esc(e.receiptLink)}" target="_blank" rel="noopener">${esc(t('Receipt photo'))}</a></small>`:''}</td><td>${esc(e.paidTo)}</td><td>${esc(t(e.method))}</td><td>${esc(e.paidBy)}</td><td><b>${esc(e.enteredBy||'—')}</b><small>${e.enteredAt?esc(fmtD(String(e.enteredAt).slice(0,10))+' '+new Date(e.enteredAt).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit',hour12:true})):''}${e.updatedBy&&e.updatedAt&&e.updatedAt!==e.enteredAt&&e.updatedBy!==e.enteredBy?' · '+esc(t('edited by {x}',{x:e.updatedBy})):''}</small></td><td class="num">${esc(aed(e.amount))}</td><td class="acts2">${isOwner()?`<button type="button" class="sm" data-xedit="${esc(e.id)}">${esc(t('Edit'))}</button><button type="button" class="sm" data-xdel="${esc(e.id)}">${esc(t('Delete'))}</button>`:''}</td></tr>`).join('')}</tbody></table>`;
 }
 $('xSave').addEventListener('click',saveExpense);
 $('xCancel').addEventListener('click',()=>{resetExpenseForm();$('xMsg').textContent=''});
@@ -2030,7 +2135,7 @@ function renderStaff(){
   if(!isOwner())return;
   const owners=OWNER_EMAILS.map(e=>`<tr><td>${esc(t('Owner'))}<small>${esc(t('Set in the system settings'))}</small></td><td>${esc(e)}</td><td>${esc(t('Owner'))}</td><td>${esc(t('Active'))}</td><td></td></tr>`).join('');
   $('staffWrap').innerHTML=`<table class="stack"><thead><tr>${['Name','Email','Role','Access'].map(h=>`<th>${esc(t(h))}</th>`).join('')}<th></th></tr></thead><tbody>${owners}${staff.map(s=>`<tr><td>${esc(s.name)}<small>${esc(t('Added'))} ${esc(fmtD(s.created))}</small></td><td>${esc(s.email)}</td>
-    <td>${s.id===me.uid?esc(t(s.role==='admin'?'Admin':'Staff member')):`<select data-role="${esc(s.id)}" aria-label="${esc(t('Role'))}">${['staff','admin'].map(r=>`<option value="${r}"${r===s.role?' selected':''}>${esc(t(r==='admin'?'Admin':'Staff member'))}</option>`).join('')}</select>`}</td>
+    <td>${s.id===me.uid?esc(t((r=>r==='owner'?'Owner':r==='admin'?'Admin':'Staff member')(s.role))):`<select data-role="${esc(s.id)}" aria-label="${esc(t('Role'))}">${['staff','admin','owner'].map(r=>`<option value="${r}"${r===(s.role||'staff')?' selected':''}>${esc(t((r=>r==='owner'?'Owner':r==='admin'?'Admin':'Staff member')(r)))}</option>`).join('')}</select>`}</td>
     <td>${s.active?esc(t('Active')):`<span class="late">${esc(t('Removed'))}</span>`}</td>
     <td>${s.id===me.uid?'':`<button type="button" class="sm" data-active="${esc(s.id)}">${esc(t(s.active?'Remove access':'Give access back'))}</button>`}</td></tr>`).join('')}</tbody></table>`;
 }
@@ -2071,7 +2176,7 @@ function tOrder(){
   const o={items,designFee:+T.design||0,deliveryFee:T.fulfil==='Delivery'?(+T.deliv||0):0,discount:+T.disc||0,vat:!!T.vat,payments:[]};
   const c0=calc(o);
   const amt=T.payMode==='full'?c0.total:T.payMode==='dep'?r2(T.amt):0;
-  if(amt>0)o.payments=[{date:today(),amount:amt,method:T.method,by:me.name}];
+  if(amt>0)o.payments=[{date:today(),amount:amt,method:T.method,by:me.name,at:new Date().toISOString()}];
   return o;
 }
 function tTiles(){
@@ -2197,7 +2302,7 @@ async function tSave(){
   const data={...o,name:T.name,phone:T.phone,email:T.email||'',company:T.company||'',custType:T.custType||'Individual',source:T.source,created:today(),due:T.due,status:'New',priority:'Normal',occasion:T.occasion,assigned:'Unassigned',artwork:'Customer file',artLink:T.artLink||'',
     payStatus:autoPayStatus(c.total,c.paid,'Unpaid'),invoice:'',fulfil:T.fulfil,delivStatus:'Not ready',emirate:T.fulfil==='Delivery'?T.emirate:(T.emirate||'Ajman'),delivDate:'',address:T.fulfil==='Delivery'?T.address:'',notes:T.notes.trim(),
     type:it[0].type,qty:it.reduce((s,i)=>s+i.qty,0),details:it.map(i=>i.desc).filter(Boolean).join(' · '),unit:it.length===1?it[0].unit:0,
-    sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments[0].method:'',createdBy:me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist,completedOn:'',sample:false};
+    sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments[0].method:'',createdBy:me.name,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist,completedOn:'',sample:false};
   $('tSave').disabled=$('tBarSave').disabled=true;
   try{data.no=await nextNo();const id=newId();await write(id,data);
     if(tReq){try{await deleteDoc(doc(db,'requests',tReq))}catch{}}
@@ -2286,7 +2391,7 @@ function wOrder(){
   const items=W.lines.filter(l=>(+l.qty||0)>0).map(l=>({type:l.type,desc:String(l.desc||'').trim(),qty:+l.qty||0,unit:r2(l.unit)}));
   const o={items,designFee:0,deliveryFee:0,discount:0,vat:!!W.vat,payments:[]};const c=calc(o);
   const amt=W.pay==='full'?c.total:W.pay==='dep'?Math.min(r2(W.dep),c.total):0;
-  if(amt>0)o.payments=[{date:today(),amount:amt,method:W.method,by:me.name}];
+  if(amt>0)o.payments=[{date:today(),amount:amt,method:W.method,by:me.name,at:new Date().toISOString()}];
   return o;
 }
 function wTiles(){const n={};for(const l of W.lines)n[l.type]=(n[l.type]||0)+(+l.qty||0);$('wTiles').innerHTML=tileGroupsHTML(n)}
@@ -2350,7 +2455,7 @@ async function wSave(){
   const data={...o,name:W.name,phone:W.phone,email:W.email||'',company:W.company||'',custType:W.custType||'Individual',source:'Walk-in',created:today(),due:W.due,status:'New',priority:'Normal',occasion:'',assigned:'Unassigned',artwork:'Customer file',artLink:'',
     payStatus:autoPayStatus(c.total,c.paid,'Unpaid'),invoice:'',fulfil:'Pickup',delivStatus:'Not ready',emirate:'Ajman',delivDate:W.due,address:'',notes:'',
     type:it[0].type,qty:it.reduce((s,i)=>s+i.qty,0),details:it.map(i=>i.desc).filter(Boolean).join(' · '),unit:it.length===1?it[0].unit:0,
-    sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments[0].method:'',createdBy:me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist,completedOn:'',sample:false};
+    sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments[0].method:'',createdBy:me.name,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist,completedOn:'',sample:false};
   $('wSave').disabled=$('wBarSave').disabled=true;
   try{data.no=await nextNo();const id=newId();await write(id,data);wLast=id;
     const ch=W.pay==='full'&&W.method==='Cash'&&W.cash!==''?r2(+W.cash-c.total):null;
@@ -2385,10 +2490,104 @@ $('wNew').addEventListener('click',()=>{wReset();window.scrollTo({top:0})});
 $('wDoneRcpt').addEventListener('click',()=>{const o=orders.find(x=>x.id===wLast);if(o)showReceipt(o)});
 $('wDoneWa').addEventListener('click',()=>{if(wLast)openWa(wLast,wLastKey)});
 
+/* ---------- shifts (sign in = start, End shift = finish) ---------- */
+let myShift=null,shifts=[];
+const SHIFT_KEY=uid=>'awraaq-shift-'+uid;
+const hm=iso2=>iso2?new Date(iso2).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit',hour12:true}):'';
+const durTxt=(a,b)=>{const m=Math.max(0,Math.round(((b?new Date(b):new Date())-new Date(a))/60000));return t('{h}h {m}m',{h:Math.floor(m/60),m:m%60})};
+async function startShift(){
+  myShift=null;if(me.owner)return;
+  let id=null;try{id=localStorage.getItem(SHIFT_KEY(me.uid))}catch{}
+  if(id){try{const d=await getDoc(doc(db,'shifts',id));if(d.exists()){const s=d.data();if(!s.end&&Date.now()-new Date(s.start).getTime()<14*3600e3){myShift={...s,id};showShift();return}}}catch{}}
+  const s={uid:me.uid,name:me.name,start:new Date().toISOString(),end:'',device:shiftDevice(),startAt:serverTimestamp()};
+  id=newId('shifts');
+  try{await setDoc(doc(db,'shifts',id),s);myShift={...s,id};try{localStorage.setItem(SHIFT_KEY(me.uid),id)}catch{}}catch{}
+  showShift();
+}
+function shiftDevice(){const u=navigator.userAgent;return /iPad|Macintosh.*Mobile|Tablet/i.test(u)||(navigator.maxTouchPoints>1&&/Macintosh/.test(u))?'iPad':/iPhone|Android.*Mobile/i.test(u)?'Phone':'Computer'}
+function showShift(){$('shiftNote').hidden=true;$('outLbl').textContent=t('Sign out')}
+async function endShiftAndSignOut(){
+  if(myShift){
+    try{await updateDoc(doc(db,'shifts',myShift.id),{end:new Date().toISOString(),endAt:serverTimestamp()})}catch{}
+    try{localStorage.removeItem(SHIFT_KEY(me.uid))}catch{}myShift=null}
+  await signOut(auth);
+}
+const orderTime=o=>o.createdAt||(o.history&&o.history[0]&&o.history[0].t)||'';
+function myOrdersCount(){if(!myShift)return 0;return orders.filter(o=>o.createdBy===me.name&&orderTime(o)>=myShift.start).length}
+function shiftOrders(s){const end=s.end||new Date().toISOString();return orders.filter(o=>o.createdBy===s.name&&orderTime(o)>=s.start&&orderTime(o)<=end)}
+function shiftPays(s){const end=s.end||new Date().toISOString();let sum=0;const by={};
+  for(const o of orders)for(const p of paymentsOf(o)){if(p.by!==s.name)continue;const tt=p.at||'';if(tt&&tt>=s.start&&tt<=end){sum+=+p.amount||0;by[p.method||'—']=(by[p.method||'—']||0)+(+p.amount||0)}}
+  return{sum:r2(sum),by}}
+function renderShifts(){
+  if(!isOwner()||!$('v-shifts'))return;
+  const from=$('shFrom').value,to=$('shTo').value,who=$('shWho').value;
+  const names=[...new Set(shifts.map(s=>s.name))].sort();const keep=who;$('shWho').innerHTML=`<option value="">${esc(t('All staff'))}</option>`+names.map(n=>`<option${n===keep?' selected':''}>${esc(n)}</option>`).join('');
+  const list=shifts.filter(s=>(!from||s.start.slice(0,10)>=from)&&(!to||s.start.slice(0,10)<=to)&&(!who||s.name===who)).sort((a,b)=>b.start.localeCompare(a.start));
+  const now=Date.now();
+  const onNow=shifts.filter(s=>!s.end&&now-new Date(s.start).getTime()<14*3600e3);
+  $('shNow').innerHTML=onNow.length?onNow.map(s=>`<span class="chip on">● ${esc(s.name)} · ${esc(t('since {x}',{x:hm(s.start)}))}${s.device?' · '+esc(t(s.device)):''}</span>`).join(' '):`<span class="chip">${esc(t('Nobody is on shift right now'))}</span>`;
+  if(!list.length){$('shWrap').innerHTML=`<div class="empty"><h3>${esc(t('No shifts in this period'))}</h3><p>${esc(t('A shift starts when a staff member signs in, and ends when they sign out.'))}</p></div>`;return}
+  $('shWrap').innerHTML=`<table class="stack"><thead><tr>${['Date','Staff','Signed in','Signed out','Hours','Orders taken','Order value','Payments taken'].map(h=>`<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>${list.map(s=>{
+    const os=shiftOrders(s),val=os.reduce((a,o)=>a+calc(o).total,0),pay=shiftPays(s);
+    const forgot=!s.end&&now-new Date(s.start).getTime()>=14*3600e3;
+    return `<tr><td>${esc(fmtD(s.start.slice(0,10)))}</td><td><b>${esc(s.name)}</b><small>${esc(t(s.device||''))}</small></td><td>${esc(hm(s.start))}</td>
+      <td>${s.end?esc(hm(s.end)):forgot?`<span class="late">${esc(t('Did not sign out'))}</span>`:`<span class="badge b-Paid">${esc(t('On shift now'))}</span>`}</td>
+      <td>${forgot?'—':esc(durTxt(s.start,s.end))}</td>
+      <td><b>${esc(os.length)}</b><small>${esc(os.slice(0,4).map(o=>o.no).join(', '))}${os.length>4?'…':''}</small></td>
+      <td>${esc(aed(val))}</td><td>${esc(aed(pay.sum))}<small>${esc(Object.entries(pay.by).map(([m,v])=>t(m)+' '+aed(v)).join(' · '))}</small></td></tr>`}).join('')}</tbody></table>`;
+}
+['shFrom','shTo','shWho'].forEach(id=>$(id)?.addEventListener('input',renderShifts));
+{const d=new Date();$('shFrom').value=iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-6));$('shTo').value=today()}
+
+/* ---------- delete requests: staff ask with a reason, an owner approves ---------- */
+let deletedLog=[];
+const delReqs=()=>orders.filter(o=>o.deleteReq&&o.deleteReq.reason);
+async function logAndDelete(o,reason,requestedBy){
+  const c=calc(o);
+  await setDoc(doc(db,'deletedOrders',o.id),{no:o.no||'',name:o.name||'',phone:o.phone||'',total:c.total,paid:c.paid,items:itemsText(o),created:o.created||'',createdBy:o.createdBy||'',
+    reason:reason||'',requestedBy:requestedBy||me.name,approvedBy:me.name,deletedAt:new Date().toISOString(),order:JSON.parse(JSON.stringify(o))});
+  await remove(o.id);
+}
+function drState(o){
+  const r=o&&o.deleteReq&&o.deleteReq.reason?o.deleteReq:null;
+  $('drNote').hidden=!r;$('drOwner').hidden=!(r&&isOwner());
+  if(r)$('drNote').textContent=t('Delete requested by {by} on {d}: "{r}"',{by:r.by,d:fmtD(String(r.at).slice(0,10)),r:r.reason})+(isOwner()?'':' '+t('Waiting for an owner to approve.'));
+  $('fDel').textContent=t(isOwner()?'Delete':'Request delete');$('fDel').hidden=!o?.id||(!isOwner()&&!!r);
+}
+function renderApprovals(){
+  const list=delReqs();$('navAppr').textContent=list.length||'';
+  if(!isOwner())return;
+  $('apList').innerHTML=list.length?list.map(o=>{const r=o.deleteReq,c=calc(o);return `<article class="card req">
+    <header><div><h3>${esc(o.no)} · <span dir="auto">${esc(o.name)}</span></h3><small>${esc(itemsShort(o))} · ${esc(aed(c.total))}${c.paid>0?' · '+esc(t('Paid {x}',{x:aed(c.paid)})):''}</small></div><small>${esc(fmtD(String(r.at).slice(0,10)))}</small></header>
+    <p class="rqnote" dir="auto"><b>${esc(t('Reason'))}:</b> ${esc(r.reason)}</p>
+    <p class="rqmeta">${esc(t('Requested by {x}',{x:r.by}))}${o.createdBy?' · '+esc(t('Order taken by {x}',{x:o.createdBy})):''}</p>
+    <div class="acts"><button type="button" class="danger" data-apyes="${esc(o.id)}">${esc(t('Approve and delete'))}</button><button type="button" data-apno="${esc(o.id)}">${esc(t('Reject'))}</button><button type="button" class="ghost" data-apopen="${esc(o.id)}">${esc(t('Open order'))}</button></div></article>`}).join('')
+    :`<div class="empty card"><b>${esc(t('No delete requests'))}</b><p>${esc(t('When a staff member asks to delete an order, it appears here for an owner to approve.'))}</p></div>`;
+  const log=[...deletedLog].sort((a,b)=>String(b.deletedAt).localeCompare(String(a.deletedAt))).slice(0,50);
+  $('apLog').innerHTML=log.length?`<table class="stack"><thead><tr>${['Deleted','Order','Customer','Total','Reason','Requested by','Approved by'].map(h=>`<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>${log.map(d=>`<tr><td>${esc(fmtD(String(d.deletedAt).slice(0,10)))}</td><td><b>${esc(d.no)}</b><small>${esc(d.items)}</small></td><td dir="auto">${esc(d.name)}</td><td>${esc(aed(d.total))}</td><td dir="auto">${esc(d.reason||'—')}</td><td>${esc(d.requestedBy)}</td><td>${esc(d.approvedBy)}</td></tr>`).join('')}</tbody></table>`:`<p class="nopay" style="padding:16px">${esc(t('No deleted orders yet.'))}</p>`;
+}
+$('apList').addEventListener('click',async e=>{
+  const y=e.target.closest('[data-apyes]'),n=e.target.closest('[data-apno]'),op=e.target.closest('[data-apopen]');
+  if(op){openForm(op.dataset.apopen);return}
+  const id=(y||n)?.dataset.apyes||(y||n)?.dataset.apno;if(!id)return;const o=orders.find(x=>x.id===id);if(!o)return;
+  if(y){if(y.dataset.sure!=='1'){y.dataset.sure='1';y.textContent=t('Tap again to delete {no}',{no:o.no});setTimeout(()=>{if(y.isConnected){y.dataset.sure='';y.textContent=t('Approve and delete')}},4000);return}
+    try{await logAndDelete(o,o.deleteReq.reason,o.deleteReq.by);toast(t('Deleted')+' '+o.no)}catch(err){toast(failMsg(err))}}
+  if(n){try{await patchOrder(o,{deleteReq:null},'Delete request rejected');toast(t('Request rejected. {no} stays.',{no:o.no}))}catch(err){toast(failMsg(err))}}
+});
+/* order form: request / approve */
+$('drCancel').addEventListener('click',()=>{$('drBox').hidden=true});
+$('drSend').addEventListener('click',async()=>{const o=orders.find(x=>x.id===editing);const reason=$('drReason').value.trim();
+  if(!reason){$('drErr').textContent=t('Write why this order should be deleted.');$('drReason').focus();return}
+  try{await patchOrder(o,{deleteReq:{by:me.name,byUid:me.uid,reason:reason.slice(0,500),at:new Date().toISOString()}},'Delete requested: '+reason.slice(0,200));$('drBox').hidden=true;toast(t('Request sent to the owners'));closeForm()}catch(err){$('drErr').textContent=failMsg(err)}});
+$('drApprove').addEventListener('click',async()=>{const o=orders.find(x=>x.id===editing);if(!o)return;
+  if($('drApprove').dataset.sure!=='1'){$('drApprove').dataset.sure='1';$('drApprove').textContent=t('Tap again to delete {no}',{no:o.no});setTimeout(()=>{$('drApprove').dataset.sure='';$('drApprove').textContent=t('Approve and delete')},4000);return}
+  $('drApprove').dataset.sure='';try{await logAndDelete(o,o.deleteReq.reason,o.deleteReq.by);toast(t('Deleted')+' '+o.no);closeForm()}catch(err){$('fErr').textContent=failMsg(err)}});
+$('drReject').addEventListener('click',async()=>{const o=orders.find(x=>x.id===editing);if(!o)return;try{await patchOrder(o,{deleteReq:null},'Delete request rejected');toast(t('Request rejected. {no} stays.',{no:o.no}));closeForm()}catch(err){$('fErr').textContent=failMsg(err)}});
+
 
 /* ---------- routing & events ---------- */
-const VIEWS=['take','walkin','requests','orders','board','deliveries','customers','expenses','collect','reports','setup','staff'],ADMIN_VIEWS=['collect','reports'],OWNER_VIEWS=['setup','staff'];
-const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
+const VIEWS=['take','walkin','requests','orders','board','deliveries','customers','expenses','collect','shifts','approvals','reports','setup','staff'],ADMIN_VIEWS=['collect','reports'],OWNER_VIEWS=['setup','staff','shifts','approvals'];
+const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],approvals:['Delete requests','Orders staff asked to delete, waiting for an owner'],shifts:['Shifts','Who was working, when they signed in and out, and the orders they took'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
 let view='orders';
 function route(){if(!me)return;let v=(location.hash||'#orders').slice(1);
   if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v='orders';view=v;
@@ -2401,16 +2600,16 @@ function route(){if(!me)return;let v=(location.hash||'#orders').slice(1);
   if(v==='take'&&!T)tReset();
   if(v==='walkin'&&!W)wReset();
   render()}
-function render(){if(!me)return;renderRequests();renderKpis();renderTable();renderBoard();renderDeliveries();renderCustomers();
+function render(){if(!me)return;renderRequests();renderApprovals();renderKpis();renderTable();renderBoard();renderDeliveries();renderCustomers();
   $('navOpen').textContent=orders.filter(o=>OPEN(o.status)).length||'';
-  if(isAdmin()){renderExpenses();renderReports();renderCollect()}if(isOwner()){renderStaff();renderSamples()}}
+  if(isAdmin()){renderExpenses();renderReports();renderCollect();renderShifts()}if(isOwner()){renderStaff();renderSamples()}}
 function closeNav(){$('side').classList.remove('open');$('scrim').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('moreBtn').setAttribute('aria-expanded','false')}
 function openNav(){$('side').classList.add('open');$('scrim').hidden=false;$('menuBtn').setAttribute('aria-expanded','true');$('moreBtn').setAttribute('aria-expanded','true')}
 $('moreBtn').addEventListener('click',()=>$('side').classList.contains('open')?closeNav():openNav());
 $('menuBtn').addEventListener('click',()=>$('side').classList.contains('open')?closeNav():openNav());
 $('scrim').addEventListener('click',closeNav);
 
-['q','fPay','fFul','fWhen','fOcc'].forEach(id=>$(id).addEventListener('input',renderTable));
+['q','fPay','fFul','fWhen','fOcc','fBy'].forEach(id=>$(id).addEventListener('input',renderTable));
 $('cq').addEventListener('input',renderCustomers);
 {const d=new Date();$('rFrom').value=iso(new Date(d.getFullYear(),d.getMonth(),1));$('rTo').value=today();$('xFrom').value=iso(new Date(d.getFullYear(),d.getMonth(),1));$('xTo').value=''}
 $('pipe').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;pipeF=pipeF===b.dataset.s?'':b.dataset.s;render()});
@@ -2436,9 +2635,9 @@ $('f').addEventListener('input',e=>{
   if(id==='c_phone'&&!editing){const m=orders.filter(o=>digits(o.phone)===digits(e.target.value)&&digits(e.target.value).length>6).pop();if(m&&!$('c_name').value){$('c_name').value=m.name;$('c_email').value=m.email||'';$('c_company').value=m.company||'';$('c_kind').value=m.custType;$('c_source').value='Repeat customer';if(m.address&&!$('d_addr').value)$('d_addr').value=m.address;if(m.emirate)$('d_emirate').value=m.emirate}}
   if(!e.target.closest('#items'))showSum()});
 function applyFee(){if($('d_method').value!=='Delivery')return;const fee=cfg.fees[$('d_emirate').value];if(fee>0&&(!$('p_deliv').value||+$('p_deliv').value===0)){$('p_deliv').value=fee;updatePayStatus();showSum()}}
-$('fDel').addEventListener('click',()=>{const o=orders.find(x=>x.id===editing);$('delTxt').textContent=t('Delete {no} for {name}? This cannot be undone.',{no:o?.no||'',name:o?.name||''});$('delBox').hidden=false});
+$('fDel').addEventListener('click',()=>{const o=orders.find(x=>x.id===editing);if(!isOwner()){$('drReason').value='';$('drErr').textContent='';$('drTxt').textContent=t('Ask an owner to delete {no} for {name}.',{no:o?.no||'',name:o?.name||''});$('drBox').hidden=false;setTimeout(()=>$('drReason').focus(),30);return}$('delReason').value='';$('delTxt').textContent=t('Delete {no} for {name}? This cannot be undone.',{no:o?.no||'',name:o?.name||''});$('delBox').hidden=false});
 $('delNo').addEventListener('click',()=>$('delBox').hidden=true);
-$('delYes').addEventListener('click',async()=>{try{const no=orders.find(x=>x.id===editing)?.no;await remove(editing);toast(t('Deleted')+' '+(no||''));closeForm()}catch(e){$('fErr').textContent=failMsg(e);$('delBox').hidden=true}});
+$('delYes').addEventListener('click',async()=>{try{const o=orders.find(x=>x.id===editing),no=o?.no;await logAndDelete(o,$('delReason').value.trim()||t('Deleted directly by an owner'),me.name);toast(t('Deleted')+' '+(no||''));closeForm()}catch(e){$('fErr').textContent=failMsg(e);$('delBox').hidden=true}});
 window.addEventListener('hashchange',route);
 collectStatic();applyLang();fillStaticSelects();showCfg();
 
