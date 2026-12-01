@@ -328,6 +328,85 @@ a.tel{color:inherit;text-underline-offset:3px}
 @media(max-width:699px){[dir=rtl] .side{inset:0 0 0 auto;transform:translateX(100%)}[dir=rtl] .side.open{transform:none}}
 td.acts2 button{vertical-align:middle}
 .filters select{min-width:max-content}
+
+/* ---- take order ---- */
+.take{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.take-side{position:sticky;top:96px}
+.take .card{margin-bottom:16px}
+.card h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.mt{margin-top:14px}
+.acts.tight{margin-top:10px}.acts.center{justify-content:center}
+.found{margin:10px 0 0;font-size:14px;color:var(--ink2)}.found:empty{display:none}
+.paste textarea{min-height:76px}
+.ret{margin:12px 0 0;padding:10px 12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r);font-size:14px;color:var(--ink2)}
+.ret .link{min-height:0;margin-inline-start:6px}
+.lbl3{margin:16px 0 6px;font-size:13px;font-weight:500;color:var(--ink2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border-radius:99px;min-height:40px;padding:0 16px}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.tile{position:relative;min-height:56px;justify-content:center;text-align:center;line-height:1.25;padding:8px 12px;border-radius:12px;white-space:normal}
+.tile.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tile em{position:absolute;top:-7px;inset-inline-end:-7px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--acc);color:var(--onacc);font-style:normal;font-size:12px;font-weight:600;display:grid;place-items:center}
+.titems{display:grid;gap:10px}
+.titem{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2);display:grid;gap:10px}
+.tname{display:flex;align-items:center;justify-content:space-between;gap:8px}.tname b{font-weight:600}
+.tnums{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:var(--r);background:var(--card);overflow:hidden}
+.step button{border:0;border-radius:0;min-height:42px;width:42px;padding:0;font-size:20px;background:transparent}
+.step input{border:0;border-radius:0;width:64px;text-align:center;min-height:42px;padding:0 4px;background:transparent;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.unit{display:flex;align-items:center;gap:8px;flex:1 1 180px}.unit span{white-space:nowrap}.unit input{margin:0;max-width:140px}
+.titem .ltot{margin-inline-start:auto;white-space:nowrap}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.extras{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.extras summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--ink2);min-height:32px;display:flex;align-items:center}
+.extras .chk{padding-top:24px}
+.hint2{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.tsum div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;color:var(--ink2)}
+.tsum .ttotal{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:6px 0;padding:10px 0;color:var(--ink)}
+.tsum .ttotal b{font-size:22px;font-weight:600}
+.tsum .late b{color:var(--red)}
+.sumcard .err{margin:8px 0 0;min-height:0}
+button.big{width:100%;min-height:50px;font-size:16px;margin-top:10px}
+.tbar{display:none}
+.done{text-align:center;padding:48px 22px;max-width:640px;margin:0 auto}
+.done .tick{width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--green) 14%,var(--card));color:var(--green);display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+.done h2{font-size:20px}.done p{color:var(--mute)}
+.done .link{margin-top:14px}
+a.btn{font:inherit;font-size:14px;font-weight:500;min-height:40px;border-radius:var(--r);padding:0 14px;border:1px solid var(--line2);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+a.btn:hover{background:var(--hov)}
+/* requests */
+.linkrow{display:flex;gap:8px;flex-wrap:wrap}.linkrow input{flex:1 1 260px;width:auto}
+#rqList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+#rqList .empty{grid-column:1/-1}
+.req{margin:0;display:flex;flex-direction:column}
+.req header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.req h3{margin:0;font-size:16px}.req header a{font-size:14px;color:var(--ink2)}.req header small{color:var(--mute);white-space:nowrap}
+.req ul{margin:12px 0 0;padding-inline-start:18px;font-size:14px}.req li{margin:3px 0}.req li b{font-weight:600}
+.rqmeta{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.rqnote{margin:10px 0 0;padding:10px 12px;background:var(--card2);border-radius:var(--r);font-size:14px;white-space:pre-wrap}
+.req .acts{margin-top:auto;padding-top:16px}
+.navlabel.first{padding-top:4px}
+.bnav a{position:relative}.bnav .dot{position:absolute;top:6px;inset-inline-start:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media(max-width:1100px){
+  .take{grid-template-columns:minmax(0,1fr)}
+  .take-side{position:static}
+  .take-side .big{display:none}
+  .tbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgb(35 29 26/.06)}
+  .tbar b{display:block;font-size:18px}.tbar small{color:var(--mute);font-size:12.5px}
+  .tbar button{min-height:46px;padding:0 22px;font-size:15px}
+  #v-take{padding-bottom:84px}
+}
+@media(min-width:700px) and (max-width:1100px){.tbar{left:92px}}
+@media(max-width:699px){
+  .tbar{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:10px}
+  #v-take{padding-bottom:76px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .take .g3{grid-template-columns:minmax(0,1fr)}
+  .seg button{flex:1 1 auto;padding:0 12px}
+  .unit{flex:1 1 100%}.unit input{max-width:none;flex:1}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -352,9 +431,14 @@ td.acts2 button{vertical-align:middle}
   <aside class="side" id="side">
     <div class="side-head"><img class="logo" alt="awraaq"></div>
     <nav id="tabs" aria-label="Main">
+      <div class="navlabel first">Take orders</div>
+      <a href="#take" data-v="take"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Take order</span></a>
+      <a href="#requests" data-v="requests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><em id="navReq"></em></a>
+      <div class="navlabel">Track orders</div>
       <a href="#orders" data-v="orders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span><em id="navOpen"></em></a>
       <a href="#board" data-v="board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Board</span></a>
       <a href="#deliveries" data-v="deliveries"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span><em id="navDel"></em></a>
+      <div class="navlabel">Shop</div>
       <a href="#customers" data-v="customers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Customers</span></a>
       <a href="#expenses" data-v="expenses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
       <div class="navlabel adm">Management</div>
@@ -371,10 +455,10 @@ td.acts2 button{vertical-align:middle}
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <nav class="bnav" aria-label="Main">
+    <a href="#take" data-v="take"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Take order</span></a>
+    <a href="#requests" data-v="requests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><i class="dot" id="bReq" hidden data-dyn></i></a>
     <a href="#orders" data-v="orders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
     <a href="#board" data-v="board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Board</span></a>
-    <a href="#deliveries" data-v="deliveries"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span></a>
-    <a href="#expenses" data-v="expenses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
     <button type="button" id="moreBtn" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
   </nav>
   <div class="content">
@@ -385,6 +469,102 @@ td.acts2 button{vertical-align:middle}
     </header>
 <main>
   <div class="note" id="conn" hidden data-dyn></div>
+
+
+  <!-- TAKE ORDER -->
+  <section id="v-take" hidden>
+   <div id="tForm" class="take">
+    <div class="take-main">
+     <p class="note" id="tReqNote" hidden data-dyn></p>
+     <div class="card paste">
+      <h2>Paste the chat <small>(optional)</small></h2>
+      <p>Copy the customer's WhatsApp or Instagram message and paste it here. The details it finds are filled in below. Always check them before saving.</p>
+      <textarea id="tPaste" rows="3" dir="auto" placeholder="Paste the customer's message here" aria-label="Customer message"></textarea>
+      <div class="acts tight"><button type="button" id="tParse">Fill from message</button><button type="button" class="ghost" id="tPasteClear">Clear</button></div>
+      <p class="found" id="tFound" role="status" data-dyn></p>
+     </div>
+     <div class="card">
+      <h2>Customer</h2>
+      <div class="g2">
+       <label>Phone / WhatsApp *<input id="t_phone" type="tel" inputmode="tel" autocomplete="off" list="phones" placeholder="05X XXX XXXX"></label>
+       <label>Name *<input id="t_name" dir="auto" autocomplete="off"></label>
+      </div>
+      <p class="ret" id="tRet" hidden data-dyn></p>
+      <p class="lbl3">Order came from</p>
+      <div class="seg" id="tSource" role="group" aria-label="Order came from">
+       <button type="button" data-v="Instagram">Instagram</button><button type="button" data-v="WhatsApp">WhatsApp</button><button type="button" data-v="TikTok">TikTok</button><button type="button" data-v="Website">Website</button><button type="button" data-v="Walk-in">Walk-in</button><button type="button" data-v="Referral">Referral</button>
+      </div>
+     </div>
+     <div class="card">
+      <h2>Items</h2>
+      <p>Tap a product to add it. Tap again to add one more.</p>
+      <div class="tiles" id="tTiles" data-dyn></div>
+      <div class="titems" id="tItems" data-dyn></div>
+     </div>
+     <div class="card">
+      <h2>Pickup or delivery</h2>
+      <div class="seg" id="tFul" role="group" aria-label="Pickup or delivery"><button type="button" data-v="Pickup">Pickup from the shop</button><button type="button" data-v="Delivery">Delivery</button></div>
+      <div class="g2 mt" id="tDelivBox">
+       <label>Emirate<select id="t_emirate" data-dyn></select></label>
+       <label>Area or address<input id="t_addr" dir="auto" placeholder="Area, building or location pin"></label>
+      </div>
+      <div class="g2 mt">
+       <label>Due date *<input id="t_due" type="date"></label>
+       <label>Occasion<select id="t_occ" data-dyn></select></label>
+      </div>
+      <div class="quick" id="tDueQuick" aria-label="Quick due dates"><button type="button" class="sm" data-d="0">Today</button><button type="button" class="sm" data-d="1">Tomorrow</button><button type="button" class="sm" data-d="3">In 3 days</button><button type="button" class="sm" data-d="7">In a week</button></div>
+     </div>
+     <div class="card">
+      <h2>Payment</h2>
+      <div class="seg" id="tPayMode" role="group" aria-label="Payment"><button type="button" data-v="none">Not paid yet</button><button type="button" data-v="dep">Deposit</button><button type="button" data-v="full">Paid in full</button></div>
+      <div class="g3 mt">
+       <label id="tAmtL">Deposit received (AED)<input id="t_amt" type="number" min="0" step="0.01" inputmode="decimal"></label>
+       <label id="tMethodL">Paid by<select id="t_method" data-dyn></select></label>
+      </div>
+      <details class="extras"><summary>Design fee, delivery fee, discount, VAT</summary>
+       <div class="g3 mt">
+        <label>Design fee<input id="t_design" type="number" min="0" step="0.01" inputmode="decimal" placeholder="AED"></label>
+        <label>Delivery fee<input id="t_deliv" type="number" min="0" step="0.01" inputmode="decimal" placeholder="AED"></label>
+        <label>Discount<input id="t_disc" type="number" min="0" step="0.01" inputmode="decimal" placeholder="AED"></label>
+        <label class="chk"><input type="checkbox" id="t_vat">Add 5% VAT</label>
+       </div>
+      </details>
+     </div>
+     <div class="card">
+      <h2>Notes</h2>
+      <textarea id="t_notes" rows="3" dir="auto" placeholder="Colours, names, theme, anything the team should know" aria-label="Notes"></textarea>
+      <p class="hint2">For the team only. Notes are not printed on the receipt.</p>
+     </div>
+    </div>
+    <aside class="take-side">
+     <div class="card sumcard">
+      <h2>Summary</h2>
+      <div class="tsum" id="tSum" data-dyn></div>
+      <p class="err" id="tErr" role="alert" data-dyn></p>
+      <button class="pri big" id="tSave" type="button">Save order</button>
+      <div class="acts tight"><button type="button" class="ghost sm" id="tFull">Open full form</button><button type="button" class="ghost sm" id="tReset">Start over</button></div>
+     </div>
+    </aside>
+    <div class="tbar"><div><b id="tBarTot" data-dyn>AED 0.00</b><small id="tBarBal" data-dyn></small></div><button class="pri" id="tBarSave" type="button">Save order</button></div>
+   </div>
+   <div class="card done" id="tDone" hidden>
+    <div class="tick" aria-hidden="true">✓</div>
+    <h2 id="tDoneTxt" data-dyn></h2>
+    <p id="tDoneSub" data-dyn></p>
+    <div class="acts center"><button type="button" class="pri" id="tDoneWa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Send WhatsApp confirmation</span></button><button type="button" id="tDoneRcpt">Receipt</button><button type="button" id="tDoneOpen">Open order</button></div>
+    <button type="button" class="link" id="tAgain">Take another order</button>
+   </div>
+  </section>
+
+  <!-- REQUESTS -->
+  <section id="v-requests" hidden>
+   <div class="card linkcard">
+    <h2>Your order link</h2>
+    <p>Send this link to customers on WhatsApp, or put it in the Instagram bio. Orders they send appear below. Nobody has to type them in.</p>
+    <div class="linkrow"><input id="rqLink" dir="ltr" readonly aria-label="Order link" data-dyn><button type="button" id="rqCopy">Copy link</button><button type="button" id="rqWa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Share on WhatsApp</span></button></div>
+   </div>
+   <div id="rqList" data-dyn></div>
+  </section>
 
   <!-- ORDERS -->
   <section id="v-orders">
@@ -750,7 +930,7 @@ const AR={
 'Customer file':'ملف العميل','Design by Awraaq':'تصميم من أوراق','Reprint (file on record)':'إعادة طباعة (الملف محفوظ)',
 'Normal':'عادي','Rush':'مستعجل','Same day':'نفس اليوم',
 'Ajman':'عجمان','Sharjah':'الشارقة','Dubai':'دبي','Abu Dhabi':'أبوظبي','Umm Al Quwain':'أم القيوين','Ras Al Khaimah':'رأس الخيمة','Fujairah':'الفجيرة','Emirate not set':'الإمارة غير محددة',
-'Printed cups':'أكواب مطبوعة','Tags & stickers':'تاقات وستيكرات','Gift bags':'أكياس هدايا','Giveaways':'توزيعات','Cotton letters':'رسائل قطنية','Wrapping paper':'ورق تغليف','Acrylic':'أكريليك','Event theme':'ثيم مناسبة','Digital design':'تصميم إلكتروني','National Day box':'بوكس اليوم الوطني','Business cards':'بطاقات عمل','Flyers & brochures':'فلايرات وبروشورات','Banners & roll-ups':'بنرات ورول أب','Signage':'لوحات','Mixed order':'طلب متنوع','Other':'أخرى',
+'Printed cups':'أكواب مطبوعة','Tags & stickers':'تاقات وستيكرات','Gift bags':'أكياس هدايا','Giveaways':'توزيعات','Cotton letters':'حروف قطنية','Wrapping paper':'ورق تغليف','Acrylic':'أكريليك','Event theme':'ثيم مناسبة','Digital design':'تصميم إلكتروني','National Day box':'بوكس اليوم الوطني','Business cards':'بطاقات عمل','Flyers & brochures':'فلايرات وبروشورات','Banners & roll-ups':'بنرات ورول أب','Signage':'لوحات','Mixed order':'طلب متنوع','Other':'أخرى',
 'Paper & printing materials':'ورق ومواد طباعة','Ink & toner':'أحبار وتونر','Machine repair & maintenance':'صيانة وإصلاح الأجهزة','New equipment':'معدات جديدة','Packaging':'تغليف','Outsourced printing':'طباعة خارجية','Delivery & transport':'توصيل ومواصلات','Marketing & ads':'تسويق وإعلانات','Rent':'إيجار','Salaries & wages':'رواتب وأجور','Electricity & water':'كهرباء وماء','Internet & phone':'إنترنت وهاتف','Licences & government fees':'رخص ورسوم حكومية','Software & subscriptions':'برامج واشتراكات',
 'National Day 2026':'اليوم الوطني 2026',"Teacher's Day 2026":'يوم المعلم 2026','Ramadan 2027':'رمضان 2027','Eid Al Fitr 2027':'عيد الفطر 2027','Graduation 2027':'التخرج 2027','Eid Al Adha 2027':'عيد الأضحى 2027','Wedding':'زواج','Birthday':'عيد ميلاد','New baby':'مولود جديد','No occasion':'بدون مناسبة','(not set)':'غير محدد',
 // orders
@@ -790,7 +970,78 @@ const AR={
 'Order saved':'تم حفظ الطلب','Order {no} added':'تمت إضافة الطلب {no}','Copied from {no}. Check the items and dates, then save.':'تم النسخ من {no}. راجع الأصناف والتواريخ ثم احفظ.','Delete {no} for {name}? This cannot be undone.':'حذف {no} للعميل {name}؟ لا يمكن التراجع عن ذلك.','Deleted':'تم حذف',
 // receipt, whatsapp, payment dialogs
 'Send…':'إرسال…','Download image':'تنزيل الصورة','Print':'طباعة','Receipt image':'صورة الإيصال','Saved to Downloads.':'تم الحفظ في التنزيلات.','Sharing did not work. Use Download instead.':'لم تنجح المشاركة. استخدم التنزيل.','Could not create the receipt:':'تعذر إنشاء الإيصال:',
-'Send on WhatsApp':'إرسال عبر واتساب','Message':'الرسالة','Open WhatsApp':'فتح واتساب','This order has no phone number.':'لا يوجد رقم هاتف لهذا الطلب.','Save payment':'حفظ الدفعة','Payment saved':'تم حفظ الدفعة','Language':'اللغة'
+'Send on WhatsApp':'إرسال عبر واتساب','Message':'الرسالة','Open WhatsApp':'فتح واتساب','This order has no phone number.':'لا يوجد رقم هاتف لهذا الطلب.','Save payment':'حفظ الدفعة','Payment saved':'تم حفظ الدفعة','Language':'اللغة',
+"Less":"أقل",
+"No items yet. Tap a product above.":"لا توجد أصناف بعد. اضغط على منتج من الأعلى.",
+"Owes {x}":"متبقي {x}",
+"Returning customer":"عميل سابق",
+"{n} orders":"{n} طلبات",
+"last":"آخر طلب",
+"Copy last order":"نسخ آخر طلب",
+"address":"العنوان",
+"{n} items":"{n} أصناف",
+"Paste a message first.":"الصق رسالة أولاً.",
+"From the chat:":"من المحادثة:",
+"Found: {x}. Check everything below before saving.":"تم العثور على: {x}. راجع كل التفاصيل بالأسفل قبل الحفظ.",
+"Nothing could be read from this message. Fill the details by hand; the message is kept in Notes.":"لم نتمكن من قراءة تفاصيل من هذه الرسالة. أدخل التفاصيل يدوياً، والرسالة محفوظة في الملاحظات.",
+"the deposit amount":"مبلغ الدفعة المقدمة",
+"{no} saved for {name}":"تم حفظ {no} باسم {name}",
+"just now":"الآن",
+"{n} min ago":"قبل {n} دقيقة",
+"{n} h ago":"قبل {n} ساعة",
+"Wanted by":"مطلوب قبل",
+"Design or reference link":"رابط التصميم أو المرجع",
+"Take this order":"استلم هذا الطلب",
+"Chat on WhatsApp":"محادثة واتساب",
+"No new requests":"لا توجد طلبات جديدة",
+"When a customer sends an order from your link, it appears here.":"عندما يرسل عميل طلباً من رابطك، يظهر هنا.",
+"From the order link, sent {x}. Add the prices and payment, then save. The request is removed once saved.":"من رابط الطلب، أُرسل {x}. أضف الأسعار والدفع ثم احفظ. يُحذف من قائمة الطلبات بعد الحفظ.",
+"Tap again to delete":"اضغط مرة أخرى للحذف",
+"Request deleted":"تم حذف الطلب",
+"Link copied":"تم نسخ الرابط",
+"Select the link and copy it":"حدد الرابط وانسخه",
+"You can place your order here:":"يمكنك إرسال طلبك من هنا:",
+"Take order":"استلام طلب",
+"Add an order from Instagram, WhatsApp or the shop in under a minute":"أضف طلباً من انستقرام أو واتساب أو المحل في أقل من دقيقة",
+"Requests":"طلبات العملاء",
+"Orders customers sent from your order link":"الطلبات التي أرسلها العملاء من رابط الطلب",
+"Take orders":"استلام الطلبات",
+"Track orders":"متابعة الطلبات",
+"Shop":"المحل",
+"Paste the chat":"الصق المحادثة",
+"(optional)":"(اختياري)",
+"Copy the customer's WhatsApp or Instagram message and paste it here. The details it finds are filled in below. Always check them before saving.":"انسخ رسالة العميل من واتساب أو انستقرام والصقها هنا. التفاصيل التي يجدها تُعبّأ بالأسفل. راجعها دائماً قبل الحفظ.",
+"Fill from message":"تعبئة من الرسالة",
+"Order came from":"مصدر الطلب",
+"Tap a product to add it. Tap again to add one more.":"اضغط على المنتج لإضافته، واضغط مرة أخرى لزيادة واحد.",
+"Pickup from the shop":"استلام من المحل",
+"Area or address":"المنطقة أو العنوان",
+"In 3 days":"بعد 3 أيام",
+"In a week":"بعد أسبوع",
+"Not paid yet":"لم يُدفع بعد",
+"Deposit":"دفعة مقدمة",
+"Paid in full":"مدفوع بالكامل",
+"Deposit received (AED)":"الدفعة المستلمة (درهم)",
+"Design fee, delivery fee, discount, VAT":"رسوم التصميم والتوصيل والخصم والضريبة",
+"For the team only. Notes are not printed on the receipt.":"للفريق فقط. الملاحظات لا تُطبع على الإيصال.",
+"Summary":"الملخص",
+"Open full form":"فتح النموذج الكامل",
+"Start over":"البدء من جديد",
+"Send WhatsApp confirmation":"إرسال تأكيد واتساب",
+"Open order":"فتح الطلب",
+"Take another order":"استلام طلب آخر",
+"Your order link":"رابط الطلب الخاص بكم",
+"Send this link to customers on WhatsApp, or put it in the Instagram bio. Orders they send appear below. Nobody has to type them in.":"أرسل هذا الرابط للعملاء على واتساب، أو ضعه في البايو على انستقرام. الطلبات التي يرسلونها تظهر بالأسفل بدون أي إدخال يدوي.",
+"Copy link":"نسخ الرابط",
+"Share on WhatsApp":"مشاركة على واتساب",
+"Paste the customer's message here":"الصق رسالة العميل هنا",
+"Customer message":"رسالة العميل",
+"Area, building or location pin":"المنطقة أو البناية أو رابط الموقع",
+"Quick due dates":"مواعيد تسليم سريعة",
+"Colours, names, theme, anything the team should know":"الألوان، الأسماء، الثيم، أي شيء يحتاج الفريق معرفته",
+"Order link":"رابط الطلب",
+"aawraaq_ae":"aawraaq_ae",
+"1 order":"طلب واحد"
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
@@ -897,7 +1148,7 @@ $('outBtn').addEventListener('click',()=>signOut(auth));
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar')));
 
 onAuthStateChanged(auth,async u=>{
-  unsubs.forEach(f=>f());unsubs=[];orders=[];expenses=[];staff=[];me=null;['ov','rov','waov','payov'].forEach(id=>$(id).hidden=true);
+  unsubs.forEach(f=>f());unsubs=[];orders=[];expenses=[];staff=[];requests=[];T=null;tReq=null;me=null;['ov','rov','waov','payov'].forEach(id=>$(id).hidden=true);
   if(!u){$('appView').hidden=true;$('loginView').hidden=false;return}
   const email=(u.email||'').toLowerCase(),owner=OWNER_EMAILS.includes(email);
   let s=null;try{const d=await getDoc(doc(db,'staff',u.uid));if(d.exists())s=d.data()}catch{}
@@ -916,7 +1167,8 @@ function start(){
   const note=$('conn');note.hidden=false;note.textContent=t('Loading orders…');
   unsubs.push(onSnapshot(collection(db,'orders'),s=>{note.hidden=true;orders=s.docs.map(d=>({...d.data(),id:d.id}));render()},
     e=>{note.hidden=false;note.textContent=t('Orders could not be loaded:')+' '+failMsg(e)}));
-  unsubs.push(onSnapshot(doc(db,'config','main'),s=>{if(s.exists()){const d=s.data();cfg={types:d.types?.length?d.types:cfg.types,cats:d.cats?.length?d.cats:cfg.cats,occasions:d.occasions?.length?d.occasions:cfg.occasions,prefix:d.prefix||'AWR',vat:d.vat!==false,biz:{...DEF_BIZ,...(d.biz||{})},wa:{...DEF_WA,...(d.wa||{})},fees:d.fees||{}}}showCfg();fillStaticSelects();render()},()=>{}));
+  unsubs.push(onSnapshot(doc(db,'config','main'),s=>{if(s.exists()){const d=s.data();cfg={types:d.types?.length?d.types:cfg.types,cats:d.cats?.length?d.cats:cfg.cats,occasions:d.occasions?.length?d.occasions:cfg.occasions,prefix:d.prefix||'AWR',vat:d.vat!==false,biz:{...DEF_BIZ,...(d.biz||{})},wa:{...DEF_WA,...(d.wa||{})},fees:d.fees||{}}}showCfg();fillStaticSelects();if(T&&view==='take')tTiles();render();syncPublic()},()=>{}));
+  unsubs.push(onSnapshot(collection(db,'requests'),s=>{requests=s.docs.map(d=>({...d.data(),id:d.id}));renderRequests()},()=>{}));
   unsubs.push(onSnapshot(collection(db,'staff'),s=>{staff=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(b.name));renderStaff()},()=>{}));
   if(isAdmin())unsubs.push(onSnapshot(collection(db,'expenses'),s=>{expenses=s.docs.map(d=>({...d.data(),id:d.id}));renderExpenses();renderReports()},
     e=>{$('xSum').textContent=t('Expenses could not be loaded:')+' '+failMsg(e)}));
@@ -935,6 +1187,12 @@ function fillStaticSelects(){
   $('pd_method').innerHTML=opts(METHODS,$('pd_method').value||'Bank transfer');
   $('pa_method').innerHTML=opts(METHODS,$('pa_method').value||'Bank transfer');
 }
+
+/* public settings the customer order page can read (no prices, no private data) */
+async function syncPublic(){if(!isOwner())return;
+  const pub={types:cfg.types,typesAr:Object.fromEntries(cfg.types.map(x=>[x,AR[x]||''])),phone:cfg.biz.phone||'',ig:cfg.biz.ig||'',tt:cfg.biz.tt||'',fees:cfg.fees||{}};
+  const k=JSON.stringify(pub);if(k===syncPublic.last)return;
+  try{const d=await getDoc(doc(db,'config','public'));if(!d.exists()||JSON.stringify({types:d.data().types,typesAr:d.data().typesAr,phone:d.data().phone,ig:d.data().ig,tt:d.data().tt,fees:d.data().fees})!==k)await setDoc(doc(db,'config','public'),pub);syncPublic.last=k}catch{}}
 
 /* ---------- data ---------- */
 const write=(id,data)=>setDoc(doc(db,'orders',id),data);
@@ -1566,20 +1824,230 @@ $('staffWrap').addEventListener('click',async e=>{const b=e.target.closest('[dat
 $('staffWrap').addEventListener('change',async e=>{const sel=e.target.closest('[data-role]');if(!sel)return;
   try{await updateDoc(doc(db,'staff',sel.dataset.role),{role:sel.value});toast(t('Role changed'))}catch(err){toast(failMsg(err))}});
 
+/* ---------- take order (quick entry) ---------- */
+const TSRC=['Instagram','WhatsApp','TikTok','Website','Walk-in','Referral'];
+let T=null;            // current quick order draft
+let tReq=null;         // id of the customer request being taken, if any
+let lastSaved=null;    // id of the order saved last from this page
+const tBlank=()=>({phone:'',name:'',source:'Instagram',items:[],fulfil:'Pickup',emirate:'Ajman',address:'',due:addDays(3),occasion:'',payMode:'none',amt:'',method:'Cash',design:'',disc:'',deliv:'',vat:cfg.vat,notes:'',email:'',company:'',custType:'Individual'});
+function tOrder(){
+  const items=T.items.filter(i=>(+i.qty||0)>0).map(i=>({type:i.type,desc:String(i.desc||'').trim(),qty:+i.qty||0,unit:r2(i.unit)}));
+  const o={items,designFee:+T.design||0,deliveryFee:T.fulfil==='Delivery'?(+T.deliv||0):0,discount:+T.disc||0,vat:!!T.vat,payments:[]};
+  const c0=calc(o);
+  const amt=T.payMode==='full'?c0.total:T.payMode==='dep'?r2(T.amt):0;
+  if(amt>0)o.payments=[{date:today(),amount:amt,method:T.method,by:me.name}];
+  return o;
+}
+function tTiles(){
+  const n={};for(const i of T.items)n[i.type]=(n[i.type]||0)+(+i.qty||0);
+  $('tTiles').innerHTML=cfg.types.map(ty=>`<button type="button" class="tile${n[ty]?' on':''}" data-ty="${esc(ty)}"><span>${esc(t(ty))}</span>${n[ty]?`<em>${esc(n[ty])}</em>`:''}</button>`).join('');
+}
+function tItemRow(it,i){return `<div class="titem" data-i="${i}">
+  <div class="tname"><b>${esc(t(it.type))}</b><button type="button" class="ghost sm" data-trm aria-label="${esc(t('Remove item'))}">✕</button></div>
+  <input data-tf="desc" value="${esc(it.desc||'')}" placeholder="${esc(t('Description: size, colours, names'))}" aria-label="${esc(t('Description'))}" dir="auto">
+  <div class="tnums">
+    <div class="step" role="group" aria-label="${esc(t('Quantity'))}"><button type="button" data-tq="-1" aria-label="${esc(t('Less'))}">−</button><input data-tf="qty" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.qty)}" aria-label="${esc(t('Quantity'))}"><button type="button" data-tq="1" aria-label="${esc(t('More'))}">+</button></div>
+    <label class="unit"><span>${esc(t('Unit price'))}</span><input data-tf="unit" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(it.unit??'')}" placeholder="AED"></label>
+    <b class="ltot">${esc(aed((+it.qty||0)*(+it.unit||0)))}</b>
+  </div></div>`}
+function tItems(){$('tItems').innerHTML=T.items.length?T.items.map(tItemRow).join(''):`<p class="nopay">${esc(t('No items yet. Tap a product above.'))}</p>`;tTiles()}
+function tSeg(id,val){$(id).querySelectorAll('button[data-v]').forEach(b=>{const on=b.dataset.v===val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function tSum(){
+  const o=tOrder(),c=calc(o);
+  const rows=[['Items',c.items]];if(o.designFee)rows.push(['Design fee',o.designFee]);if(o.deliveryFee)rows.push(['Delivery fee',o.deliveryFee]);if(o.discount)rows.push(['Discount',-o.discount]);if(c.vatAmt)rows.push(['VAT',c.vatAmt]);
+  $('tSum').innerHTML=rows.map(([l,v])=>`<div><span>${esc(t(l))}</span><span>${esc(aed(v))}</span></div>`).join('')+
+    `<div class="ttotal"><span>${esc(t('Total'))}</span><b>${esc(aed(c.total))}</b></div>`+
+    `<div><span>${esc(t('Paid'))}</span><span>${esc(aed(c.paid))}</span></div><div class="${c.balance>0?'late':''}"><span>${esc(t('Balance due'))}</span><b>${esc(aed(c.balance))}</b></div>`;
+  $('tBarTot').textContent=aed(c.total);$('tBarBal').textContent=c.balance>0?t('Owes {x}',{x:aed(c.balance)}):t(c.total>0?'Paid in full':'');
+  $('tAmtL').hidden=T.payMode!=='dep';$('tMethodL').hidden=T.payMode==='none';
+}
+function tFill(){
+  $('t_phone').value=T.phone;$('t_name').value=T.name;$('t_addr').value=T.address;$('t_due').value=T.due;$('t_amt').value=T.amt;
+  $('t_design').value=T.design;$('t_disc').value=T.disc;$('t_deliv').value=T.deliv;$('t_vat').checked=!!T.vat;$('t_notes').value=T.notes;
+  $('t_emirate').innerHTML=opts(EMIR,T.emirate);$('t_method').innerHTML=opts(METHODS,T.method);
+  $('t_occ').innerHTML=`<option value="">${esc(t('None'))}</option>`+opts(withVal(cfg.occasions,T.occasion),T.occasion);
+  tSeg('tSource',TSRC.includes(T.source)?T.source:'Referral');tSeg('tFul',T.fulfil);tSeg('tPayMode',T.payMode);
+  $('tDelivBox').hidden=T.fulfil!=='Delivery';tRet();tItems();tSum();
+}
+function tReset(keepPaste){T=tBlank();tReq=null;$('tReqNote').hidden=true;if(!keepPaste){$('tPaste').value='';$('tFound').textContent=''}$('tErr').textContent='';$('tDone').hidden=true;$('tForm').hidden=false;tFill()}
+function tRet(){
+  const d=digits(T.phone);const past=d.length>6?orders.filter(o=>digits(o.phone)===d).sort((a,b)=>String(a.created).localeCompare(String(b.created))):[];
+  if(!past.length){$('tRet').hidden=true;return}
+  const last=past.at(-1);$('tRet').hidden=false;
+  $('tRet').innerHTML=`${esc(t('Returning customer'))} · ${esc(past.length===1?t('1 order'):t('{n} orders',{n:past.length}))} · ${esc(t('last'))} ${esc(last.no)} (${esc(fmtD(last.created))}, ${esc(itemsShort(last))}) <button type="button" class="link" data-tcopy="${esc(last.id)}">${esc(t('Copy last order'))}</button>`;
+}
+function tPhone(v){
+  T.phone=v;const d=digits(v);
+  if(d.length>6){const m=orders.filter(o=>digits(o.phone)===d).pop();
+    if(m){if(!T.name){T.name=m.name==='Customer'?'':m.name;$('t_name').value=T.name}if(!T.address&&m.address){T.address=m.address;$('t_addr').value=m.address}if(m.emirate&&T.emirate==='Ajman'&&!T.address.length){T.emirate=m.emirate}T.email=m.email||'';T.company=m.company||'';T.custType=m.custType||'Individual';if(m.emirate){T.emirate=m.emirate;$('t_emirate').value=m.emirate}}}
+  tRet();
+}
+function tApplyFee(){if(T.fulfil!=='Delivery')return;const fee=cfg.fees[T.emirate];if(fee>0&&(!T.deliv||+T.deliv===0)){T.deliv=fee;$('t_deliv').value=fee}}
+function tAddType(ty){const ex=T.items.find(i=>i.type===ty&&!i.desc);if(ex)ex.qty=(+ex.qty||0)+1;else T.items.push({type:ty,desc:'',qty:1,unit:''});tItems();tSum()}
+
+/* paste a chat message → fill what we can */
+const AR_DIG=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const EMIR_WORDS=[['Abu Dhabi',/(abu\s*dhabi|أبو\s*ظبي|ابو\s*ظبي|أبوظبي|ابوظبي|al\s*ain|العين)/i],['Dubai',/(dubai|دبي)/i],['Sharjah',/(sharjah|شارقة|الشارقه|شارقه)/i],['Ajman',/(ajman|عجمان)/i],['Umm Al Quwain',/(umm\s*al\s*quwain|uaq|أم\s*القيوين|ام\s*القيوين)/i],['Ras Al Khaimah',/(ras\s*al\s*khaimah|rak|رأس\s*الخيمة|راس\s*الخيمة|راس\s*الخيمه)/i],['Fujairah',/(fujairah|الفجيرة|الفجيره|فجيرة)/i]];
+const ITEM_WORDS=[
+  [/(national\s*day\s*box|box(es)?|بوكس(ات)?|بكس|صندوق|صناديق|بوكسات)/i,['National Day box','box']],
+  [/(cups?|mugs?|كوب|أكواب|اكواب|كاسات|كاس|قهوة\s*كوب)/i,['Printed cups','cup']],
+  [/(tags?|stickers?|labels?|تاقات|تاق|ستيكر(ات)?|ملصق(ات)?|استيكر(ات)?)/i,['Tags & stickers','tag','sticker']],
+  [/(gift\s*bags?|bags?|أكياس|اكياس|كيس|شنط|شنطة)/i,['Gift bags','bag']],
+  [/(cotton\s*letters?|letters?|حروف|أحرف|احرف)/i,['Cotton letters','letter']],
+  [/(giveaways?|توزيعات|توزيعة|هدايا\s*توزيع)/i,['Giveaways','giveaway']],
+  [/(wrapping|wrap|تغليف|ورق\s*تغليف)/i,['Wrapping paper','wrap']],
+  [/(acrylic|أكريليك|اكريليك|اكريلك)/i,['Acrylic','acrylic']],
+  [/(business\s*cards?|كروت|كرت|بطاقات\s*عمل)/i,['Business cards','card']],
+  [/(flyers?|brochures?|فلاير|بروشور|منشورات)/i,['Flyers & brochures','flyer','brochure']],
+  [/(banners?|roll\s*-?ups?|بنر|بانر|رول\s*اب)/i,['Banners & roll-ups','banner']],
+  [/(signs?|signage|لوحة|لوحات|يافطة)/i,['Signage','sign']]];
+function findType(names){for(const n of names){const x=cfg.types.find(ty=>ty.toLowerCase()===n.toLowerCase())||cfg.types.find(ty=>ty.toLowerCase().includes(n.toLowerCase()));if(x)return x}return null}
+function parseChat(raw){
+  const txt=AR_DIG(raw).replace(/‏|‎/g,'');const found=[];const out={};
+  const pm=txt.match(/(?:\+|00)?\s*(?:971)?[\s-]*\(?0?\)?\s*5\d(?:[\s-]*\d){7}/);
+  if(pm){let d=digits(pm[0]);if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('971'))d=d.slice(3);if(!d.startsWith('0'))d='0'+d;if(/^05\d{8}$/.test(d)){out.phone=d;found.push(t('phone'))}}
+  const lines=txt.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const nm=txt.match(/(?:name|الاسم|اسم|الإسم)\s*[:：\-]\s*([^\n\d]{2,40})/i);
+  if(nm){out.name=nm[1].trim();}
+  else if(pm){const ln=lines.find(l=>l.includes(pm[0].trim()));if(ln){const rest=ln.replace(pm[0],'').replace(/[:\-–،,+]/g,' ').trim();if(rest&&!/\d/.test(rest)&&rest.split(/\s+/).length<=4&&!ITEM_WORDS.some(([re])=>re.test(rest))&&!EMIR_WORDS.some(([,re])=>re.test(rest)))out.name=rest}}
+  if(out.name)found.push(t('name'));
+  for(const[e,re]of EMIR_WORDS)if(re.test(txt)){out.emirate=e;found.push(t(e));break}
+  const addrLine=lines.find(l=>/(maps\.app\.goo\.gl|goo\.gl\/maps|google\.com\/maps|location|لوكيشن|الموقع|منطقة|المنطقة|شارع|street|villa|فيلا|بناية|building|apartment|شقة|area)/i.test(l))||(out.emirate?lines.find(l=>EMIR_WORDS.find(([e])=>e===out.emirate)[1].test(l)&&l.length<120):null);
+  if(addrLine){out.address=addrLine.replace(/(?:address|العنوان|عنوان)\s*[:：\-]\s*/i,'').replace(/^(?:توصيل|التوصيل|deliver(?:y)?(?:\s+to)?)\s*(?:إلى|الى|to)?\s*[:：\-]?\s*/i,'').trim();found.push(t('address'))}
+  if(/(deliver|delivery|توصيل|وصل|يوصل|توصيله)/i.test(txt))out.fulfil='Delivery';
+  else if(/(pick\s*-?up|collect|استلام|استلم|من\s*المحل)/i.test(txt))out.fulfil='Pickup';
+  else if(out.address||(out.emirate&&out.emirate!=='Ajman'))out.fulfil='Delivery';
+  if(out.fulfil)found.push(t(out.fulfil));
+  const items=[];
+  for(const ln of lines)for(const[re,names]of ITEM_WORDS){const m=ln.match(re);if(!m)continue;const ty=findType(names);if(!ty)continue;
+    const before=ln.slice(0,m.index).match(/(\d+)\s*(?:x|×|pcs|pieces|حبة|حبات|قطعة|قطع)?\s*$/i),after=ln.slice(m.index+m[0].length).match(/^\s*(?:x|×|:|عدد|العدد|qty|-)?\s*(\d+)/i);
+    let q=before?+before[1]:after?+after[1]:1;if(q>5000||(pm&&ln.includes(pm[0].trim())&&q>5000))q=1;
+    const ex=items.find(i=>i.type===ty);if(ex)ex.qty+=q;else items.push({type:ty,desc:'',qty:q,unit:''})}
+  if(items.length){out.items=items;found.push(t('{n} items',{n:items.length}))}
+  if(/(tomorrow|بكرة|بكره|باجر|غدا|غداً)/i.test(txt)){out.due=addDays(1);found.push(t('Tomorrow'))}
+  else if(/(today|اليوم)/i.test(txt)){out.due=today();found.push(t('Today'))}
+  else{const dm=txt.match(/\b(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?\b/);if(dm){const y=dm[3]?(dm[3].length===2?2000+ +dm[3]:+dm[3]):new Date().getFullYear();const dt=new Date(y,+dm[2]-1,+dm[1]);if(!isNaN(dt)&&+dm[2]<=12&&+dm[1]<=31){let iv=iso(dt);if(!dm[3]&&iv<today())iv=iso(new Date(y+1,+dm[2]-1,+dm[1]));out.due=iv;found.push(t('date'))}}}
+  return{out,found};
+}
+function tParse(){
+  const raw=$('tPaste').value.trim();if(!raw){$('tFound').textContent=t('Paste a message first.');return}
+  const{out,found}=parseChat(raw);
+  if(out.phone&&!T.phone){tPhone(out.phone);$('t_phone').value=out.phone}
+  if(out.name&&!T.name)T.name=out.name;
+  if(out.emirate)T.emirate=out.emirate;if(out.address&&!T.address)T.address=out.address;if(out.fulfil)T.fulfil=out.fulfil;if(out.due)T.due=out.due;
+  if(out.items)for(const it of out.items){const ex=T.items.find(i=>i.type===it.type);if(ex)ex.qty=Math.max(+ex.qty||0,it.qty);else T.items.push(it)}
+  if(!T.notes.includes(raw))T.notes=(T.notes?T.notes+'\n\n':'')+t('From the chat:')+'\n'+raw;
+  tApplyFee();tFill();
+  $('tFound').textContent=found.length?t('Found: {x}. Check everything below before saving.',{x:found.join(' · ')}):t('Nothing could be read from this message. Fill the details by hand; the message is kept in Notes.');
+}
+
+/* save */
+async function tSave(){
+  const o=tOrder(),miss=[];
+  T.name=$('t_name').value.trim();T.phone=$('t_phone').value.trim();
+  if(!T.name)miss.push(t('name'));if(!T.phone)miss.push(t('phone'));if(!o.items.length)miss.push(t('at least one item'));if(!T.due)miss.push(t('due date'));
+  if(T.payMode==='dep'&&!(r2(T.amt)>0))miss.push(t('the deposit amount'));
+  if(miss.length){$('tErr').textContent=t('Please add')+' '+miss.join(', ')+'.';return}
+  $('tErr').textContent='';
+  const c=calc(o),it=o.items;
+  const hist=[stamp(tReq?'Order created from the customer order link':'Order created (quick order)')];
+  o.payments.forEach(p=>hist.push(stamp(`Payment ${aed(p.amount)} (${p.method})`)));
+  const data={...o,name:T.name,phone:T.phone,email:T.email||'',company:T.company||'',custType:T.custType||'Individual',source:T.source,created:today(),due:T.due,status:'New',priority:'Normal',occasion:T.occasion,assigned:'Unassigned',artwork:'Customer file',artLink:T.artLink||'',
+    payStatus:autoPayStatus(c.total,c.paid,'Unpaid'),invoice:'',fulfil:T.fulfil,delivStatus:'Not ready',emirate:T.fulfil==='Delivery'?T.emirate:(T.emirate||'Ajman'),delivDate:'',address:T.fulfil==='Delivery'?T.address:'',notes:T.notes.trim(),
+    type:it[0].type,qty:it.reduce((s,i)=>s+i.qty,0),details:it.map(i=>i.desc).filter(Boolean).join(' · '),unit:it.length===1?it[0].unit:0,
+    sub:c.sub,vatAmt:c.vatAmt,total:c.total,paid:c.paid,balance:c.balance,payMethod:o.payments.length?o.payments[0].method:'',createdBy:me.name,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist,completedOn:'',sample:false};
+  $('tSave').disabled=$('tBarSave').disabled=true;
+  try{data.no=await nextNo();const id=newId();await write(id,data);
+    if(tReq){try{await deleteDoc(doc(db,'requests',tReq))}catch{}}
+    lastSaved=id;$('tForm').hidden=true;$('tDone').hidden=false;$('tDoneTxt').textContent=t('{no} saved for {name}',{no:data.no,name:data.name});
+    $('tDoneSub').textContent=`${itemsShort(data)} · ${aed(data.total)}${data.balance>0?' · '+t('Owes {x}',{x:aed(data.balance)}):''}`;
+    window.scrollTo({top:0});toast(t('Order {no} added',{no:data.no}));T=tBlank();tReq=null}
+  catch(e){$('tErr').textContent=failMsg(e)}
+  finally{$('tSave').disabled=$('tBarSave').disabled=false}
+}
+function tToFull(){const o=tOrder();T.name=$('t_name').value.trim();T.phone=$('t_phone').value.trim();
+  const p={...blankOrder(),name:T.name,phone:T.phone,email:T.email,company:T.company,custType:T.custType,source:T.source,due:T.due,occasion:T.occasion,fulfil:T.fulfil,emirate:T.emirate,address:T.address,notes:T.notes,items:o.items.length?o.items:blankOrder().items,payments:o.payments,designFee:o.designFee,deliveryFee:o.deliveryFee,discount:o.discount,vat:o.vat};
+  p.payStatus=autoPayStatus(calc(p).total,calc(p).paid,'Unpaid');openForm(null,p);$('fTitle').textContent=t('New order')}
+
+/* wire up */
+$('tTiles').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(b)tAddType(b.dataset.ty)});
+$('tItems').addEventListener('input',e=>{const row=e.target.closest('.titem');const f=e.target.dataset.tf;if(!row||!f)return;const it=T.items[+row.dataset.i];it[f]=f==='desc'?e.target.value:(e.target.value===''?'':+e.target.value);
+  row.querySelector('.ltot').textContent=aed((+it.qty||0)*(+it.unit||0));if(f==='qty')tTiles();tSum()});
+$('tItems').addEventListener('click',e=>{const row=e.target.closest('.titem');if(!row)return;const i=+row.dataset.i;
+  if(e.target.closest('[data-trm]')){T.items.splice(i,1);tItems();tSum();return}
+  const q=e.target.closest('[data-tq]');if(q){const it=T.items[i];it.qty=Math.max(0,(+it.qty||0)+ +q.dataset.tq);if(it.qty===0){T.items.splice(i,1);tItems()}else{row.querySelector('[data-tf=qty]').value=it.qty;row.querySelector('.ltot').textContent=aed(it.qty*(+it.unit||0));tTiles()}tSum()}});
+$('tSource').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;T.source=b.dataset.v;tSeg('tSource',T.source)});
+$('tFul').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;T.fulfil=b.dataset.v;tSeg('tFul',T.fulfil);$('tDelivBox').hidden=T.fulfil!=='Delivery';tApplyFee();tSum()});
+$('tPayMode').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;T.payMode=b.dataset.v;tSeg('tPayMode',T.payMode);if(T.payMode==='full'&&T.method==='Cash on delivery')T.method='Cash';tSum();if(T.payMode==='dep')setTimeout(()=>$('t_amt').focus(),30)});
+$('tDueQuick').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;T.due=addDays(+b.dataset.d);$('t_due').value=T.due});
+const TIN={t_name:'name',t_addr:'address',t_due:'due',t_occ:'occasion',t_amt:'amt',t_method:'method',t_design:'design',t_disc:'disc',t_deliv:'deliv',t_notes:'notes'};
+$('tForm').addEventListener('input',e=>{const id=e.target.id;
+  if(id==='t_phone'){tPhone(e.target.value);return}
+  if(id==='t_emirate'){T.emirate=e.target.value;tApplyFee();tSum();return}
+  if(id==='t_vat'){T.vat=e.target.checked;tSum();return}
+  if(TIN[id]){T[TIN[id]]=e.target.value;if(['t_amt','t_design','t_disc','t_deliv'].includes(id))tSum()}});
+$('tRet').addEventListener('click',e=>{const b=e.target.closest('[data-tcopy]');if(!b)return;const o=orders.find(x=>x.id===b.dataset.tcopy);if(!o)return;
+  T.items=itemsOf(o).map(i=>({...i}));if(o.fulfil)T.fulfil=o.fulfil;if(o.emirate)T.emirate=o.emirate;if(o.address)T.address=o.address;tFill();toast(t('Copied from {no}. Check the items and dates, then save.',{no:o.no}))});
+$('tParse').addEventListener('click',tParse);
+$('tPasteClear').addEventListener('click',()=>{$('tPaste').value='';$('tFound').textContent=''});
+$('tSave').addEventListener('click',tSave);$('tBarSave').addEventListener('click',tSave);
+$('tReset').addEventListener('click',()=>tReset());
+$('tFull').addEventListener('click',tToFull);
+$('tAgain').addEventListener('click',()=>{tReset();window.scrollTo({top:0});setTimeout(()=>$('t_phone').focus(),30)});
+$('tDoneWa').addEventListener('click',()=>{if(lastSaved)openWa(lastSaved,'received')});
+$('tDoneRcpt').addEventListener('click',()=>{const o=orders.find(x=>x.id===lastSaved);if(o)showReceipt(o)});
+$('tDoneOpen').addEventListener('click',()=>{if(lastSaved)openForm(lastSaved)});
+
+/* ---------- customer requests (from the order link) ---------- */
+let requests=[];
+const reqTime=r=>r.createdAt?.toDate?r.createdAt.toDate():r.createdAt?new Date(r.createdAt):null;
+function ago(d){if(!d)return'';const m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return t('just now');if(m<60)return t('{n} min ago',{n:m});const h=Math.round(m/60);if(h<24)return t('{n} h ago',{n:h});return fmtD(iso(d))}
+function orderLink(){return new URL('order/',location.href.split('#')[0]).href}
+function renderRequests(){
+  $('navReq').textContent=requests.length||'';$('bReq').textContent=requests.length||'';$('bReq').hidden=!requests.length;
+  $('rqLink').value=orderLink();
+  const list=[...requests].sort((a,b)=>(reqTime(b)?.getTime()||0)-(reqTime(a)?.getTime()||0));
+  $('rqList').innerHTML=list.length?list.map(r=>{const its=(r.items||[]).map(i=>`<li><b>${esc(i.qty||1)} × ${esc(t(i.type||'Other'))}</b>${i.desc?` · <span dir="auto">${esc(i.desc)}</span>`:''}</li>`).join('');
+    const where=r.fulfil==='Delivery'?`${t('Delivery')} · ${t(r.emirate||'')}${r.address?' · ':''}`:t('Pickup');
+    return `<article class="card req" data-rq="${esc(r.id)}">
+      <header><div><h3 dir="auto">${esc(r.name)}</h3><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></div><small>${esc(ago(reqTime(r)))}</small></header>
+      <ul>${its}</ul>
+      <p class="rqmeta">${esc(where)}${r.fulfil==='Delivery'&&r.address?`<span dir="auto">${esc(r.address)}</span>`:''}${r.due?` · ${esc(t('Wanted by'))} ${esc(fmtD(r.due))}`:''}</p>
+      ${r.notes?`<p class="rqnote" dir="auto">${esc(r.notes)}</p>`:''}
+      ${r.artLink?`<p><a href="${esc(/^https?:\/\//i.test(r.artLink)?r.artLink:'https://'+r.artLink)}" target="_blank" rel="noopener noreferrer">${esc(t('Design or reference link'))}</a></p>`:''}
+      <div class="acts"><button type="button" class="pri" data-rqtake="${esc(r.id)}">${esc(t('Take this order'))}</button>
+      <a class="btn" href="https://wa.me/${esc(intl(r.phone))}" target="_blank" rel="noopener">${ICON.wa}<span>${esc(t('Chat on WhatsApp'))}</span></a>
+      <button type="button" class="ghost" data-rqdel="${esc(r.id)}">${esc(t('Delete'))}</button></div></article>`}).join('')
+    :`<div class="empty card"><b>${esc(t('No new requests'))}</b><p>${esc(t('When a customer sends an order from your link, it appears here.'))}</p></div>`;
+}
+function takeRequest(id){const r=requests.find(x=>x.id===id);if(!r)return;
+  T={...tBlank(),name:r.name||'',phone:r.phone||'',source:'Website',fulfil:r.fulfil==='Delivery'?'Delivery':'Pickup',emirate:r.emirate||'Ajman',address:r.address||'',due:r.due||addDays(3),notes:r.notes||'',artLink:r.artLink||'',
+    items:(r.items||[]).map(i=>({type:cfg.types.includes(i.type)?i.type:'Other',desc:String(i.desc||(cfg.types.includes(i.type)?'':i.type||'')),qty:+i.qty||1,unit:''}))};
+  tReq=id;location.hash='#take';$('tDone').hidden=true;$('tForm').hidden=false;$('tErr').textContent='';$('tPaste').value='';$('tFound').textContent='';tApplyFee();tFill();tPhone(T.phone);
+  $('tReqNote').hidden=false;$('tReqNote').textContent=t('From the order link, sent {x}. Add the prices and payment, then save. The request is removed once saved.',{x:ago(reqTime(r))});window.scrollTo({top:0})}
+$('rqList').addEventListener('click',async e=>{const tk=e.target.closest('[data-rqtake]');if(tk){takeRequest(tk.dataset.rqtake);return}
+  const d=e.target.closest('[data-rqdel]');if(!d)return;
+  if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent=t('Tap again to delete');d.classList.add('danger');setTimeout(()=>{if(d.isConnected){d.dataset.sure='';d.textContent=t('Delete');d.classList.remove('danger')}},4000);return}
+  try{await deleteDoc(doc(db,'requests',d.dataset.rqdel));toast(t('Request deleted'))}catch(err){toast(failMsg(err))}});
+$('rqCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(orderLink());toast(t('Link copied'))}catch{$('rqLink').select();toast(t('Select the link and copy it'))}});
+$('rqWa').addEventListener('click',()=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t('You can place your order here:')+'\n'+orderLink());a.target='_blank';a.rel='noopener';a.click()});
+
+
 /* ---------- routing & events ---------- */
-const VIEWS=['orders','board','deliveries','customers','expenses','collect','reports','setup','staff'],ADMIN_VIEWS=['collect','reports'],OWNER_VIEWS=['setup','staff'];
-const TITLES={orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
+const VIEWS=['take','requests','orders','board','deliveries','customers','expenses','collect','reports','setup','staff'],ADMIN_VIEWS=['collect','reports'],OWNER_VIEWS=['setup','staff'];
+const TITLES={take:['Take order','Add an order from Instagram, WhatsApp or the shop in under a minute'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
 let view='orders';
 function route(){if(!me)return;let v=(location.hash||'#orders').slice(1);
   if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v='orders';view=v;
-  $('pageTitle').textContent=t(TITLES[v][0]);$('pageSub').textContent=t(TITLES[v][1]);document.title=t(TITLES[v][0])+' · Awraaq';$('newBtn').hidden=!['orders','board','customers'].includes(v);closeNav();
+  $('pageTitle').textContent=t(TITLES[v][0]);$('pageSub').textContent=t(TITLES[v][1]);document.title=t(TITLES[v][0])+' · Awraaq';$('newBtn').hidden=!['orders','board','customers','deliveries'].includes(v);closeNav();
   $('whoRole').textContent=t(me.owner?'Owner':me.role==='admin'?'Admin':'Staff member');
   for(const s of VIEWS)$('v-'+s).hidden=s!==v;
   document.querySelectorAll('#tabs a,.bnav a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='expenses'&&!xEditing){$('xTitle').textContent=t('Add an expense');$('xSave').textContent=t('Save expense')}
   if(v==='setup')showCfg();
+  if(v==='take'&&!T)tReset();
   render()}
-function render(){if(!me)return;renderKpis();renderTable();renderBoard();renderDeliveries();renderCustomers();
+function render(){if(!me)return;renderRequests();renderKpis();renderTable();renderBoard();renderDeliveries();renderCustomers();
   $('navOpen').textContent=orders.filter(o=>OPEN(o.status)).length||'';
   if(isAdmin()){renderExpenses();renderReports();renderCollect()}if(isOwner()){renderStaff();renderSamples()}}
 function closeNav(){$('side').classList.remove('open');$('scrim').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('moreBtn').setAttribute('aria-expanded','false')}
@@ -1597,7 +2065,7 @@ $('tblWrap').addEventListener('click',e=>{const r=e.target.closest('[data-rcpt]'
   if(e.target.closest('[data-act]')){openForm();return}
   const row=e.target.closest('tr[data-id],.ocard[data-id]');if(row&&!e.target.closest('select,button,a'))openForm(row.dataset.id)});
 document.addEventListener('change',e=>{const s=e.target.closest('select.st');if(s)quickStatus(s.dataset.id,s.value,s)});
-$('newBtn').addEventListener('click',()=>openForm());
+$('newBtn').addEventListener('click',()=>{location.hash='#take'});
 $('fClose').addEventListener('click',closeForm);
 $('fRcpt').addEventListener('click',()=>{const o=orders.find(x=>x.id===editing);if(o)showReceipt(o)});
 $('fWa').addEventListener('click',()=>{if(editing)openWa(editing)});
