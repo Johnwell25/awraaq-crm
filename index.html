@@ -816,7 +816,7 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
   <section id="v-reports" hidden>
     <div class="tools">
       <label>From <input type="date" id="rFrom"></label><label>To <input type="date" id="rTo"></label>
-      <select id="rPreset" aria-label="Quick period"><option value="">Quick period…</option><option value="month">This month</option><option value="last">Last month</option><option value="week">Last 7 days</option><option value="year">This year</option><option value="all">All time</option></select>
+      <select id="rPreset" aria-label="Quick period"><option value="">Quick period…</option><option value="m3">Last 3 months</option><option value="month">This month</option><option value="last">Last month</option><option value="week">Last 7 days</option><option value="year">This year</option><option value="all">All time</option></select>
       <select id="rOcc" aria-label="Occasion" data-dyn></select>
     </div>
     <div class="kpis" id="rKpis" data-dyn></div>
@@ -1361,7 +1361,8 @@ const AR={
 "Deleted orders":"الطلبات المحذوفة",
 "Reason (optional)":"السبب (اختياري)",
 "Why should this order be deleted? e.g. customer cancelled, entered twice":"لماذا يجب حذف هذا الطلب؟ مثلاً العميل ألغى، أُدخل مرتين",
-"Send to owners":"إرسال للمالكين"
+"Send to owners":"إرسال للمالكين",
+"Last 3 months":"آخر 3 أشهر"
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
@@ -1879,7 +1880,7 @@ function renderReports(){
   $('rMonthly').innerHTML=`<table class="stack"><thead><tr><th>${esc(t('Month'))}</th>${['Sales','Payments received','Expenses','Profit','Orders'].map(h=>`<th class="num">${esc(t(h))}</th>`).join('')}</tr></thead><tbody>${M.map(m=>`<tr><td>${esc(m.label)}</td><td class="num">${esc(aed0(m.sales))}</td><td class="num">${esc(aed0(m.paid))}</td><td class="num">${esc(aed0(m.exp))}</td><td class="num${m.profit<0?' late':''}">${esc(aed0(m.profit))}</td><td class="num">${m.n}</td></tr>`).join('')}</tbody></table>`;
 }
 function setPreset(pr){const d=new Date(),y=d.getFullYear(),m=d.getMonth();
-  const map={month:[iso(new Date(y,m,1)),today()],last:[iso(new Date(y,m-1,1)),iso(new Date(y,m,0))],week:[addDays(-6),today()],year:[iso(new Date(y,0,1)),today()],all:['','']};
+  const map={m3:[iso(new Date(y,m-3,d.getDate())),today()],month:[iso(new Date(y,m,1)),today()],last:[iso(new Date(y,m-1,1)),iso(new Date(y,m,0))],week:[addDays(-6),today()],year:[iso(new Date(y,0,1)),today()],all:['','']};
   if(map[pr]){[$('rFrom').value,$('rTo').value]=map[pr];renderReports()}}
 $('rPreset').addEventListener('change',e=>{setPreset(e.target.value);e.target.value=''});
 ['rFrom','rTo','rOcc'].forEach(id=>$(id).addEventListener('input',renderReports));
@@ -2601,13 +2602,14 @@ const VIEWS=['take','walkin','requests','orders','board','deliveries','customers
 const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],approvals:['Delete requests','Orders staff asked to delete, waiting for an owner'],shifts:['Shifts','Who was working, when they signed in and out, and the orders they took'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
 let view='orders';
 function route(){if(!me)return;let v=(location.hash||'#orders').slice(1);
-  if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v='orders';view=v;
+  if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v='orders';const prevView=view;view=v;
   $('pageTitle').textContent=t(TITLES[v][0]);$('pageSub').textContent=t(TITLES[v][1]);document.title=t(TITLES[v][0])+' · Awraaq';$('newBtn').hidden=!['orders','board','customers','deliveries'].includes(v);closeNav();
   $('whoRole').textContent=t(me.owner?'Owner':me.role==='admin'?'Admin':'Staff member');
   for(const s of VIEWS)$('v-'+s).hidden=s!==v;
   document.querySelectorAll('#tabs a,.bnav a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='expenses'&&!xEditing){$('xTitle').textContent=t('Add an expense');$('xSave').textContent=t('Save expense')}
   if(v==='setup')showCfg();
+  if(v==='reports'&&prevView!=='reports')setPreset('m3');
   if(v==='take'&&!T)tReset();
   if(v==='walkin'&&!W)wReset();
   render()}
