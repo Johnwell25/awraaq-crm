@@ -489,6 +489,9 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 .donepop .done{position:relative;width:min(520px,100%);margin:0;box-shadow:var(--sh2);padding:40px 24px 28px}
 .xbtn{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:0;background:transparent;font-size:18px;color:var(--mute)}
 .xbtn:hover{background:var(--hov);color:var(--ink)}
+.applink span{font-weight:500}.applink{color:var(--ink2)}
+.login form p b{font-weight:700;letter-spacing:.04em}
+[data-off]{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -498,7 +501,8 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 <div class="login" id="loginView">
   <form id="loginForm" novalidate>
     <img class="logo" alt="awraaq">
-    <p>Sign in to the orders system with the account Awraaq gave you.</p>
+    <p data-app="crm">Sign in to the orders system with the account Awraaq gave you.</p>
+    <p data-app="erp" data-off aria-hidden="true"><b>ERP</b> · Finance and management, for owners and admins.</p>
     <label>Email<input id="lEmail" type="email" autocomplete="username"></label>
     <label>Password<input id="lPass" type="password" autocomplete="current-password"></label>
     <button class="pri" id="lBtn" type="submit">Sign in</button>
@@ -513,24 +517,28 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
   <aside class="side" id="side">
     <div class="side-head"><img class="logo" alt="awraaq"></div>
     <nav id="tabs" aria-label="Main">
-      <div class="navlabel first">Take orders</div>
-      <a href="#walkin" data-v="walkin"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in sale</span></a>
-      <a href="#take" data-v="take"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online order</span></a>
-      <a href="#requests" data-v="requests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><em id="navReq"></em></a>
-      <div class="navlabel">Track orders</div>
-      <a href="#orders" data-v="orders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span><em id="navOpen"></em></a>
-      <a href="#board" data-v="board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Board</span></a>
-      <a href="#deliveries" data-v="deliveries"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span><em id="navDel"></em></a>
-      <div class="navlabel">Shop</div>
-      <a href="#customers" data-v="customers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Customers</span></a>
-      <a href="#expenses" data-v="expenses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
-      <div class="navlabel adm">Management</div>
-      <a href="#collect" data-v="collect" class="adm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span><em id="navCol"></em></a>
-      <a href="#reports" data-v="reports" class="adm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
-      <a href="#approvals" data-v="approvals" class="own"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Delete requests</span><em id="navAppr"></em></a>
-      <a href="#shifts" data-v="shifts" class="own"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Shifts</span><em id="navShift"></em></a>
-      <a href="#staff" data-v="staff" class="own"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Staff</span></a>
-      <a href="#setup" data-v="setup" class="own"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Setup</span></a>
+      <div class="navlabel first" data-app="crm">Take orders</div>
+      <a href="#walkin" data-v="walkin" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in sale</span></a>
+      <a href="#take" data-v="take" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online order</span></a>
+      <a href="#requests" data-v="requests" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><em id="navReq"></em></a>
+      <div class="navlabel" data-app="crm">Track orders</div>
+      <a href="#orders" data-v="orders" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span><em id="navOpen"></em></a>
+      <a href="#board" data-v="board" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Board</span></a>
+      <a href="#deliveries" data-v="deliveries" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span><em id="navDel"></em></a>
+      <a href="#customers" data-v="customers" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Customers</span></a>
+      <div class="navlabel adm" data-app="crm">Back office</div>
+      <a href="https://erp.awraaq.ae/" class="adm applink" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Open ERP ↗</span></a>
+      <div class="navlabel first" data-app="erp" data-off aria-hidden="true">Money</div>
+      <a href="#reports" data-v="reports" class="adm" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
+      <a href="#collect" data-v="collect" class="adm" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span><em id="navCol"></em></a>
+      <a href="#expenses" data-v="expenses" class="adm" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
+      <div class="navlabel own" data-app="erp" data-off aria-hidden="true">Management</div>
+      <a href="#approvals" data-v="approvals" class="own" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Delete requests</span><em id="navAppr"></em></a>
+      <a href="#shifts" data-v="shifts" class="own" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Shifts</span><em id="navShift"></em></a>
+      <a href="#staff" data-v="staff" class="own" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Staff</span></a>
+      <a href="#setup" data-v="setup" class="own" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Setup</span></a>
+      <div class="navlabel" data-app="erp" data-off aria-hidden="true">Orders</div>
+      <a href="https://orders.awraaq.ae/" class="applink" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Open CRM ↗</span></a>
     </nav>
     <div class="side-foot">
       <div class="me"><span class="av" id="avatar"></span><div><b id="whoName" data-dyn></b><small id="whoRole" data-dyn></small><small class="shiftnote" id="shiftNote" hidden data-dyn></small></div></div>
@@ -540,10 +548,14 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <nav class="bnav" aria-label="Main">
-    <a href="#walkin" data-v="walkin"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in</span></a>
-    <a href="#take" data-v="take"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online</span></a>
-    <a href="#requests" data-v="requests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><i class="dot" id="bReq" hidden data-dyn></i></a>
-    <a href="#orders" data-v="orders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
+    <a href="#walkin" data-v="walkin" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in</span></a>
+    <a href="#take" data-v="take" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online</span></a>
+    <a href="#requests" data-v="requests" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><i class="dot" id="bReq" hidden data-dyn></i></a>
+    <a href="#orders" data-v="orders" data-app="crm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
+    <a href="#reports" data-v="reports" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
+    <a href="#collect" data-v="collect" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>Collect</span></a>
+    <a href="#expenses" data-v="expenses" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
+    <a href="#approvals" data-v="approvals" class="own" data-app="erp" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Deletes</span></a>
     <button type="button" id="moreBtn" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
   </nav>
   <div class="content">
@@ -1072,6 +1084,7 @@ const firebaseConfig = {
   appId: "1:870093984532:web:3c5f3d6ec5dee387a0e801"
 };
 /* The owner's sign-in email, in lowercase. Must match the email in firestore.rules. */
+const APP='crm';
 const OWNER_EMAILS = ["awraaq.crm@gmail.com"];
 /* ==================================================== */
 
@@ -1362,7 +1375,15 @@ const AR={
 "Reason (optional)":"السبب (اختياري)",
 "Why should this order be deleted? e.g. customer cancelled, entered twice":"لماذا يجب حذف هذا الطلب؟ مثلاً العميل ألغى، أُدخل مرتين",
 "Send to owners":"إرسال للمالكين",
-"Last 3 months":"آخر 3 أشهر"
+"Last 3 months":"آخر 3 أشهر",
+"Back office":"الإدارة",
+"Open ERP ↗":"فتح نظام الإدارة ↗",
+"Money":"المالية",
+"Open CRM ↗":"فتح نظام الطلبات ↗",
+"Deletes":"الحذف",
+"ERP":"ERP",
+"· Finance and management, for owners and admins.":"· المالية والإدارة، للمالكين والمسؤولين.",
+"The ERP is for owners and admins. Please use the CRM: orders.awraaq.ae":"نظام ERP للمالكين والمسؤولين فقط. استخدم نظام الطلبات: orders.awraaq.ae"
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
@@ -1483,6 +1504,7 @@ onAuthStateChanged(auth,async u=>{
   const email=(u.email||'').toLowerCase(),owner=OWNER_EMAILS.includes(email);
   let s=null;try{const d=await getDoc(doc(db,'staff',u.uid));if(d.exists())s=d.data()}catch{}
   if(!owner&&!(s&&s.active)){await signOut(auth);$('lErr').textContent=t('This account does not have access. Ask the Awraaq admin.');return}
+  if(APP==='erp'&&!owner&&!(s.role==='admin'||s.role==='owner')){await signOut(auth);$('lErr').textContent=t('The ERP is for owners and admins. Please use the CRM: orders.awraaq.ae');return}
   const roleOwner=!!(s&&s.active&&s.role==='owner');me={uid:u.uid,email,owner:owner||roleOwner,superOwner:owner,name:s?.name||'Owner',role:owner||roleOwner?'owner':(s.role||'staff')};
   $('whoName').textContent=me.name;
   $('avatar').textContent=(me.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -1490,7 +1512,7 @@ onAuthStateChanged(auth,async u=>{
   document.querySelectorAll('.own').forEach(a=>a.hidden=!isOwner());
   $('xStaffNote').hidden=isAdmin();
   $('loginView').hidden=true;$('appView').hidden=false;$('lPass').value='';
-  fillStaticSelects();start();resetExpenseForm();route();startShift();
+  fillStaticSelects();start();resetExpenseForm();route();if(APP==='crm')startShift();
 });
 
 function start(){
@@ -1498,11 +1520,11 @@ function start(){
   unsubs.push(onSnapshot(collection(db,'orders'),s=>{note.hidden=true;orders=s.docs.map(d=>({...d.data(),id:d.id}));render()},
     e=>{note.hidden=false;note.textContent=t('Orders could not be loaded:')+' '+failMsg(e)}));
   unsubs.push(onSnapshot(doc(db,'config','main'),s=>{if(s.exists()){const d=s.data();cfg={types:d.types?.length?d.types:cfg.types,cats:d.cats?.length?d.cats:cfg.cats,occasions:d.occasions?.length?d.occasions:cfg.occasions,prefix:d.prefix||'AWR',vat:d.vat!==false,biz:{...DEF_BIZ,...(d.biz||{})},wa:{...DEF_WA,...(d.wa||{})},fees:d.fees||{},seasonOn:Array.isArray(d.seasonOn)?d.seasonOn:[]}}showCfg();fillStaticSelects();if(T&&view==='take')tTiles();if(W&&view==='walkin')wTiles();render();syncPublic()},()=>{}));
-  unsubs.push(onSnapshot(collection(db,'requests'),s=>{requests=s.docs.map(d=>({...d.data(),id:d.id}));renderRequests()},()=>{}));
+  if(APP==='crm')unsubs.push(onSnapshot(collection(db,'requests'),s=>{requests=s.docs.map(d=>({...d.data(),id:d.id}));renderRequests()},()=>{}));
   unsubs.push(onSnapshot(collection(db,'staff'),s=>{staff=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(b.name));renderStaff()},()=>{}));
-  if(isOwner())unsubs.push(onSnapshot(collection(db,'deletedOrders'),s=>{deletedLog=s.docs.map(d=>({...d.data(),id:d.id}));renderApprovals()},()=>{}));
-  if(isOwner())unsubs.push(onSnapshot(collection(db,'shifts'),s=>{shifts=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.start);renderShifts()},()=>{}));
-  if(isAdmin())unsubs.push(onSnapshot(collection(db,'expenses'),s=>{expenses=s.docs.map(d=>({...d.data(),id:d.id}));renderExpenses();renderReports()},
+  if(APP==='erp'&&isOwner())unsubs.push(onSnapshot(collection(db,'deletedOrders'),s=>{deletedLog=s.docs.map(d=>({...d.data(),id:d.id}));renderApprovals()},()=>{}));
+  if(APP==='erp'&&isOwner())unsubs.push(onSnapshot(collection(db,'shifts'),s=>{shifts=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.start);renderShifts()},()=>{}));
+  if(APP==='erp'&&isAdmin())unsubs.push(onSnapshot(collection(db,'expenses'),s=>{expenses=s.docs.map(d=>({...d.data(),id:d.id}));renderExpenses();renderReports()},
     e=>{$('xSum').textContent=t('Expenses could not be loaded:')+' '+failMsg(e)}));
 }
 function fillStaticSelects(){
@@ -2598,14 +2620,16 @@ $('drReject').addEventListener('click',async()=>{const o=orders.find(x=>x.id===e
 
 
 /* ---------- routing & events ---------- */
-const VIEWS=['take','walkin','requests','orders','board','deliveries','customers','expenses','collect','shifts','approvals','reports','setup','staff'],ADMIN_VIEWS=['collect','reports'],OWNER_VIEWS=['setup','staff','shifts','approvals'];
+const APP_VIEWS={crm:['take','walkin','requests','orders','board','deliveries','customers'],erp:['reports','collect','expenses','approvals','shifts','staff','setup']};
+const DEF_VIEW=APP==='erp'?'reports':'orders';
+const VIEWS=APP_VIEWS[APP],ALL_VIEWS=['take','walkin','requests','orders','board','deliveries','customers','expenses','collect','shifts','approvals','reports','setup','staff'],ADMIN_VIEWS=['collect','reports'],OWNER_VIEWS=['setup','staff','shifts','approvals'];
 const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],approvals:['Delete requests','Orders staff asked to delete, waiting for an owner'],shifts:['Shifts','Who was working, when they signed in and out, and the orders they took'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
 let view='orders';
-function route(){if(!me)return;let v=(location.hash||'#orders').slice(1);
-  if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v='orders';const prevView=view;view=v;
-  $('pageTitle').textContent=t(TITLES[v][0]);$('pageSub').textContent=t(TITLES[v][1]);document.title=t(TITLES[v][0])+' · Awraaq';$('newBtn').hidden=!['orders','board','customers','deliveries'].includes(v);closeNav();
+function route(){if(!me)return;let v=(location.hash||'#'+DEF_VIEW).slice(1);
+  if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v=DEF_VIEW;const prevView=view;view=v;
+  $('pageTitle').textContent=t(TITLES[v][0]);$('pageSub').textContent=t(TITLES[v][1]);document.title=t(TITLES[v][0])+(APP==='erp'?' · Awraaq ERP':' · Awraaq');$('newBtn').hidden=!['orders','board','customers','deliveries'].includes(v);closeNav();
   $('whoRole').textContent=t(me.owner?'Owner':me.role==='admin'?'Admin':'Staff member');
-  for(const s of VIEWS)$('v-'+s).hidden=s!==v;
+  for(const s of ALL_VIEWS)$('v-'+s).hidden=s!==v;
   document.querySelectorAll('#tabs a,.bnav a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='expenses'&&!xEditing){$('xTitle').textContent=t('Add an expense');$('xSave').textContent=t('Save expense')}
   if(v==='setup')showCfg();
